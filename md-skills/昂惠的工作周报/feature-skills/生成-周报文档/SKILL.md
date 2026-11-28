@@ -167,8 +167,8 @@ node ../../scripts/embed-fewshot.js     # → few-shot prompt block（内嵌到 
 | `[[../../scripts/embed-template.js]]` | 内嵌模板为 prompt block |
 | `[[../../scripts/embed-fewshot.js]]` | 内嵌 few-shot 为 prompt block |
 | `[[../../template/snapshot/周报模板结构.md]]` | 四段结构约束 |
-| `[[../../template/mvp/weekly-report-output.md]]` | 期望输出样本 |
-| `[[../../template/snapshot/section-rules.md]]` | 拼装规则详解 |
+| `[[template/mvp/weekly-report-output.md]]` | 期望输出样本 |
+| `[[template/snapshot/section-rules.md]]` | 拼装规则详解 |
 | `[[../../references/聚合原则.md]]` | 领域分组关键词 |
 
 ## 关键约束

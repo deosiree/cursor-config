@@ -1,0 +1,54 @@
+{
+  "skill_name": "测试任务分流",
+  "evals": [
+    {
+      "id": "should-trigger-design",
+      "category": "should_trigger",
+      "prompt": "给 Python 日期解析器增加闰日边界测试。",
+      "expected_output": "分类为 design_implement，并路由到 Python测试用例设计与实现。",
+      "assertions": [
+        "分类为 design_implement",
+        "选择用例设计与实现节点"
+      ]
+    },
+    {
+      "id": "should-trigger-diagnosis",
+      "category": "should_trigger",
+      "prompt": "现有 unittest 有一个导入错误，帮我定位为什么无法收集。",
+      "expected_output": "分类为 run_diagnose，并路由到测试运行与失败诊断。",
+      "assertions": [
+        "分类为 run_diagnose",
+        "选择运行与失败诊断节点"
+      ]
+    },
+    {
+      "id": "should-trigger-mixed",
+      "category": "should_trigger",
+      "prompt": "修复 Python 缓存过期逻辑，并添加回归测试确认边界行为。",
+      "expected_output": "分类为 mixed，先设计实现用例，再运行诊断。",
+      "assertions": [
+        "分类为 mixed",
+        "先用例后运行"
+      ]
+    },
+    {
+      "id": "should-not-trigger-concept",
+      "category": "should_not_trigger",
+      "prompt": "pytest 的 fixture 有什么作用？",
+      "expected_output": "作为概念问题回答，不触发测试执行路由。",
+      "assertions": [
+        "不选择测试执行节点"
+      ]
+    },
+    {
+      "id": "should-not-trigger-other-language",
+      "category": "should_not_trigger",
+      "prompt": "给 React 页面写 Playwright 测试，不涉及 Python。",
+      "expected_output": "不触发本套件。",
+      "assertions": [
+        "分类为 out_of_scope"
+      ]
+    }
+  ]
+}
+

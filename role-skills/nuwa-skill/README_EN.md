@@ -138,7 +138,7 @@ nuwa-skill/
 │   └── skill-template.md       # Template for generating skills
 └── examples/
     ├── naval-perspective/       # Naval full example + research data
-    └── elon-musk-perspective/   # Musk full example + research data
+    └── elon-musk-perspective/   # Research data only
 ```
 
 All research is fully transparent. The examples include complete research files — you can see how information was collected, filtered, and turned into mental models.

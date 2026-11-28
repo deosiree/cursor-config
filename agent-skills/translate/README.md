@@ -1,5 +1,7 @@
 # CSV词条批量翻译工具
 
+> 本目录的旧触发入口已迁移至 `translateTool-skills/translate/`。这里的脚本、术语、输入输出样例和历史说明继续保留；新任务请使用 `translateTool-skills/translate/SKILL.md`。
+
 ## 概述
 
 这是一个批量翻译CSV文件中词条的工具，使用AI大模型进行翻译，集成术语库、中文规范性检查、翻译验证等功能。
@@ -37,15 +39,10 @@
 
 ## 使用方式
 
-### 方式1: 通过Cursor Chat触发
+### 历史触发方式（已退役）
 
 ```
-@trans-skill1-loader [输入csv文件的相对路径] [输出csv目录的相对路径] [excel术语库的相对路径]
-```
-
-**示例**：
-```
-@trans-skill1-loader f:\DownLoads\词条导出_20260128111948.csv .cursor/skills/translate/output .cursor/skills/translate/glossary/常用注意要点清单.xlsx
+`@trans-skill1-loader` 已随旧触发入口退役；新任务请使用 `translateTool-skills/translate/SKILL.md`。
 ```
 
 ### 方式2: 直接运行脚本

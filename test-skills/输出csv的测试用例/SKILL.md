@@ -72,7 +72,7 @@ RED 阶段若用户用口语描述，须先核对下表最少 5 项（缺一则�
 | **G1 RED 追问** | RED 结束 | 缺失 moduleId/模块名/子系统/domain | 追问，不猜测，记入 missingFacts |
 | **G2 Cases 预览** | cases 产出后 | cases 数组就绪 | 展示 2 条样例 + 总条数，等用户确认 |
 | **G3 CSV 覆盖确认** | CSV 生成前 | 目标 CSV 已存在 | 展示「已有 N 行 + 新增 M 行」，等确认；`--force` 跳过 |
-| **G4 质量自检** | cases 确认后 | cases 确认通过 | 自动运行 `用例质量自检`（`ui` 或 `ui-v2`），报告问题。v1 UI 触发 K；v2 另检功能集合必填、cases.json expected 必填、**用例类型与 direction**；CSV 生成后检 M（格式合规） |
+| **G4 质量自检** | cases 确认后 | cases 确认通过 | 自动运行 `用例质量自检`（`ui-v2`），按 UI 质量清单报告问题；CSV 生成后检 M（格式合规） |
 | **G5 Darwin 路由** | CSV 产出后 | 每轮强制 | → `darwin拓展发现` 扫描能力缺口 |
 
 用户说「全部跳过确认」一次执行时，须在 `currentUnderstanding` 注明跳过原因。
@@ -89,8 +89,6 @@ RED 阶段若用户用口语描述，须先核对下表最少 5 项（缺一则�
 | 有 `*.test.ts`（非 UX 主路径） | `[[intention-skills/基于test.ts生成/SKILL.md]]` |
 | 仅要 config | `[[intention-skills/沉淀模块配置/SKILL.md]]` |
 | testcases_export 迁移 | `[[intention-skills/legacy-export迁移重组/SKILL.md]]` |
-
-> v1 `append_ui_cases_to_csv.py` **已退役**，见 `csv-export-format-rules.md` §Agent 禁止清单。
 
 ### REFACTOR（强制）
 
@@ -138,7 +136,7 @@ python scripts/generate_test_csv.py --config configs/menu-unit-gateway.config.js
 | `intention-skills/沉淀模块配置` | 参考 CSV / 自然语言 → config.json |
 | `intention-skills/基于源码+口述生成` | 口述/源码 → v2 cases → 整文件 CSV（**UI 主入口**） |
 | `intention-skills/legacy-export迁移重组` | testcases_export 筛选 → 功能集合 v2 |
-| `feature-skills/撰写UI交互cases` | 开发结论 → cases.json 字段（v1 / v2） |
+| `feature-skills/撰写UI交互cases` | 开发结论 → v2 cases.json 字段 |
 | `feature-skills/api-基于test.ts生成` | `src/api/**/__tests__/**` 用例撰写 |
 | `feature-skills/gateway-基于test.ts生成` | `src/gateway/**/__tests__/**` 用例撰写 |
 | `feature-skills/darwin拓展发现` | 能力缺口 → 新子 skill 沉淀方案 |
@@ -149,7 +147,7 @@ python scripts/generate_test_csv.py --config configs/menu-unit-gateway.config.js
 - `[[references/csv-field-convention.md]]` · `[[references/csv-format-v2-feature-set.md]]` · `[[references/case-type-map.md]]`
 - `[[references/test-case-writing-rules.md]]` · `[[references/ui-interaction-test-case-rules.md]]` · `[[references/config-json-schema.md]]` · `[[references/skill-expansion-roadmap.md]]`
 - 菜单样本：`configs/menu-unit-gateway.*`、`[[assets/few-shot-example/menu-gateway-session.md]]`
-- UI 样本（v1）：`[[assets/few-shot-example/role-ui-tab-validation-csv.md]]`
+- UI v1 历史产物（仅供格式对照）：`[[assets/few-shot-example/role-ui-tab-validation-csv.md]]`
 - 功能集合 v2 样本：`[[assets/few-shot-example/tenant-feature-set-reorg.md]]` · `configs/tenant.cases.json` · `evals/tenant-reorg-0610.md`
 
 ## 使用示例

@@ -33,4 +33,4 @@ Base URL：`https://api.siliconflow.cn/v1`（OpenAI 兼容 `/v1/chat/completions
 | `list` | `--multi-model --models id1,id2` 分摊批次 |
 | `all` | `--multi-model --models all`，全部 **mt+chat**（不含纯 OCR） |
 
-详见：[`concurrency-dag.md`](concurrency-dag.md)、根 skill [README.md](../README.md)「多模型」专节、子 skill [探测-模型可用性](../feature-skills/探测-模型可用性/SKILL.md)。
+详见：[`concurrency-dag.md`](concurrency-dag.md)、根 skill [README.md](../README.md)「多模型」专节、调度套件 [探测-模型可用性](../../多模型并发调度/feature-skills/探测-模型可用性/SKILL.md)。

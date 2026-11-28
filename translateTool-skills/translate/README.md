@@ -45,7 +45,6 @@ translateTool-skills/translate/
 │   ├── 执行-中译英/
 │   ├── 执行-英译俄/
 │   ├── 校验-占位符与写出/
-│   └── 探测-模型可用性/
 ├── lib/modelCatalog.js               # 硅基模型目录
 ├── translateCsv.js                   # --mode / --multi-model / --models
 ├── scripts/probe-models.js
@@ -77,18 +76,16 @@ npm install
 | `ZHIPU_API_KEY` | 智谱（免费模型） |
 | `DEEPSEEK_API_KEY` | DeepSeek（主力模型，翻译不走此池） |
 
-> 模型选定、路数、批大小均在 `[[../../多模型并发调度/lib/models.config.json]]` 声明式配置。`.env` 只存 Key。
+> 模型选定、路数、批大小均在 `[[../多模型并发调度/lib/models.config.json]]` 声明式配置。`.env` 只存 Key。
 
 1. 编辑 `.env`，填写所需 Key
 2. 探测全部模型：
 
 ```bash
-cd agent-skills/多模型并发调度
+cd translateTool-skills/多模型并发调度
 node scripts/probe-models.js
 # 报告: evals/last-probe-models.md
 ```
-
-轻量探测（旧）：`node scripts/probe-apis.js`
 
 硅基模型目录：[references/providers-siliconflow.md](references/providers-siliconflow.md)
 
@@ -102,7 +99,7 @@ node scripts/probe-models.js
 | 全模型路权并发 | 「全模型分路」「满速」「所有免费模型一起跑」 | `--multi-model --models all` | 讯飞 20 路 + 硅基 6 模型各 1 路 + 智谱 1 路 = **27 路** |
 | 指定并发 | 「用讯飞和智谱并发」 | `--multi-model --models xfyun:xophunyuan7bmt,zhipu:glm-4-flash` | 指定模型的 lanes 之和 |
 
-**路权模型**：每个模型的 `lanes` 和 `batchSize` 定义在 `[[../../多模型并发调度/lib/models.config.json]]`，调度器 `LanePoolDispatcher` 自动按路权分配批次。详见 `[[../../多模型并发调度/references/lane-model.md]]`。
+**路权模型**：每个模型的 `lanes` 和 `batchSize` 定义在 `[[../多模型并发调度/lib/models.config.json]]`，调度器 `LanePoolDispatcher` 自动按路权分配批次。详见 `[[../多模型并发调度/references/lane-model.md]]`。
 
 > **人类确认门禁**：未指定模型时，agent 会生成「模型提案表」（列出所有供应商、模型、路数、计费、URL）→ 🔴 CHECKPOINT 等人确认后再执行，防止误消费限免额度。
 
@@ -138,14 +135,14 @@ node translateCsv.js "input.csv" "out" --mode en2ru --multi-model \
   --models xfyun:xophunyuan7bmt,zhipu:glm-4-flash
 ```
 
-Agent 路由：翻译模式判定 → 多模型并发委托 `[[../../多模型并发调度/]]`（任务分类 + 模型提案 + 路权判定）→ 编排 CLI → 执行。
+Agent 路由：翻译模式判定 → 多模型并发委托 `[[../多模型并发调度/]]`（任务分类 + 模型提案 + 路权判定）→ 编排 CLI → 执行。
 
 ## 使用方式
 
 ### 方式1: 通过Cursor Chat触发
 
 ```
-@trans-skill1-loader [输入csv文件的相对路径] [输出csv目录的相对路径] [excel术语库的相对路径]
+使用 $translate 处理指定 CSV；技能入口为 `translateTool-skills/translate/SKILL.md`。
 ```
 
 **示例**：

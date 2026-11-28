@@ -10,7 +10,6 @@ Agent skill 套件：将 Vitest `test.ts` 与模块配置沉淀为测试系统�
 |------|------|
 | `SKILL.md` | Agent 主入口 |
 | `scripts/generate_test_csv.py` | 通用：config + cases → CSV（覆盖写） |
-| `scripts/append_ui_cases_to_csv.py` | UI 交互 v1：复制模板 + 追加行（功能集合留空） |
 | `scripts/generate_feature_csv.py` | UI v2：功能集合 + **合并测试步骤** + 用例类型推导，整文件覆盖 |
 | `scripts/regenerate_module_exports.py` | 批量重新生成 0616 等模块 CSV（`--preserve-ids`） |
 | `scripts/csv_step_format.py` | 测试步骤合并 / 用例结果留空（见 `references/csv-export-format-rules.md`） |
@@ -19,7 +18,7 @@ Agent skill 套件：将 Vitest `test.ts` 与模块配置沉淀为测试系统�
 | `scripts/bootstrap_menu_cases.py` | 从 `docs/问题单/0529/generate_menu_unit_csv.py` 迁移 cases |
 | `scripts/run-menu-index-smoke.node.js` | OpenCLI bind 模式：菜单页 index 简化回归冒烟 |
 | `configs/` | 模块 config / cases |
-| `intention-skills/` | 基于test.ts生成、沉淀模块配置、边开发边输出UI用例、legacy-export迁移重组 |
+| `intention-skills/` | 基于test.ts生成、沉淀模块配置、基于源码+口述生成、legacy-export迁移重组 |
 | `feature-skills/` | api/gateway 撰写、撰写UI交互cases、darwin拓展发现 |
 
 ## 快速开始（菜单样本）
@@ -154,7 +153,7 @@ python scripts/generate_test_csv.py --config configs/menu-index-ui.config.json -
 | 创建人员惠岩 | 创建人员 → `惠岩` |
 | 标签 1、执行方式 4、最新结果 0 | 标签 / 执行方式 / 最新结果 |
 | 用例等级 0、develop 填 0 | 用例等级 / develop结果 |
-| 用例类型 0（**仅 v1/API**） | 用例类型 → `0`；**v2 由 direction 推导**，见 `references/case-type-map.md` |
+| 用例类型 0（**API**） | 用例类型 → `0`；UI 由 `direction` 推导，见 `references/case-type-map.md` |
 | 用例 ID 和功能集合留空 | 用例ID、功能集合 → 空 |
 | 修改时间留空 | 修改时间 → 空（规则 F；测试系统维护，勿填 `1970/1/1 0:00`） |
 
@@ -249,27 +248,25 @@ Agent 会补全未说的固定列，并走 gateway feature 撰写步骤与预期
 
 ---
 
-### 示例 6：UI 交互 — 角色 Tab 校验追加到问题单
+### 示例 6：UI 交互 — 角色 Tab 校验
 
 ```text
-用「输出 csv 测试用例」skill 边开发边输出 UI 用例：
-domain：role
-date：0601
-cases 参考 configs/role-ui-tab.cases.json（4 条 Tab 校验）
-创建人员惠岩，功能集合留空，develop结果 与预期结果同文。
-追加到 docs/问题单/0601/role.csv，不要覆盖模板里已有 API 用例。
+用「输出 csv 测试用例」skill：
+根据 configs/role-ui-tab.cases.json 中已整理为 UI v2 结构的 4 条 Tab 校验，核对 featureSet、direction 和 expected，
+生成 docs/问题单/0601/role.csv；生成前展示 2 条样例供我确认。
 ```
 
-Agent 预期：校对 cases → 运行 `append_ui_cases_to_csv.py` → 回报输出路径与追加条数。
+Agent 预期：校对 cases → 预览样例 → 运行 `generate_feature_csv.py` 整文件导出 → 回报输出路径与条数。
 
 本地执行：
 
 ```bash
 cd .cursor/test-skills/输出csv的测试用例
-python scripts/append_ui_cases_to_csv.py \
-  --domain role \
-  --date 0601 \
-  --cases configs/role-ui-tab.cases.json
+python scripts/generate_feature_csv.py \
+  --cases configs/role-ui-tab.cases.json \
+  --template ../../../docs/问题单/模板/role.csv \
+  --output ../../../docs/问题单/0601/role.csv \
+  --force
 ```
 
 ---

@@ -7,7 +7,7 @@ metadata:
   tier: agent
   depends:
     config: lib/models.config.json
-    catalog: ../translate/lib/modelCatalog.js
+    catalog: ../../translateTool-skills/translate/lib/modelCatalog.js
 ---
 
 # 目标
@@ -24,7 +24,7 @@ metadata:
 ## 何时不要使用
 
 - 用户已明确指定单一模型 → 直接走单模型，不经过本套件
-- 只需探测模型可用性但不执行任务 → 走 `[[feature-skills/探测-模型可用性/SKILL.md]]` 即可
+- 只需探测模型可用性但不执行任务 → 走 `[[../../translateTool-skills/多模型并发调度/feature-skills/探测-模型可用性/SKILL.md]]` 即可
 
 ## RED · 失败基线
 
@@ -87,6 +87,6 @@ metadata:
 
 ## 资源索引
 
-- 配置：`[[lib/models.config.json]]`、`[[../../translate/lib/modelCatalog.js]]`
+- 配置：`[[lib/models.config.json]]`、`[[../../translateTool-skills/translate/lib/modelCatalog.js]]`
 - 路权模型文档：`[[references/lane-model.md]]`
-- 探测：`[[feature-skills/探测-模型可用性/SKILL.md]]`
+- 探测：`[[../../translateTool-skills/多模型并发调度/feature-skills/探测-模型可用性/SKILL.md]]`

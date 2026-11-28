@@ -16,7 +16,7 @@ description: 当需要验证 models.config.json 中登记的全部模型是否�
 ## 命令
 
 ```bash
-cd agent-skills/多模型并发调度
+cd translateTool-skills/多模型并发调度
 # 遍历 models.config.json 全量模型
 node scripts/probe-models.js
 

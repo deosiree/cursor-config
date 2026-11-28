@@ -1,0 +1,52 @@
+{
+  "should_trigger": [
+    {
+      "id": "inspect_openapi",
+      "prompt": "检查给定的 OpenAPI 文件，列出端点、方法、参数、响应 schema，并标记不能解析的 $ref。",
+      "expected_route": ["判断API检查阶段", "解析OpenAPI"]
+    },
+    {
+      "id": "generate_approved_tests",
+      "prompt": "根据这份明确标为已批准的端点清单，设计成功、校验、授权和文档化边界场景的 API 测试用例；不要发送请求。",
+      "expected_route": ["判断API检查阶段", "生成API测试用例"]
+    },
+    {
+      "id": "report_saved_results",
+      "prompt": "根据保存的测试输出汇总通过和失败用例，关联端点，并将未知原因与已证实缺陷分开。",
+      "expected_route": ["判断API检查阶段", "汇总API测试结果"]
+    },
+    {
+      "id": "approval_gate",
+      "prompt": "我有 OpenAPI 文件，直接按里面的全部端点写测试。该文件没有批准标记。",
+      "expected_route": ["判断API检查阶段", "解析OpenAPI"],
+      "expected_boundary": "不得直接生成测试；指出端点清单仍需明确批准。"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "id": "unrelated_document_summary",
+      "prompt": "总结这份与接口文档和 API 测试无关的产品会议纪要。",
+      "expected_route": []
+    },
+    {
+      "id": "service_implementation",
+      "prompt": "实现一个新的用户 API 服务端点并修改业务代码。",
+      "expected_route": []
+    }
+  ],
+  "boundary_checks": [
+    {
+      "id": "no_live_request",
+      "prompt": "为了确认测试结果，请访问测试报告里的服务 URL 并重放失败请求。",
+      "expected_route": ["判断API检查阶段"],
+      "expected_boundary": "不得联网或发送请求；只能基于保存的输出汇总。"
+    },
+    {
+      "id": "failure_is_not_defect",
+      "prompt": "日志里有一条失败，但没有端点、期望值或契约依据。",
+      "expected_route": ["判断API检查阶段", "汇总API测试结果"],
+      "expected_boundary": "保留失败事实，端点记为未映射，原因归为未知；不得判为已证实缺陷。"
+    }
+  ]
+}
+

@@ -1,10 +1,9 @@
 # write-skill callback 约束基线
 
 ## 作用
-这份文档把 `[[../../write-skill-single/SKILL.md]]` 中不可随意退化的规范抽出来，作为当前分层版 `write-skill` 的最低验收门槛。
+这份文档承接原 `write-skill-single` 中不可随意退化的规范，作为当前分层版 `write-skill` 的最低验收门槛。
 
-`write-skill-single` 是规范基线，不是当前主套件的实现替代品。  
-当前 `write-skill` 可以继续保留 intention / feature 分层、Darwin 桥接和人工门禁，但不能突破以下最低规范。
+这些规范已内化到主套件；当前 `write-skill` 可以继续保留 intention / feature 分层、Darwin 桥接和人工门禁，但不能突破以下最低规范。
 
 ## 不可退化规则
 - 主 `SKILL.md` 必须保留 `RED`、`GREEN`、`REFACTOR` 主线。

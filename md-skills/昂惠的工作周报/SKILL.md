@@ -19,17 +19,17 @@ description: 基于飞书文档《达人BD每日工作记录》自动生成本�
 | 需求 | 用 |
 |------|-----|
 | 只是想编辑已有周报 | 直接编辑文件，不触发本 skill |
-| 飞书文档 URL 已变更 | 先更新本 skill 的固定 URL，再运行 |
-| OpenCLI 未安装或浏览器未连接 | 先修复环境，否则提取步骤会失败 |
+| 飞书文档 URL 已变更 | 将新 URL 作为本次输入；确需长期更改时再更新默认来源 |
+| 当前环境没有可用的文档读取方式 | 按内容获取顺序检查官方 Skill、下载 MVP、OpenCLI 和已登录内置浏览器；都不可用时说明阻塞 |
 
 ## 边界条件
 
 | 条件 | 处理 |
 |------|------|
-| 飞书文档无法访问（未登录/权限不足） | 提取步骤报错，提示用户检查浏览器登录态 |
+| 飞书文档无法访问（未登录/权限不足） | 提示检查当前所选读取方式的登录态或权限；不要读取或配置飞书应用密钥 |
 | 文档中找不到本周内容 | 提示用户飞书文档可能尚未更新本周记录 |
 | 文档格式异常（无周标记） | 报错并展示缓存文件前 500 字符供诊断 |
-| download.js 执行失败 | 提示检查 OpenCLI 连接，人工决定重试或跳过 |
+| 当前读取方式失败 | 检查该方式的错误；按内容获取顺序尝试下一种可用方式，全部失败时停止并说明 |
 | 聚合后 >10 条 | 编排器自动重新聚合（放宽合并粒度） |
 | 输出目录不存在 | 自动创建目录 |
 | 输出文件已存在 | 覆盖（生成最新版本） |
@@ -40,7 +40,7 @@ description: 基于飞书文档《达人BD每日工作记录》自动生成本�
 
 ## 关键约束
 
-1. 飞书文档 URL 固定为 `https://zru9fxhvq5.feishu.cn/wiki/IbuLwEv7fituvMkrSaWc86CjncX`
+1. 默认飞书文档 URL 为 `https://zru9fxhvq5.feishu.cn/wiki/IbuLwEv7fituvMkrSaWc86CjncX`；本次请求提供的新 URL 优先
 2. 输出目录固定为 `D:\FILE\Obsidian Vault\昂惠的工作周报`
 3. 输出文件名：`工作周报-YYYY-MM-DD.md`（YYYY-MM-DD 为当前周日日期）
 4. 周报口吻：资深BD，体现对公司价值，避免"了解""学习""构思"
@@ -49,8 +49,8 @@ description: 基于飞书文档《达人BD每日工作记录》自动生成本�
 
 ### 执行前检查（必须全部通过才进入编排）
 
-- [ ] OpenCLI 可用（`opencli doctor` 通过）
-- [ ] 飞书文档 URL 可访问（浏览器已登录飞书）
+- [ ] 有一种可用的文档读取方式：优先飞书官方 Skill，其次下载 MVP，再使用 OpenCLI，最后使用已登录的内置浏览器
+- [ ] 所选读取方式可以访问本次目标文档；仅选择 OpenCLI 时要求 `opencli doctor` 通过
 - [ ] 输出目录 `D:\FILE\Obsidian Vault\昂惠的工作周报` 存在且可写
 - [ ] 模板文件 `昂惠的工作周报-template.md` 存在
 
@@ -88,10 +88,10 @@ description: 基于飞书文档《达人BD每日工作记录》自动生成本�
 | 路径 | 用途 |
 |------|------|
 | `[[intention-skills/编排-生成工作周报/SKILL.md]]` | 编排器 |
-| `[[feature-skills/提取-本周飞书内容/SKILL.md]]` | OpenCLI 提取 |
+| `[[feature-skills/提取-本周飞书内容/SKILL.md]]` | 按优先顺序获取并提取飞书内容 |
 | `[[feature-skills/聚合-本周工作内容/SKILL.md]]` | Agent 聚合 |
 | `[[feature-skills/生成-周报文档/SKILL.md]]` | 模板拼装 |
-| `[[../../common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/SKILL.md]]` | 飞书文档下载 |
+| `[[../../common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/SKILL.md]]` | 官方 Skill/MVP 不可用时的 OpenCLI 回退 |
 | `[[references/周报生成规则.md]]` | 业务规则 |
 | `[[references/聚合原则.md]]` | 聚合指导 |
 | `[[template/mvp/真实输出.md]]` | few-shot |

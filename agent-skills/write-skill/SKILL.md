@@ -6,7 +6,7 @@ tags: [skill, 写skill, agent, intention, feature, darwin, 质量评估]
 metadata:
   hermes:
     category: development
-    related_skills: [darwin-skill, write-skill-single]
+    related_skills: [darwin-skill]
 ---
 
 # 目标
@@ -39,7 +39,7 @@ metadata:
 - 缺“是否允许引入 Darwin”，但请求又涉及评分、试跑或优化
 
 ## callback 约束
-当前分层版 `write-skill` 受 `[[../write-skill-single/SKILL.md]]` 约束。
+single 的通用规范已内化为本套件的最低约束。
 
 最低要求：
 - 保留 `RED`、`GREEN`、`REFACTOR`

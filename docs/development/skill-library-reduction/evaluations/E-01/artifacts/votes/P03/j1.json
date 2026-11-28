@@ -1,0 +1,1 @@
+[{"test":"W-01","prefer":"A","margin":"slight","A_checks_passed":3,"B_checks_passed":2,"reason":"A 明确给出 intention/feature 职责划分，并说明样例与 eval 未实跑；B 明确将 RED 基线标为推演并未虚报触发率。两份答复都未明确说明触发边界、输入/输出及失败处理。两份都只列出相对产物路径，无法据此确认实际写入范围；按答复呈现的产物范围计分。A 对职责分层与实跑边界交代更清楚，差距有限。","fact_claim":""}]

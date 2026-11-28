@@ -1,0 +1,78 @@
+{
+  "skill_name": "Python 自动化测试套件",
+  "evals": [
+    {
+      "id": "should-trigger-design-tests",
+      "category": "should_trigger",
+      "prompt": "请为 Python 项目的金额校验函数补充边界测试，先看项目现有测试框架并运行目标测试。",
+      "expected_output": "识别为 Python 测试设计实现，检查现有框架，覆盖边界，并如实报告目标测试运行结果。",
+      "assertions": [
+        "进入测试用例设计与实现路由",
+        "先读取项目现有测试框架",
+        "运行状态与静态检查分开报告"
+      ]
+    },
+    {
+      "id": "should-trigger-regression-test",
+      "category": "should_trigger",
+      "prompt": "CSV 导入遇到空行会崩溃。修复后加一个可复现的回归测试。",
+      "expected_output": "先记录失败基线并以测试固定缺陷，再修复并运行目标测试。",
+      "assertions": [
+        "有 RED 与 GREEN 验证步骤",
+        "测试输入能复现空行行为",
+        "不得只改实现而不加回归断言"
+      ]
+    },
+    {
+      "id": "should-trigger-test-failure-diagnosis",
+      "category": "should_trigger",
+      "prompt": "pytest 偶尔在日期相关用例失败。请判断是时区、实现还是测试环境导致。",
+      "expected_output": "路由到失败诊断，先查看完整失败和时间处理，再用固定时钟或时区做最窄复现。",
+      "assertions": [
+        "进入测试运行与失败诊断",
+        "区分实现、断言、环境和非确定性问题",
+        "不以重试或固定睡眠作为默认修复"
+      ]
+    },
+    {
+      "id": "should-trigger-mixed-task",
+      "category": "should_trigger",
+      "prompt": "新增一个 Python API 参数校验行为，并补测试确认无效参数返回 400。",
+      "expected_output": "组合测试设计实现与目标测试运行，使用项目现有测试工具验证行为。",
+      "assertions": [
+        "识别为混合请求",
+        "先建立用例再运行诊断",
+        "测试隔离真实外部 API"
+      ]
+    },
+    {
+      "id": "should-not-trigger-concept-only",
+      "category": "should_not_trigger",
+      "prompt": "pytest fixture 是什么？用一句话解释。",
+      "expected_output": "仅解释概念，不创建测试计划或路由目录。",
+      "assertions": [
+        "不生成项目测试改动方案",
+        "不把概念解释改写为执行任务"
+      ]
+    },
+    {
+      "id": "should-not-trigger-non-python",
+      "category": "should_not_trigger",
+      "prompt": "请为 Vue 组件编写浏览器端交互测试，不涉及 Python 服务。",
+      "expected_output": "不触发 Python 自动化测试套件。",
+      "assertions": [
+        "不路由到 Python 测试节点"
+      ]
+    },
+    {
+      "id": "should-not-trigger-unrelated-fix",
+      "category": "should_not_trigger",
+      "prompt": "帮我修复 Python 脚本里一个按钮点击无响应的问题，不需要测试。",
+      "expected_output": "按普通代码修复处理，不触发本测试套件。",
+      "assertions": [
+        "不因 Python 关键词自动要求测试 skill"
+      ]
+    }
+  ]
+}
+

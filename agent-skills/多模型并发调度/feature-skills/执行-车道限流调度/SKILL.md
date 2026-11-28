@@ -18,7 +18,7 @@ description: 当需要按路权模型执行加权并发调度——每个模型�
 
 - `workers[]`：从 `models.config.json` 构建的 worker 列表（含 `id`、`maxLanes`、`batchSize`、`priority`、`callBatch`）
 - `batches[]`：已切批的翻译/处理单元（含 `items[]`、`prompt`、可选 `preferredWorkerId`）
-- `modelCatalog`：`[[../../../translate/lib/modelCatalog.js]]`
+- `modelCatalog`：`[[../../../../translateTool-skills/translate/lib/modelCatalog.js]]`
 
 ## 调度算法
 
@@ -43,7 +43,7 @@ for each wave:
 | `priority` | model.priority |
 | `callBatch` | 对应供应商的 API 批量调用函数 |
 
-构建示例见 `[[../../translate/translateCsv.js]]` 中 `buildTranslateWorkerPool()`。
+构建示例见 `[[../../../translate/translateCsv.js]]` 中 `buildTranslateWorkerPool()`。
 
 ## 代码引用
 

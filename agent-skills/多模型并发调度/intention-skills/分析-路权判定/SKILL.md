@@ -17,7 +17,7 @@ description: 当模型列表已确认，需要根据各模型的 lanes 和 batch
 - `confirmedModels`：`Array<modelConfig>`（每个含 `id`、`lanes`、`batchSize`、`priority`）
 - `totalEntries`：待处理条目总数
 - `minBatchSize`：最小批大小（默认 10，避免 API 调用碎片化）
-- `modelCatalog`：`[[../../../translate/lib/modelCatalog.js]]`
+- `modelCatalog`：`[[../../../../translateTool-skills/translate/lib/modelCatalog.js]]`
 
 ## 路权计算
 

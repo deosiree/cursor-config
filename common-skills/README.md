@@ -55,7 +55,6 @@ common-skills/
 | 被引用的已有 Skill | 被哪些路由中心引用 |
 |-------------------|-------------------|
 | `agent-skills/QA转面经/方法论库/` | 方法论skills |
-| `role-skills/feynman-skill/` | 方法论skills |
 | `html-skills/output-html/` | 渲染图skills · 生图skills |
 | `md-skills/通用-Mermaid绘图/` | 渲染图skills |
 | `md-skills/文档转播客/` | 语音tts-skills（MP3 脚本） |

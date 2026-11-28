@@ -17,7 +17,7 @@
 │   └── 编排-生成工作周报/SKILL.md         # 5步编排器
 │
 ├── feature-skills/
-│   ├── 提取-本周飞书内容/SKILL.md         # OpenCLI → 定位本周 → 勾选
+│   ├── 提取-本周飞书内容/SKILL.md         # 官方 Skill/MVP 优先，OpenCLI/浏览器回退
 │   ├── 聚合-本周工作内容/SKILL.md         # Agent 驱动合并 → ≤10条
 │   └── 生成-周报文档/SKILL.md             # 拼装四段 → 写文件（最终落盘已并入编排器步骤5）
 │
@@ -43,13 +43,13 @@
 
 ## 依赖
 
-- `[[../../common-skills/OpenCLI下载飞书文档/SKILL.md]]` — 通用飞书文档下载能力
+- `[[../../common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/SKILL.md]]` — 无可用官方 Skill 或下载 MVP 时使用的通用飞书文档下载能力
 
 ## 数据流
 
 ```
 飞书文档
-  → 提取-本周飞书内容（OpenCLI 下载 + 定位本周 + 勾选检测）
+  → 提取-本周飞书内容（官方 Skill/MVP 优先，OpenCLI/内置浏览器回退；定位本周并检测勾选）
   → 聚合-本周工作内容（Agent 驱动合并 ≤ 10条）
   → 生成-周报文档（内嵌模板 + few-shot + 拼装四段）
   → 读取-输出文档落盘（纯文本输出）

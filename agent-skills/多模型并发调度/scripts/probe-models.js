@@ -25,7 +25,7 @@ const {
   getProviderConfig,
   listStalePricingModels,
   listTranslateModels
-} = require('../../translate/lib/modelCatalog');
+} = require('../../../translateTool-skills/translate/lib/modelCatalog');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const SKILL_ROOT = path.resolve(__dirname, '..');

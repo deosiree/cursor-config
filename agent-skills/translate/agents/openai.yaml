@@ -1,4 +1,4 @@
 interface:
-  display_name: "翻译词条CSV"
-  short_description: "翻译 CSV 词条并保护占位符与术语一致性，只更新英文列并输出错误日志"
-  default_prompt: "使用 $translate 处理该 CSV，只更新英文翻译列并输出错误日志。"
+  display_name: "翻译词条CSV（旧入口已迁移）"
+  short_description: "旧入口已迁移至 translateTool-skills/translate；此目录仅保留脚本和资料"
+  default_prompt: "请使用 translateTool-skills/translate/SKILL.md 处理该 CSV，并保留此目录中的脚本、术语和样例原路径。"

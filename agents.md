@@ -94,7 +94,7 @@
 - **文档转博客**: 将技术文档转换为 U 型搭档播客（朗读稿+可选 MP3/SRT/详细解答）
 - **trans-skills**: 将Markdown文档或目录翻译为中文
 - **post-mortem**: 总结开发经验为结构化文档
-- **translate**: CSV词条批量翻译工具
+- **translate**: CSV词条批量翻译工具（入口：`translateTool-skills/translate/SKILL.md`）
 
 ### 开发工作流插件
 - **prototype-driven-dev**: 原型驱动开发工作流，以代码为中心的设计
@@ -112,9 +112,6 @@
 - **qmd**（待安装 NousResearch, 153K★）：语义搜索
 
 使用方式：route-obsidian 按请求类型自动 dispatch 到对应 feature skill。
-
-### Wiki Skills（wiki-skills）
-以下技能位于 `common-skills/wiki-skills/`，已废弃，由 obsidian-skills 取代。
 
 ## 使用规则
 
@@ -134,7 +131,7 @@
 
 1. 先扫描项目专有目录：`nebula-skills/`
 2. 再扫描 IDE/工具类目录：`IDE-skill/`
-3. 再扫描翻译工具套件：`translateTool-skills/`（含 `translate`、`excel-精简超长翻译`、`json-精简超长翻译`、`db-回滚数据库`、`工作台验数播种` 等；原 `agent-skills/translate` 已迁至此）
+3. 再扫描翻译工具套件：`translateTool-skills/`（含 `translate`、`excel-精简超长翻译`、`json-精简超长翻译`、`db-回滚数据库`、`工作台验数播种` 等；旧翻译触发入口已迁入 `translateTool-skills/translate/`，`agent-skills/translate/` 中的脚本和资料仍保留原路径）
 4. 再扫描通用目录：`agent-skills/`、`mySkills/`
 5. 再扫描 Obsidian 技能：`common-skills/obsidian-skills/intention-skills/` → `common-skills/obsidian-skills/feature-skills/`
 6. 再扫描其他通用能力：`common-skills/` 下各子目录

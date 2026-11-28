@@ -87,6 +87,6 @@ metadata:
 
 ## 资源索引
 
-- 配置：`[[lib/models.config.json]]`、`[[../../translate/lib/modelCatalog.js]]`
+- 配置：`[[lib/models.config.json]]`、`[[../translate/lib/modelCatalog.js]]`
 - 路权模型文档：`[[references/lane-model.md]]`
 - 探测：`[[feature-skills/探测-模型可用性/SKILL.md]]`

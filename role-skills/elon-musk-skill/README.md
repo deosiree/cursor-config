@@ -2,6 +2,8 @@
 
 # 马斯克.skill
 
+> 当前目录仅保留研究资料与示例说明，不包含可触发的独立 Skill 入口。
+
 <p align="center">
   <img src="assets/hero.gif" alt="elon-musk-skill Hero Animation" />
   <br/>
@@ -231,7 +233,6 @@ npx skills add alchaincyf/nuwa-skill
 ```
 elon-musk-skill/
 ├── README.md
-├── SKILL.md                                    # 可直接安装使用
 ├── LICENSE
 ├── references/                                 # 调研文件
 │   ├── research.md

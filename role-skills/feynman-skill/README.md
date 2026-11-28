@@ -2,6 +2,8 @@
 
 # 费曼.skill
 
+> 当前目录仅保留研究资料与示例说明，不包含可触发的独立 Skill 入口。
+
 > *"The first principle is that you must not fool yourself — and you are the easiest person to fool."*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -257,7 +259,6 @@ npx skills add alchaincyf/nuwa-skill
 ```
 feynman-skill/
 ├── README.md
-├── SKILL.md                                          # 可直接安装使用
 ├── LICENSE
 ├── references/
 │   ├── research.md                                   # 信息源清单

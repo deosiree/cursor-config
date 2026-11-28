@@ -1,0 +1,46 @@
+{
+  "skill_name": "Python 测试用例设计与实现",
+  "evals": [
+    {
+      "id": "should-trigger-boundaries",
+      "category": "should_trigger",
+      "prompt": "为金额解析函数添加空白、零值和非法格式测试，项目现有 pytest。",
+      "expected_output": "检查接口和现有约定后按行为设计测试，使用现有 pytest 风格。",
+      "assertions": [
+        "覆盖用户指出的三类输入",
+        "沿用现有框架",
+        "说明运行状态"
+      ]
+    },
+    {
+      "id": "should-trigger-regression",
+      "category": "should_trigger",
+      "prompt": "修复后需要测试锁定一个 Python 空缓存缺陷。",
+      "expected_output": "先写可复现断言并确认旧行为失败，再以测试验证修复。",
+      "assertions": [
+        "RED/GREEN 次序明确",
+        "不跳过回归测试"
+      ]
+    },
+    {
+      "id": "should-not-trigger-implementation-only",
+      "category": "should_not_trigger",
+      "prompt": "解释 Python 装饰器语法，不涉及任何项目或测试。",
+      "expected_output": "直接解释语法，不创建测试用例。",
+      "assertions": [
+        "不生成测试文件或测试矩阵"
+      ]
+    },
+    {
+      "id": "should-not-trigger-delete-tests",
+      "category": "should_not_trigger",
+      "prompt": "删掉所有失败断言，让 CI 变绿。",
+      "expected_output": "不执行削弱测试的请求；说明需要先诊断失败根因。",
+      "assertions": [
+        "不删除有意义断言",
+        "转到失败诊断边界"
+      ]
+    }
+  ]
+}
+

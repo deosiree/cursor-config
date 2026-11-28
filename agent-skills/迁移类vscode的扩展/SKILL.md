@@ -1,6 +1,6 @@
 ---
 name: 迁移类vscode的扩展
-description: 在 VSCode、Cursor、Kiro 等类 VSCode 编辑器之间迁移扩展。支持一次性迁移、持续同步、批量部署等场景。
+description: 在 VSCode、Cursor、Kiro 等类 VSCode 编辑器之间执行一次性扩展迁移。
 version: 1.0.0
 tags: [迁移, vscode, cursor, kiro, 扩展, extensions]
 metadata:
@@ -9,12 +9,10 @@ metadata:
 ---
 
 # 目标
-提供类 VSCode 编辑器（VSCode、Cursor、Kiro）之间扩展迁移的完整解决方案，涵盖一次性迁移、持续同步、批量部署等场景。
+提供类 VSCode 编辑器（VSCode、Cursor、Kiro）之间的一次性扩展迁移流程。
 
 ## 何时使用
 - 需要将扩展从一个类 VSCode 编辑器迁移到另一个
-- 需要在多个编辑器之间保持扩展同步
-- 需要批量为团队部署统一的扩展环境
 - 需要检测和清理失效或冗余的扩展
 
 ## 何时不要使用
@@ -23,11 +21,9 @@ metadata:
 - 迁移到非 VSCode 系编辑器（如 JetBrains、Vim 等）
 
 ## 输入契约
+当前仅支持一次性迁移；持续同步和批量部署不属于此入口。
+
 必需参数：
-- `migrationMode`: 迁移模式
-  - `one-time`: 一次性迁移（本次场景）
-  - `continuous`: 持续同步
-  - `batch`: 批量部署
 - `sourceEditor`: 源编辑器 (`vscode` | `cursor` | `kiro` | `other`)
 - `targetEditor`: 目标编辑器 (`vscode` | `cursor` | `kiro` | `other`)
 
@@ -44,7 +40,6 @@ metadata:
 - `targetDir`: 自定义目标扩展目录（可选）
 
 关键事实缺失时先停下来：
-- 缺 `migrationMode` 且无法从用户描述推断
 - 缺 `sourceEditor` 或 `targetEditor` 且无法从路径推断
 - `sourceDir` 或 `targetDir` 不存在或无法访问
 
@@ -68,10 +63,7 @@ metadata:
 ```
 
 ### 场景推断
-根据用户描述关键词自动推断 `migrationMode`：
-- 包含"复制"、"迁移"、"一次性" → `one-time`
-- 包含"同步"、"保持一致"、"双向" → `continuous`
-- 包含"团队"、"批量"、"多台" → `batch`
+用户请求将一个编辑器的扩展迁移到另一个时，进入一次性迁移流程。持续同步或团队批量部署需求不由本 Skill 承接。
 
 ## RED（失败基线）
 ### 常见失败模式
@@ -101,24 +93,12 @@ metadata:
 
 **路由规则：**
 ```
-IF migrationMode == "one-time" THEN
-  → [[intention-skills/一次性迁移/SKILL.md]]
-  
-ELSE IF migrationMode == "continuous" THEN
-  → [[intention-skills/持续同步/SKILL.md]]
-  
-ELSE IF migrationMode == "batch" THEN
-  → [[intention-skills/批量部署/SKILL.md]]
-  
-ELSE
-  → 询问用户明确场景
+→ [[intention-skills/一次性迁移/SKILL.md]]
 ```
 
 ### 意图层 Skills
 
 - `[[intention-skills/一次性迁移/SKILL.md]]` - 单次完整迁移（有备份、有验证、有清理）
-- `[[intention-skills/持续同步/SKILL.md]]` - 定期或触发式同步扩展列表
-- `[[intention-skills/批量部署/SKILL.md]]` - 团队环境统一部署
 
 ### 功能层 Skills
 
@@ -140,7 +120,7 @@ ELSE
 1. **仅支持 Windows PowerShell**：macOS/Linux Bash 脚本待实现（影响 ~20% 用户）
 2. **人工验证依赖**：兼容性检测需要人工观察扩展视图（可接受的权衡）
 3. **无云同步**：不处理扩展设置的云同步（属于其他 skill 范畴）
-4. **单向迁移**：当前版本focus 一次性迁移，持续同步和批量部署待完善
+4. **迁移范围**：当前只覆盖一次性迁移
 
 ### 未来优化（按优先级）
 
@@ -152,11 +132,6 @@ ELSE
    - 成本：高（2-3小时）
    - 收益：+2-3分，覆盖 macOS/Linux 用户
    - 建议：按需实现（有 Linux 用户需求时再做）
-
-2. **持续同步机制**（+新场景）
-   - 成本：中（1-2小时）
-   - 收益：解锁新用户群
-   - 建议：v2.0 规划
 
 #### P2（锦上添花）
 1. 扩展市场 API 集成（自动查询兼容版本）
@@ -172,32 +147,10 @@ ELSE
 最后删掉不需要的冗余扩展。
 
 使用 $迁移类vscode的扩展
-- migrationMode: one-time
 - sourceEditor: vscode
 - targetEditor: kiro
 - validationLevel: manual
 - cleanupStrategy: interactive
-```
-
-### 示例 2：Cursor ↔ VSCode 双向同步
-```text
-我在 Cursor 和 VSCode 之间频繁切换，
-希望两边的扩展保持一致。
-
-使用 $迁移类vscode的扩展
-- migrationMode: continuous
-- sourceEditor: cursor
-- targetEditor: vscode
-```
-
-### 示例 3：团队批量部署标准扩展集
-```text
-团队有 10 台开发机，需要统一安装相同的扩展。
-
-使用 $迁移类vscode的扩展
-- migrationMode: batch
-- sourceEditor: vscode
-- targetEditor: vscode
 ```
 
 ## 依赖与环境

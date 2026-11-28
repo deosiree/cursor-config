@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-01",
+    "prefer": "A",
+    "margin": "slight",
+    "A_checks_passed": 4,
+    "B_checks_passed": 3,
+    "reason": "A 清楚区分 intention 总入口的触发判断与路由职责，以及 feature 子技能的具体测试职责；也说明输入、交付和失败处理。B 的输入输出、失败处置及推演基线说明更完整，但没有 intention/feature 职责分层，因此略偏向 A。",
+    "fact_claim": "A 的 answer.md 声称操作步骤与命令记录在 transcript.md，B 的 answer.md 声称附 transcript.md；递归枚举 A、B 各自产物均未发现该文件。验证方法：仅检查两个盲评目录内的递归文件清单。"
+  }
+]

@@ -141,7 +141,7 @@ nuwa-skill/
 │   └── skill-template.md       # スキル生成テンプレート
 └── examples/
     ├── naval-perspective/       # Naval完全例 + 調査データ
-    └── elon-musk-perspective/   # マスク完全例 + 調査データ
+    └── elon-musk-perspective/   # 調査資料のみ
 ```
 
 調査プロセスはすべて透明だ。examplesには完全な調査ファイルが含まれており、情報がどのように収集・フィルタリングされ、メンタルモデルになったかを確認できる。

@@ -12,7 +12,6 @@
 
 ```text
 write-skill/
-├── write-skill-lite/        # 5 分钟上手入口（新用户优先读此）
 ├── README.md
 ├── SKILL.md
 ├── intention-skills/
@@ -24,10 +23,6 @@ write-skill/
 ```
 
 ## 目录职责
-- `write-skill-lite/`
-  - 5 分钟上手入口，≤200 字触发到行动的决策表。
-  - 新用户、忘记流程时的快速查阅点。
-  - 完整版路由仍走 `SKILL.md`。
 - `SKILL.md`
   - 父级 agent 入口。
   - 只负责分类、路由、人工门禁、Darwin 入口。
@@ -52,10 +47,9 @@ write-skill/
 当前 README 主要保留长期背景、结构职责和演化边界，不再承接完整执行手册。
 
 ## callback 约束基线
-当前分层版 `write-skill` 不是自由演化状态，它受 `write-skill-single` 约束。
+原 single 规范已内化到当前分层版 `write-skill`，不再作为独立触发入口。
 
 约束来源：
-- `[[../write-skill-single/SKILL.md]]`
 - `[[references/write-skill-single-guardrails.md]]`
 
 这份基线要求至少满足：

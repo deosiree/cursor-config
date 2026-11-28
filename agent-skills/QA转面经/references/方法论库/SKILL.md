@@ -32,7 +32,6 @@ description: QA转面经 写作时按知识点选择嵌入方法（费曼/苏格
 
 - N/K/doc_type：`[[../../../_shared/references/技术文档-NK与doc_type契约.md]]`
 - 编排：`[[../../references/operating-guide.md]]`
-- 费曼思维源（不合并）：`.cursor/role-skills/feynman-skill`
 
 ## 新增方法
 

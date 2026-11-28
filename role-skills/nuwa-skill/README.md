@@ -245,17 +245,17 @@ nuwa-skill/
 ├── references/
 │   ├── extraction-framework.md   # 提炼方法论（想深入了解看这个）
 │   └── skill-template.md         # 生成Skill的模板
-└── examples/                          # 13个人物 + 1个主题，含完整调研数据
-    ├── steve-jobs-perspective/        # ⭐ 乔布斯（含实战对话记录）
+└── examples/                          # 角色与主题的研究资料
+    ├── steve-jobs-perspective/        # 仅保留研究资料与对话记录
     ├── paul-graham-perspective/       # Paul Graham
     ├── zhang-yiming-perspective/      # 张一鸣
-    ├── andrej-karpathy-perspective/   # Karpathy
+    ├── andrej-karpathy-perspective/   # 仅保留研究资料
     ├── ilya-sutskever-perspective/    # Ilya Sutskever
     ├── trump-perspective/             # 特朗普
     ├── mrbeast-perspective/           # MrBeast
-    ├── elon-musk-perspective/         # 马斯克
-    ├── munger-perspective/            # 查理·芒格
-    ├── feynman-perspective/           # 费曼
+    ├── elon-musk-perspective/         # 仅保留研究资料
+    ├── munger-perspective/            # 仅保留研究资料
+    ├── feynman-perspective/           # 仅保留研究资料
     ├── naval-perspective/             # Naval Ravikant
     ├── taleb-perspective/             # 塔勒布
     ├── zhangxuefeng-perspective/      # 张雪峰

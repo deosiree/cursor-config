@@ -16,7 +16,7 @@ description: 当用户请求多模型并发但未指定模型列表，需要根�
 
 - 用户自然语言请求（含任务描述）
 - `models.config.json`：`[[../../lib/models.config.json]]`
-- `modelCatalog.js`：`[[../../../translate/lib/modelCatalog.js]]`
+- `modelCatalog.js`：`[[../../../../translateTool-skills/translate/lib/modelCatalog.js]]`
 
 ## 任务分类判定
 
@@ -66,7 +66,7 @@ description: 当用户请求多模型并发但未指定模型列表，需要根�
 
 - 需确认 → 暂停等人 🔴 CHECKPOINT
 - 已确认 / 已指定 → `[[../分析-路权判定/SKILL.md]]`
-- probe_only → `[[../../feature-skills/探测-模型可用性/SKILL.md]]`
+- probe_only → `[[../../../../translateTool-skills/多模型并发调度/feature-skills/探测-模型可用性/SKILL.md]]`
 
 ## 边界
 

@@ -66,7 +66,7 @@ description: 当用户请求批量翻译但未明确 zh2en/en2ru/pipeline，或�
 ## 下一步
 
 - 翻译 → `[[../编排-翻译工作流/SKILL.md]]`
-- 探测 → `[[../../feature-skills/探测-模型可用性/SKILL.md]]`
+- 探测 → `[[../../../多模型并发调度/feature-skills/探测-模型可用性/SKILL.md]]`
 
 ## 边界
 

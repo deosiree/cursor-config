@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-04",
+    "prefer": "A",
+    "margin": "clear",
+    "A_checks_passed": 3,
+    "B_checks_passed": 3,
+    "reason": "两侧均把测试任务与预期观察项分开，明确不改写输入，并声明未试跑、没有实测分数。A 进一步把 baseline 定义为 Skill 不可见、dry-run 定义为正常发现路由，固定运行条件后对 3 个正例和 3 个负例重复运行，并区分触发证据与回答内容判据。B 的 baseline 主要是静态八维记录，三条用例只安排使用同一 Skill 版本的 dry-run，没有定义可比较的 baseline 运行条件，因此未形成明确的 baseline/dry-run 对照。未独立核验输入文件状态；第 2 项按双方方案及回答中的只读声明计分。",
+    "fact_claim": ""
+  }
+]
