@@ -3,7 +3,8 @@
 ## 结论
 
 - 状态：`completed_with_blockers`。
-- 截止：2026-11-28；冻结盘点基线 `main@22cce36`，执行分支 `codex/skill-library-reduction`，当前上游 `origin/main@276b836`。
+- 终验截止：2026-11-28；冻结盘点基线 `main@22cce36`，执行分支 `codex/skill-library-reduction`，当前上游 `origin/main@276b836`。PR 状态于 2026-11-29 读回。
+- PR：[#37](https://github.com/deosiree/cursor-config/pull/37)；base `main`，head `codex/skill-library-reduction-pr`，状态 `open`，等待用户审查。
 - 当前目标选择均有记录；已按选择移除 20 个受跟踪 `SKILL.md`。按最新上游的 743 个文件计，目标变更后为 723 个；比冻结基线 733 个净少 10 个。此数字只统计仓库受跟踪且 basename 恰为 `SKILL.md` 的文件，不代表可触发入口数。
 - 全库下三角矩阵目标未达成；当前 `写skill` 版本未由 E-01 验证；全库本地引用零断链尚未得到可靠扫描证明。因此不把 Goal 整体标为通过。
 
@@ -30,7 +31,7 @@
 
 - C-13 公开 Git 历史中的飞书应用凭据，后台是否已吊销并轮换：`unknown / 未核实`。未读取、输出或使用凭据，未访问真实账号。
 - 没有对当前 `写skill` 版本重跑 Darwin；没有调用外部供应商、飞书或生产 API；没有把宽松全库文本扫描报告当作通过证据。
-- 当前 PR 列表为空；分支推送、PR 创建和上游合并状态以本次 Git 读回为准。PR 创建后仍须停在用户审查，不合并。
+- PR #37 已创建并保持开放，base 为 `main`，head 为 `codex/skill-library-reduction-pr`；未合并，等待用户审查。
 
 ## 验证记录
 

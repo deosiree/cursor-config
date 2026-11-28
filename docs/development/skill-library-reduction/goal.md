@@ -11,9 +11,10 @@
 - `diagnosticBase`: `main@22cce36`
 - `executionBase`: `main@4eae3db`
 - `executionBranch`: `codex/skill-library-reduction`
+- `pullRequest`: [#37](https://github.com/deosiree/cursor-config/pull/37) (`base=main`, `head=codex/skill-library-reduction-pr`, `status=open`)
 - `executionCheckout`: `F:\Documents\Repertory\k3code\cursor-config-skill-reduction`
 - `documentRoot`: `docs/development/skill-library-reduction/`
-- `lastReviewedAt`: `2026-11-28`
+- `lastReviewedAt`: `2026-11-29`
 
 ## 初始目标
 
@@ -46,7 +47,7 @@
 - 不逐项改写全部技能，不给没有重叠证据的技能做普遍性“质量优化”。
 - 不因年龄、文件数、缺少 frontmatter 或未发现调用记录而单独删除技能。
 - 不删除、移动或改写 `agent-skills/translate` 与 `translateTool-skills/translate` 下的样例、术语、输入和输出资料；本轮确定全部保留。
-- 不自动合并 PR。用户已明确授权将 `codex/skill-library-reduction` 推送到 `origin` 并向 `main` 创建 PR；创建后停在待审查状态。
+- 不自动合并 PR。用户已授权将改动推送到 `origin` 并向 `main` 创建 PR；PR #37 的 head 为 `codex/skill-library-reduction-pr`，当前开放并等待审查。
 
 ## 约束与已确认决策
 
@@ -58,7 +59,7 @@
 | D-04 | 使用 MIT 公理设计的 FR/DP 矩阵分析耦合；下三角是目标，对角矩阵是更优结果 | 用户本轮指示；MIT 资料 | `confirmed` |
 | D-05 | 10 个审查分片读互斥路径、各写独立报告，最后由一个协调节点归并；运行时最多 4 个总槽位（含主代理），因此最多 3 个审查代理同时活动，按空槽滚动补位 | 用户要求 10 路；当前运行时能力 | `confirmed` |
 | D-06 | 翻译目录内的样例、术语和输入/输出资料全部保留 | 用户本轮明确确认 | `confirmed` |
-| D-07 | 用 `gh` CLI 创建本批 Issue；用户另已授权推送功能分支并创建指向 `main` 的 PR；创建后等用户审查，不合并 | 用户本轮明确授权 | `confirmed` |
+| D-07 | 用 `gh` CLI 创建本批 Issue；用户另已授权推送功能分支并创建指向 `main` 的 PR；PR #37 使用 `codex/skill-library-reduction-pr`，保持开放并等待用户审查，不合并 | 用户本轮明确授权 | `confirmed` |
 | D-08 | 基于 `main@22cce36` 的初始 8×8 高层矩阵有耦合，FR3/FR4 与 DP3/DP4 构成全 X 子块；它只作历史基线，不能替代本轮从实际技能能力重建的矩阵 | 历史会话设计分析 | `confirmed` |
 | D-09 | 候选比较文档并列展示文件体量、历史迭代次数、名称等信号及能力/使用/评测证据，由用户最终勾选各替代组的保留项；未勾选组不得删除 | 用户回答 Q-01 | `confirmed` |
 | D-10 | `写skill` 属于经用户确认的高频使用能力；迭代次数一般不得降低其保留优先级，使用证据与历史迭代分栏记录 | 用户回答 Q-02 | `confirmed` |
@@ -105,7 +106,7 @@
 - [x] 最终矩阵的 FR/DP 定义真实、稳定；下三角目标未达成，结构性阻塞已公开。
 - [x] 所有删除均可追溯到已批准范围及能力承接/用户确认不再需要的证据。
 - [x] 已知失效路由与引用已修复；公开历史凭据的后台吊销/轮换状态仍未知，并保留为外部风险。
-- [ ] Issue #22 至 #27 已创建并读回；获准的分支推送和 PR 创建完成后，停在待用户审查，不合并。
+- [x] Issue #22 至 #27 已创建并读回；PR #37 已创建，目标分支为 `main`，head 为 `codex/skill-library-reduction-pr`，状态开放并等待用户审查，不合并。
 
 ## 目标变更记录
 
