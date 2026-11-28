@@ -6,7 +6,7 @@
 - 仓库：`deosiree/cursor-config`
 - 诊断基线：`main@22cce36`
 - 预期 PR 目标：`main`（用户已授权推送功能分支并创建 PR；禁止合并）
-- 最后核对 GitHub：`2026-11-29`；开放 Issue 为 #17、#22 至 #27；PR [#37](https://github.com/deosiree/cursor-config/pull/37) 为开放状态，base `main`，head `codex/skill-library-reduction-pr`。
+- Issue 状态最近核对于 `2026-11-28`：#17、#22 至 #27 开放。PR 状态于 `2026-11-29` 读回：[#37](https://github.com/deosiree/cursor-config/pull/37) 开放，base `main`，head `codex/skill-library-reduction-pr`。
 - 本地图现状：HITL-1 已通过；六个项目 Issue 已创建并逐条读回核对；I-01 完成，冻结基线 733 条路径经十片复算无遗漏、重复或多余；I-02 基线归并完成但全局下三角目标存在结构性阻塞；E-01 已按确认测试集完成 12 次有效执行、12 组单评委盲评与计票；I-03 的逐组选择及 C-13 单独删除授权均已记录；I-04 与 I-05 已完成；I-06 终验记录见 `final-audit.md`，G-02 阻塞、G-04 当前版未验证、G-05 全库零断链未获可靠扫描证明；C-13 公开历史凭据的后台吊销/轮换状态未知
 - 依赖事实源：下方 Issue 表；Mermaid 图只作展示
 - Issue 作者：主协调者在 HITL-1 通过后使用当前 `gh` 身份创建
