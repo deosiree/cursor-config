@@ -14,17 +14,17 @@
 
 ## Issue 样例
 
-- [[issue/01-缺陷反馈.md]]：标题与正文分开；问题描述、复现、实际结果、预期结果和可观察验收。
-- [[issue/02-能力改进.md]]：标题与正文分开；现状、期望行为、验收和待确认项。
-- [[issue/03-缺空行反例与修正.md]]：展示单行挤压的问题，并给出只调整 Markdown 结构的修正版。
-- [[issue/04-通用问题单与分支基线.md]]：将通用问题单信息与本地要求的代码诊断分支、commit 基线组合。
+- [[git-skills/issue-pr-loop/assets/few-shot-example/issue/01-缺陷反馈.md]]：标题与正文分开；问题描述、复现、实际结果、预期结果和可观察验收。
+- [[git-skills/issue-pr-loop/assets/few-shot-example/issue/02-能力改进.md]]：标题与正文分开；现状、期望行为、验收和待确认项。
+- [[git-skills/issue-pr-loop/assets/few-shot-example/issue/03-缺空行反例与修正.md]]：展示单行挤压的问题，并给出只调整 Markdown 结构的修正版。
+- [[git-skills/issue-pr-loop/assets/few-shot-example/issue/04-通用问题单与分支基线.md]]：将通用问题单信息与本地要求的代码诊断分支、commit 基线组合。
 
 这些样例是根据用户认可的历史结构脱敏整理，不是历史 Issue 的逐字副本。反例只用于识别格式错误，不要复制到新 Issue。
 
 ## PR 样例
 
-- [[pr/自有仓库-中文.md]]：自有仓库的中文标题与正文，验证部分只放实际结果。
-- [[pr/外部仓库-英文.md]]：外部仓库明确要求英文时，保留其模板结构并使用英文。
-- [[pr/通用信息与TranslationTool-DCM结合.md]]：将 GitHub PR 的通用审阅信息映射进用户提供的 DCM 本地章节；展示合并前不填写未来的合并事实。
+- [[git-skills/issue-pr-loop/assets/few-shot-example/pr/自有仓库-中文.md]]：自有仓库的中文标题与正文，验证部分只放实际结果。
+- [[git-skills/issue-pr-loop/assets/few-shot-example/pr/外部仓库-英文.md]]：外部仓库明确要求英文时，保留其模板结构并使用英文。
+- [[git-skills/issue-pr-loop/assets/few-shot-example/pr/通用信息与TranslationTool-DCM结合.md]]：将 GitHub PR 的通用审阅信息映射进用户提供的 DCM 本地章节；展示合并前不填写未来的合并事实。
 
 PR 的目的、关联 Issue、改动内容、验证、未运行检查和风险按需组织。未运行的检查写 `not-run`，不得把假设或样例结果写成通过。

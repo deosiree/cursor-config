@@ -50,14 +50,14 @@ should-not-trigger:
 | **自动化测试-角色Tab校验** | 弹窗 Tab 切换 + 表单错误断言 | → `opencli-ux-role-tab-validation/`（直接路由） |
 | **自动化测试-菜单路由判重** | 项目切换 + 路由路径 blur 异步判重断言 | → `opencli-ux-menu/`（直接路由） |
 | **自动化测试-API白名单表格E2E** | 菜单「白名单」弹窗、真实 API 插种、表格滚动条、50 条、sys-menu-whitelist-btn | → `opencli-ux-api-whitelist/`（直接路由） |
-| **自动化测试-菜单权限合并导入** 🆕 | 权限合并 YAML 预览/导入、`ImportProjectMenuTree`、`[100000]未知错误`、SSH 查 ERRO、自动补 id | → `opencli-ux-menu-import/` + [[references/场景-菜单导入与SSH联调.md]] + `ssh-skills/feature-skills/ssh-k8s-浏览后端日志/` |
-| **自动化测试-权限/isOwner/Header** | isOwner bypass、sessionStorage 诊断、登录后个人中心下拉 | → [[references/场景-权限与登录态诊断.md]] + `opencli-ux-user-perm/feature-skills/权限后门与Header诊断/` |
-| **自动化测试-其他场景** | 端到端校验（操作→断言） | → [[references/场景-自动化测试.md]] — 路由到子 skill 或通用流程 |
-| **手动点击自动化** | 模拟人工操作：点按钮、填表单、切换 Tab、截图 | → [[references/场景-手动点击自动化.md]] |
-| **爬虫与数据提取** | SPA / JS 渲染站点提取全文或结构化数据 | → [[references/场景-爬虫与数据提取.md]] |
-| **登录会话管理** | 先登录再执行后续操作 | → [[references/场景-手动点击自动化.md#登录会话]]（共用） |
-| **批量用户角色分配** 🆕 | 用户列表批量分配角色，逐用户勾选+提交 | → [[references/场景-批量用户角色分配.md]] — 自生长（2026-06-06） |
-| **双会话权限E2E** 🆕 | admin 配置角色 + test 用户验证，覆盖权限依赖关系，`--profile` 隔离 | → [[references/场景-双会话权限E2E.md]] — 自生长（2026-06-06） |
+| **自动化测试-菜单权限合并导入** 🆕 | 权限合并 YAML 预览/导入、`ImportProjectMenuTree`、`[100000]未知错误`、SSH 查 ERRO、自动补 id | → `opencli-ux-menu-import/` + [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-菜单导入与SSH联调.md]] + `ssh-skills/feature-skills/ssh-k8s-浏览后端日志/` |
+| **自动化测试-权限/isOwner/Header** | isOwner bypass、sessionStorage 诊断、登录后个人中心下拉 | → [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-权限与登录态诊断.md]] + `opencli-ux-user-perm/feature-skills/权限后门与Header诊断/` |
+| **自动化测试-其他场景** | 端到端校验（操作→断言） | → [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-自动化测试.md]] — 路由到子 skill 或通用流程 |
+| **手动点击自动化** | 模拟人工操作：点按钮、填表单、切换 Tab、截图 | → [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-手动点击自动化.md]] |
+| **爬虫与数据提取** | SPA / JS 渲染站点提取全文或结构化数据 | → [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-爬虫与数据提取.md]] |
+| **登录会话管理** | 先登录再执行后续操作 | → [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-手动点击自动化.md#登录会话管理]]（共用） |
+| **批量用户角色分配** 🆕 | 用户列表批量分配角色，逐用户勾选+提交 | → [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-批量用户角色分配.md]] — 自生长（2026-06-06） |
+| **双会话权限E2E** 🆕 | admin 配置角色 + test 用户验证，覆盖权限依赖关系，`--profile` 隔离 | → [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-双会话权限E2E.md]] — 自生长（2026-06-06） |
 | **以上都不是** 🆕 | 新场景 / 不匹配上述任何条件 | → [[#自生长流程]] — 自生长：参照模板 scaffold 新子 skill + 更新此表 |
 
 每个场景文件包含：

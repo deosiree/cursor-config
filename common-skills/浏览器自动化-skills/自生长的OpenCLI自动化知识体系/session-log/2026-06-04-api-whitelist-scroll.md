@@ -19,7 +19,7 @@
 - ~~`apex_dev/.opencli-state-p2ejw7ww.txt`~~
 - ~~`opencli-ux-menu/scripts/test-api-whitelist-table-scroll.ps1`（wrapper）~~
 
-以 `opencli-ux-api-whitelist/scripts/` 为准。plan 正文 [`docs/plans/2026-03-09-security-login-policy-design-implementation.md`](../../../docs/plans/2026-03-09-security-login-policy-design-implementation.md) 未改。
+以 `opencli-ux-api-whitelist/scripts/` 为准。plan 正文 `docs/plans/2026-03-09-security-login-policy-design-implementation.md` 未改。
 
 ## 命令
 

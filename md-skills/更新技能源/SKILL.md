@@ -55,7 +55,7 @@ flowchart LR
 
 ## 完整示例
 
-完整操作过程见 [[assets/few-shot-example/]]。
+完整操作过程见 [[md-skills/更新技能源/assets/few-shot-example]]。
 
 ## 关联 skill
 

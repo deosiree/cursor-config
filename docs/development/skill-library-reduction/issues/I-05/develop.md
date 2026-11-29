@@ -37,3 +37,5 @@
 ## 验证记录
 
 共享入口 Fan-in 已由协调者单写完成。目标克隆中的静态路由复核确认周报使用官方 Skill/MVP 优先、OpenCLI/内置浏览器回退；被 C-13 删除的是 `feishu2md` 专用入口包，通用 OpenCLI 下载 Skill 仍存在并由有效路径引用。详细终态证据见 [[../../evaluations/static-reference-audit.md]] 和 [[../../final-audit.md]]。
+
+2026-11-29 运行 `python scripts/check-markdown-references.py`：从索引和未忽略文件枚举 9,635 条仓库路径，扫描 2,901 份 Markdown；失效本地目标、歧义 wikilink、大小写不匹配、缺失锚点、未解析片段及解析错误均为 0。另运行 `node scripts/check-skill-inventory-coverage.mjs`，733 条冻结路径在十片中各出现一次。G-05 记为 `partial`：独立 HTML、非 Markdown 路由文本、仓库外配置和显式跳过的占位/非本地目标不在上述零错误证明范围内。

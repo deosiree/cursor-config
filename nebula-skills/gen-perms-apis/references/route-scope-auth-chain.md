@@ -1,10 +1,13 @@
 # 路由作用域鉴权链路（RoutePermDict）
 
 > 权威来源：`apex_dev` 提交 `1851a7dd`（路由作用域）+ 2026-07 路由鉴权迭代剥离重构 + 基座接管路由鉴权  
-> 源码入口：[`apex_dev/src/services/permissions.ts`](../../../../Repertory/Sieyuan/nebula/apex_dev/src/services/permissions.ts)  
-> opsdeck 同步：[`opsdeck/src/services/permissions.ts`](../../../../Repertory/Sieyuan/nebula/opsdeck/src/services/permissions.ts)（2026-07-08 迭代剥离对齐）  
-> 子应用守卫：[`apex_dev/src/router/index.ts`](../../../../Repertory/Sieyuan/nebula/apex_dev/src/router/index.ts)（仅 `load`，不做 `/404`）  
-> 基座路由鉴权：[`microfb/src/plugins/permission.ts`](../../../../Repertory/Sieyuan/nebula/microfb/src/plugins/permission.ts)
+> 源码入口：`apex_dev/src/services/permissions.ts`
+>
+> opsdeck 同步：`opsdeck/src/services/permissions.ts`（2026-07-08 迭代剥离对齐）
+>
+> 子应用守卫：`apex_dev/src/router/index.ts`（仅 `load`，不做 `/404`）
+>
+> 基座路由鉴权：`microfb/src/plugins/permission.ts`
 
 ## 职责拆分（基座 vs 子应用）
 

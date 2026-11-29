@@ -5,7 +5,7 @@
 
 ## 推演方法
 
-1. 读 [[../SKILL.md]] RED → intention → feature 路由
+1. 读 [[../../SKILL.md]] RED → intention → feature 路由
 2. 对照 `nebula/apex_dev` 已有 gitignored 实现（3545/3570/3571）
 3. 按 Darwin 9 维 dim8「实测表现」打分（1–10）
 

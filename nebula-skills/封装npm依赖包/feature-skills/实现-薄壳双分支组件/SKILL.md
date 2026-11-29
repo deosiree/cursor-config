@@ -28,7 +28,7 @@ description: 在 nebula-ui 实现无业务依赖的薄壳组件；支持双分�
 
 | 触发 | 一线 | 兜底 |
 |---|---|---|
-| clearable=false 时眼睛消失 | 去掉 suffix 模板根上的 v-if | 读 [[references/NeSecretInput踩坑]] |
+| clearable=false 时眼睛消失 | 去掉 suffix 模板根上的 v-if | 读 [[nebula-skills/封装npm依赖包/references/NeSecretInput踩坑]] |
 | 浏览器仍弹密码提示 | 确认默认非 password；检查 name/autocomplete | 文档标明需 `nativePwd` 才开启提示 |
 | 类型报错 peer 缺失 | 不把 element-plus 写入 dependencies | 查 peer + vite external |
 

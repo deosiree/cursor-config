@@ -109,14 +109,14 @@ Phase 1 (HTTP dry_run) ───→ OK ───→ 输出契约，结束
 | Phase 2 拿到 ERRO 后 | 「SSH 查到的真实错误：`{erroLine}`。根据此错误修复 YAML，继续？(y/n)」 |
 | 补 id 前 | 「将把以下 perm→id 写入补丁 YAML：`{patchedIds}`，确认？(y/n)」 |
 
-## 核心脚本（相对本 skill）
+## 核心脚本（位于 nebula 仓库的 `docs/menu/scripts/`）
 
 | 脚本 | 用途 |
 |------|------|
-| [`scripts/menu_import_preview_loop.py`](scripts/menu_import_preview_loop.py) | ensure id + merge + HTTP dry_run 循环 |
-| [`scripts/ensure-patch-menu-ids.py`](scripts/ensure-patch-menu-ids.py) | 把 API 返回 id 写回补丁 |
-| [`scripts/menu-import-ux.config.json`](scripts/menu-import-ux.config.json) | API base、wire project、路径 |
-| [`scripts/run-ensure-items.json`](scripts/run-ensure-items.json) | 待补 id 的 perm 清单 |
+| `docs/menu/scripts/menu_import_preview_loop.py` | ensure id + merge + HTTP dry_run 循环 |
+| `docs/menu/scripts/ensure-patch-menu-ids.py` | 把 API 返回 id 写回补丁 |
+| `docs/menu/scripts/menu-import-ux.config.json` | API base、wire project、路径 |
+| `docs/menu/scripts/run-ensure-items.json` | 待补 id 的 perm 清单 |
 
 产物 YAML：`docs/menu/菜单树0602_1455_权限合并.yaml`
 

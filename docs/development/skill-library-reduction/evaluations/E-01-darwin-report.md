@@ -3,7 +3,7 @@
 ## 范围与方法
 
 - 测试集：[[test-set-proposal.md]]，W-01 至 W-04；W-01/W-02 为 dev，W-03/W-04 为 holdout。
-- 可复核执行产物、快照、隔离输入、脱敏盲评副本、12 份票据及 A/B 映射已归档：[[E-01/artifacts/README.md]]；冻结检查项逐项复核见 [[E-01-check-item-audit.md]]。
+- 可复核执行产物、快照、隔离输入、脱敏盲评副本、12 份票据及 A/B 映射已归档：[[docs/development/skill-library-reduction/evaluations/E-01/artifacts/README.md]]；冻结检查项逐项复核见 [[E-01-check-item-audit.md]]。
 - 三种条件：完整 `写skill` 套件、standalone `write-skill-single`、裸跑。每条任务三组两两比较，共 12 组。
 - 每组由 1 位评委查看随机化 A/B 产物。评委不看源方法 `SKILL.md`、执行记录、密钥或其他评委目录；盲评副本中包含被评产物自身生成的 `SKILL.md`。
 - 原始票据按 12 个 `Pnn/j1` 保存，只能核实 12 组各有一票；票据不能证明不同组的评委身份彼此独立，也不能证明 3 槽轮转。

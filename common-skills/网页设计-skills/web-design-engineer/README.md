@@ -51,7 +51,7 @@ your-project/
 └── ...
 ```
 
-Or use the Claude Code plugin marketplace from the collection root — see the [top-level README](../../README.md#install).
+Or use the Claude Code plugin marketplace from the collection root — see the [top-level README](../../README.md).
 
 The agent will automatically pick up the skill when your request involves visual/interactive front-end work.
 
@@ -121,7 +121,7 @@ The agent will automatically pick up the skill when your request involves visual
 
 The skill ships **25 named recipes**, each tied to a real brand, studio, or designer. Every recipe has a working, full-page artefact in the demo gallery — not a shared template, not a thumbnail mood-board, but the form each recipe was actually designed for: an apothecary product page for Aesop, a trading workstation for Bloomberg Terminal, a Saul-Bass poster for Mid-Century, a Y2K portal for Retrofuturism. Browse by school below, pick the one whose vibe matches your brief, or read the spec file at `references/style-recipes/<recipe>.md`. Click any preview to open the full-resolution 2:1 frame.
 
-> Frames are real artefacts rendered by the live React + Vite gallery at [`demo/web-design-engineer-demo`](../../demo/web-design-engineer-demo/) — same fonts, same palettes, same signature moves as the recipe spec. Each demo is in `src/recipes/<id>.tsx`.
+> Frames are real artefacts rendered by the live React + Vite gallery at `demo/web-design-engineer-demo/` — same fonts, same palettes, same signature moves as the recipe spec. Each demo is in `src/recipes/<id>.tsx`.
 
 ### Editorial / Minimalist · 5 recipes
 
@@ -399,13 +399,13 @@ cd demo/web-design-engineer-demo
 npm install && npm run dev    # http://localhost:5181/
 ```
 
-Hash-routed URLs (`#/linear`, `#/aesop`, …) deep-link to any recipe. Press `H` to toggle the recipe HUD, `Esc` to return to the gallery. See the demo's own [README](../../demo/web-design-engineer-demo/README.md) for layout details.
+Hash-routed URLs (`#/linear`, `#/aesop`, …) deep-link to any recipe. Press `H` to toggle the recipe HUD, `Esc` to return to the gallery. See the demo's own `demo/web-design-engineer-demo/README.md` for layout details.
 
 ---
 
 ## Before & after: skill on / off
 
-The repository's [`demo/web-design-demo/`](../../demo/web-design-demo) directory contains side-by-side comparisons of pages generated with and without this skill, using identical prompts. Open [`demo/web-design-demo/demo2/index.html`](../../demo/web-design-demo/demo2/index.html) for a side-by-side viewer.
+The repository's `demo/web-design-demo/` directory contains side-by-side comparisons of pages generated with and without this skill, using identical prompts. Open `demo/web-design-demo/demo2/index.html` for a side-by-side viewer.
 
 ### Demo 1: Space Exploration Museum
 
@@ -434,7 +434,7 @@ The repository's [`demo/web-design-demo/`](../../demo/web-design-demo) directory
 | **Motion** | Slow Ken Burns on hero image (24s cycle), film-grain texture overlay |
 | **Navigation** | `mix-blend-mode: difference` masthead — seamless across light/dark sections |
 
-> The original Claude Design system prompt that inspired this skill is preserved at [`dist/prompt/claude-design-system-prompt.md`](../../dist/prompt/claude-design-system-prompt.md).
+> The original Claude Design system prompt that inspired this skill is preserved at `dist/prompt/claude-design-system-prompt.md`.
 
 ---
 

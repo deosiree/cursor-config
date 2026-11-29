@@ -37,4 +37,4 @@ def test_csv_{id}_example(self, session, case_report, ...):
 
 复杂用例另建：`docs/automation/{id}.md` + registry `automation_doc`。
 
-见 [[../../references/case-report-terminal-spec.md]]、[[../../feature-skills/接入-用例验证摘要与中文终端/SKILL.md]]。
+见 [[../../../references/case-report-terminal-spec.md]]、[[../../../feature-skills/接入-用例验证摘要与中文终端/SKILL.md]]。

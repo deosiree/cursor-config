@@ -96,4 +96,4 @@ Round 6 为可观测性 plan 落地后再评，**不启动新一轮 hill-climbin
 
 ## 日志
 
-[[darwin-results.tsv]] · [[dry-run-evaluation.md]] · [[final-report.md]]
+[[./results/darwin-results.tsv]] · [[./results/dry-run-evaluation.md]] · [[./results/final-report.md]]

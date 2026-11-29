@@ -28,4 +28,4 @@
 
 ## 路由
 
-仍走父级 [`SKILL.md`](../../SKILL.md) 口诀；gateway 细节见 [`api-gateway-add`](../../../nebula-skills/api-gateway-add/SKILL.md) 若需新建接口。
+仍走父级 [`SKILL.md`](../../SKILL.md) 口诀；gateway 细节见 [`api-gateway-add`](../../../../nebula-skills/api-gateway-add/SKILL.md) 若需新建接口。

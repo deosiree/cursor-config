@@ -6,7 +6,7 @@
 API契约: "F:\\Documents\\Repertory\\Sieyuan\\nebula\\docs\\api\\seccenter.swagger.json"
 补充契约路径:
   - "F:\\Documents\\Repertory\\Sieyuan\\nebula\\docs\\api\\dbres.json"
-约束与边界文件: "[[references/default-project-boundary.md]]"
+约束与边界文件: "[[nebula-skills/gen-perms-apis/references/default-project-boundary.md]]"
 路由入口: "src/router/index.ts"
 视图根目录: "src/views"
 组件根目录: "src/components"
@@ -20,7 +20,7 @@ output_file: "apex_dev-route-component-perm-api.md"
 api_contract: "F:\\Documents\\Repertory\\Sieyuan\\nebula\\docs\\api\\seccenter.swagger.json"
 extra_api_contracts:
   - "F:\\Documents\\Repertory\\Sieyuan\\nebula\\docs\\api\\dbres.json"
-boundary_file: "[[references/default-project-boundary.md]]"
+boundary_file: "[[nebula-skills/gen-perms-apis/references/default-project-boundary.md]]"
 router_entry: "src/router/index.ts"
 views_root: "src/views"
 components_root: "src/components"

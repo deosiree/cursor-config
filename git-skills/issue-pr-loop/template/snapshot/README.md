@@ -4,12 +4,12 @@
 
 ## 文件
 
-- [[request-inbox.md]]：独立的旧项目通知反馈 intake 案例，不属于下方资产盘点 Goal。
-- [[goal.md]]：初始目标和 `G-*` 验收条件。
-- [[issue-graph.md]]：`I-01 → I-02 → I-03` 的依赖关系。
-- [[issues/I-01/develop.md]]：单 Issue 开发计划与证据记录。
-- [[issues/I-02/develop.md]]：受前置依赖阻塞的消费端 Issue。
-- [[issues/I-03/develop.md]]：所有功能合并后执行的终验与文档工作。
+- [[git-skills/issue-pr-loop/template/snapshot/request-inbox.md]]：独立的旧项目通知反馈 intake 案例，不属于下方资产盘点 Goal。
+- [[git-skills/issue-pr-loop/template/snapshot/goal.md]]：初始目标和 `G-*` 验收条件。
+- [[git-skills/issue-pr-loop/template/snapshot/issue-graph.md]]：`I-01 → I-02 → I-03` 的依赖关系。
+- [[git-skills/issue-pr-loop/template/snapshot/issues/I-01/develop.md]]：单 Issue 开发计划与证据记录。
+- [[git-skills/issue-pr-loop/template/snapshot/issues/I-02/develop.md]]：受前置依赖阻塞的消费端 Issue。
+- [[git-skills/issue-pr-loop/template/snapshot/issues/I-03/develop.md]]：所有功能合并后执行的终验与文档工作。
 
 ## 贯通关系
 

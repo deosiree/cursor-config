@@ -5,7 +5,7 @@
 
 ## 推演方法
 
-1. 读 [[../SKILL.md]] RED → intention → feature 路由
+1. 读 [[../../SKILL.md]] RED → intention → feature 路由
 2. 对照 `nebula/seccenter/hytests` 已有实现
 3. 按 Darwin 9 维 dim8「实测表现」打分（1–10）
 
@@ -113,4 +113,4 @@
 
 ## full_test 缺口（P0）
 
-在 Gateway 环境对 `pytest test_mvp_menu_9909_9913.py -k 9909 -v` **实跑 1 次**，可将 dim8 上限从 dry_run 推到 full_test 可信区间。详见 [[final-report.md]]。
+在 Gateway 环境对 `pytest test_mvp_menu_9909_9913.py -k 9909 -v` **实跑 1 次**，可将 dim8 上限从 dry_run 推到 full_test 可信区间。详见 [[test-skills/基于测试用例写后端的pytest自动化测试/evals/results/final-report.md]]。

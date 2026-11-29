@@ -19,7 +19,7 @@ should-not-trigger:
 
 # 角色 Tab 校验跳转自动化
 
-> 验证 [`useTabValidation`](../../../apex_dev/src/composables/useTabValidation.ts) 在角色新增弹窗中的 Tab 跳转行为。
+> 验证 `apex_dev/src/composables/useTabValidation.ts` 在角色新增弹窗中的 Tab 跳转行为。
 
 ## 快速启动
 
@@ -114,6 +114,6 @@ bash role-tab-validation.sh --profile local --skip-login
 - 核心用例：`role-tab-validation.sh`
 - 配置：`config/ux-test.config.json`
 - 踩坑：`references/role-tab-pitfalls.md`
-- 源码落点：[`useTabValidation.ts`](../../../apex_dev/src/composables/useTabValidation.ts)
+- 源码落点：`apex_dev/src/composables/useTabValidation.ts`
 - 主路由：[`自生长的OpenCLI自动化知识体系/SKILL.md`](../SKILL.md) → 路由到本 skill
 - 公共模式：父级 [`references/公共模式与反模式.md`](../references/公共模式与反模式.md)（本 skill `lib/common.sh` 使用了 P2 click→eval 兜底、P6 el-overlay 弹窗模式）

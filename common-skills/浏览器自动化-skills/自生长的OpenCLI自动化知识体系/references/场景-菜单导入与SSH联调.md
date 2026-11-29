@@ -81,5 +81,5 @@ python scripts/menu_import_preview_loop.py
 
 ## 业务文档
 
-- [`docs/menu/导入失败排查-100000.md`](../../../../docs/menu/导入失败排查-100000.md)
-- [`docs/menu/merge-perm-patch.py`](../../../../docs/menu/merge-perm-patch.py)
+- `docs/menu/导入失败排查-100000.md`
+- `docs/menu/merge-perm-patch.py`

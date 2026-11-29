@@ -62,7 +62,7 @@
 
 ## BaseListToolbar 间距约定
 
-形态 B/C/D 及 `PageTabShell`（内嵌 `BaseListToolbar`）的间距由 [`BaseListToolbar.vue`](../../../apex_dev/src/components/ListToolbar/BaseListToolbar.vue) 统一维护，业务页勿再加 `ml-12px` 或自定义 filters gap。
+形态 B/C/D 及 `PageTabShell`（内嵌 `BaseListToolbar`）的间距由 `apex_dev/src/components/ListToolbar/BaseListToolbar.vue` 统一维护，业务页勿再加 `ml-12px` 或自定义 filters gap。
 
 | 区域 | 规则 | 像素 |
 |------|------|------|

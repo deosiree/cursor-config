@@ -73,7 +73,7 @@ description: Nebula 跨仓把业务仓可复用 UI 抽进 @nebula/ui：边界判
 | 本地 link 解析不到 `@nebula/ui` | 查 `.pnpmfile.cjs` / workspace protocol | 改用 `file:../nebula-ui`，写入联调笔记后继续 |
 | build 把 peer 打进 bundle | 查 vite `external` 与 peerDependencies | 对照 [[联调-本地link与peer]]；重建 dist 后再 link |
 | 消费者升版后缺样式 | 确认 `import '@nebula/ui/style.css'` | 查 `package.json` exports `./style.css`；缺则先修库仓 exports |
-| `#suffix` 根上 `v-if` 导致无眼睛 | 始终声明 `#suffix`，`v-if` 只挂图标 | 对照 [[references/NeSecretInput踩坑]] 复现表 |
+| `#suffix` 根上 `v-if` 导致无眼睛 | 始终声明 `#suffix`，`v-if` 只挂图标 | 对照 [[nebula-skills/封装npm依赖包/references/NeSecretInput踩坑]] 复现表 |
 | 用户要求密码策略壳一并入库 | 拒绝；引用反模式黑名单 | 🛑 STOP：只允许核入库，壳 path 列在 `stayInRepo` |
 | `sourceComponentPath` 不存在 | 用 `rg`/`Glob` 按组件名反查 | 🛑 STOP：列入 `missingFacts`，禁止猜路径写码 |
 | examples 页挂了但路由未注册 | 对照现有 `NeSecretInputDoc` 导航项补注册 | 先修 examples，再宣称编排完成 |
@@ -102,13 +102,13 @@ description: Nebula 跨仓把业务仓可复用 UI 抽进 @nebula/ui：边界判
 
 **few-shot**
 
-- [[assets/few-shot-example/NeSecretInput-入库]]
+- [[nebula-skills/封装npm依赖包/assets/few-shot-example/NeSecretInput-入库]]
 
 **references**
 
-- [[references/封装检查清单]]
-- [[references/跨仓surface决策]]
-- [[references/NeSecretInput踩坑]]
+- [[nebula-skills/封装npm依赖包/references/封装检查清单]]
+- [[nebula-skills/封装npm依赖包/references/跨仓surface决策]]
+- [[nebula-skills/封装npm依赖包/references/NeSecretInput踩坑]]
 
 ## 验证要求（按序执行，全部通过才算完成）
 

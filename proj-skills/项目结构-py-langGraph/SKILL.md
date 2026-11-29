@@ -30,19 +30,19 @@ description: >-
 
 | 用户意图 | dispatch 唯一 intention |
 |----------|---------------------------|
-| 从 0 新建 Agent 项目 | [[intention-skills/策略-新建Agent项目/SKILL.md]] |
-| 已有项目，新增 LangGraph 工作流 | [[intention-skills/策略-新增图域/SKILL.md]] |
-| 已有项目，新增业务域（审核/批处理） | [[intention-skills/策略-新增服务域/SKILL.md]] |
-| 目录混乱、orchestration/平铺/graph 根杂物 | [[intention-skills/策略-重构反模式/SKILL.md]] |
-| 只写/补 graph 域 README | [[feature-skills/撰写-graph域README双轨Mermaid/SKILL.md]] |
-| 不确定属于哪类 | [[intention-skills/路由-结构任务/SKILL.md]] |
+| 从 0 新建 Agent 项目 | [[proj-skills/项目结构-py-langGraph/intention-skills/策略-新建Agent项目/SKILL.md]] |
+| 已有项目，新增 LangGraph 工作流 | [[proj-skills/项目结构-py-langGraph/intention-skills/策略-新增图域/SKILL.md]] |
+| 已有项目，新增业务域（审核/批处理） | [[proj-skills/项目结构-py-langGraph/intention-skills/策略-新增服务域/SKILL.md]] |
+| 目录混乱、orchestration/平铺/graph 根杂物 | [[proj-skills/项目结构-py-langGraph/intention-skills/策略-重构反模式/SKILL.md]] |
+| 只写/补 graph 域 README | [[proj-skills/项目结构-py-langGraph/feature-skills/撰写-graph域README双轨Mermaid/SKILL.md]] |
+| 不确定属于哪类 | [[proj-skills/项目结构-py-langGraph/intention-skills/路由-结构任务/SKILL.md]] |
 
 ## Agent 执行流程
 
 1. **读输入契约** — 提取 `targetRepo`、`taskType`、`workflowName`/`domainName`
 2. **🔴 CHECKPOINT · 路由** — 按上表 dispatch **唯一** intention；`taskType` 不明则走 `路由-结构任务`
 3. **执行 intention GREEN 步骤** — 只读被 dispatch 的 SKILL.md，按序产出
-4. **🔴 CHECKPOINT · 自检** — 对照 [[assets/skill-output-checklist.md]] 逐项勾选
+4. **🔴 CHECKPOINT · 自检** — 对照 [[proj-skills/项目结构-py-langGraph/assets/skill-output-checklist.md]] 逐项勾选
 5. **输出** — 目录树 diff + 新建/修改文件清单 + 待跑 `pytest -v`
 
 ## 失败模式与 Fallback
@@ -53,8 +53,8 @@ description: >-
 | `taskType` 无法推断 | dispatch `路由-结构任务`，最多追问 2 个澄清问题 | 仍不明 → 🛑 STOP，给出 4 选 1 菜单 |
 | 目标仓库无 `app/graph/` 或 `app/services/` | 若用户要增域 → 先 dispatch `策略-新建Agent项目` 搭骨架 | 用户拒绝新建 → 🛑 STOP |
 | 重构后 `pytest` 失败 | 回滚 import 替换，逐文件迁移；**不改测试断言** | 3 轮仍红 → 🛑 STOP，输出失败用例与 diff |
-| Mermaid 预览报 lexical error | 节点/边标签含 `:` `/` `?` 英文 → 改为 `node["标签"]` | 见 [[references/Mermaid双轨写作规范.md]] |
-| mock LLM 不生效 | patch 路径改为 `graph/<workflow>/builder.py` 内节点函数名 | 见 [[references/测试共置与mock约定.md]] |
+| Mermaid 预览报 lexical error | 节点/边标签含 `:` `/` `?` 英文 → 改为 `node["标签"]` | 见 [[proj-skills/项目结构-py-langGraph/references/Mermaid双轨写作规范.md]] |
+| mock LLM 不生效 | patch 路径改为 `graph/<workflow>/builder.py` 内节点函数名 | 见 [[proj-skills/项目结构-py-langGraph/references/测试共置与mock约定.md]] |
 
 ## 执行反例黑名单（本 skill 运行时不要做）
 
@@ -121,7 +121,7 @@ description: >-
 
 ## 验收与 evals
 
-任务完成后对照 [[evals/evals.json]]：
+任务完成后对照 [[proj-skills/项目结构-py-langGraph/evals/evals.json]]：
 - `should_trigger` 场景 → 必须 dispatch 到预期 intention/feature
 - `should_not_trigger` 场景 → 必须拒答或转介其他 skill
 
@@ -139,6 +139,6 @@ description: >-
 
 ## 延伸阅读
 
-- 全项目分层：[[references/全项目分层与边界.md]]
-- Mermaid 双轨：[[references/Mermaid双轨写作规范.md]]
-- 金样项目：[[assets/few-shot-example/terminology-agent/project-tree.txt]]
+- 全项目分层：[[proj-skills/项目结构-py-langGraph/references/全项目分层与边界.md]]
+- Mermaid 双轨：[[proj-skills/项目结构-py-langGraph/references/Mermaid双轨写作规范.md]]
+- 金样项目：[[proj-skills/项目结构-py-langGraph/assets/few-shot-example/terminology-agent/project-tree.txt]]

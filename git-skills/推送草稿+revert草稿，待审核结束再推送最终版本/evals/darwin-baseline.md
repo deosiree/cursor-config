@@ -47,7 +47,7 @@
 
 ## trialPlan
 
-使用 [[test-prompts.json]]：P1–P4 做路由 dry-run；不修改用户业务仓。
+使用 [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/test-prompts.json]]：P1–P4 做路由 dry-run；不修改用户业务仓。
 
 ## keepOrRevertRule
 

@@ -56,10 +56,10 @@
 ## C-13：历史凭据与路由处置
 
 - 静态检查原始已跟踪下载入口时发现硬编码飞书应用凭据；凭据值未写入本报告，也未读取配置、环境变量或二进制文件。
-- `gh repo view` 确认仓库为 `PUBLIC`；公开 Git 历史包含该硬编码凭据，当前有效性未知。删除当前文件和路由不能撤销历史凭据，仍需在仓库外吊销并轮换。
+- `gh repo view` 确认仓库为 `PUBLIC`；公开 Git 历史包含该硬编码凭据，后台吊销/轮换状态未核实。用户确认该账号未加入真实企业并要求忽略；此项不阻塞 PR，不再核验外部状态。
 - 原周报提取入口直接依赖旧下载方式，父 Skill 同时已有通用浏览器下载路线。现已按用户指示改为优先使用当前可用的官方 Skill/MVP，并回退到 OpenCLI 或内置浏览器。现有下载器只抽取文本；提取脚本过滤图片行，只消费文本与 checkbox。
 - 当前工作树按 `feishu2md` 标识复查，唯一命中为 `inventory/part-09.md` 中的冻结盘点证据；周报运行入口不再引用该候选。通用 `OpenCLI-下载飞书文档` 与内置浏览器仍是官方 Skill/MVP 不可用时的回退，符合用户确认的处置边界。
-- 未登录飞书、未读取浏览器状态、未调用 API，也未运行真实下载。用户已明确选择移除旧入口；公开历史凭据轮换状态仍未知。
+- 未登录飞书、未读取浏览器状态、未调用 API，也未运行真实下载。用户已明确选择移除旧入口，并要求将后台凭据状态作为非阻塞项处理；未读取或输出凭据值。
 
 ## 未执行项
 
@@ -73,3 +73,12 @@
 - C-07 保留的 `translateTool-skills/多模型并发调度` 相对路径均以该套件的目录层级解析，指向 `translateTool-skills/translate/lib/modelCatalog.js`。旧 `agent-skills/多模型并发调度` 套件仍保留调度能力，但其 metadata、脚本、README 与 intention/feature 引用曾指向不存在的 `agent-skills/translate/lib/modelCatalog.js`，现已统一改指向保留的 `translateTool-skills/translate/lib/modelCatalog.js`。
 - C-17 的四个失效子技能名（系统代理、重启服务、路由表查询、连通性测试）已在当前 VPN/TUN 文档中复核：代理命令和进程重启确认门由父级配置计划直接负责；路由表由分析技能直接读取；访问测试调用现存的 `验证-访问测试`。三网卡模板的网络状态引用已修正为解析到现存 `执行-查询网络状态`。周报规则中的读取方式说明已同步官方 Skill/MVP、OpenCLI、内置浏览器优先级。当前活动入口及 README 不再引用这些不存在的子技能；此处按已执行的父流程与现存技能检查，不以名称相似推断替代。
 - 上述修正通过仓库文本引用检索和路径解析复核。未执行 VPN 配置命令、模型探测脚本或外部 API 请求。
+
+## G-05：全库 Markdown 引用扫描
+
+- 日期：2026-11-29。
+- 命令：`python scripts/check-markdown-references.py`；解析依赖为 `markdown-it-py 2.2.0`。
+- 范围：枚举 Git 索引路径和未忽略的未跟踪路径，共 9,635 条；解析其中 2,901 份 `.md`、`.markdown` 和 `.mdx`。识别 CommonMark 链接/图片、Markdown 中 HTML 的 `href`/`src`/`poster`、Obsidian wikilink、可解析标题锚点、HTML `id/name` 和 frontmatter aliases。
+- 结果：失效本地目标、歧义 wikilink、大小写不匹配、缺失锚点、未解析片段及解析错误均为 `0`。另运行 `node scripts/check-skill-inventory-coverage.mjs`，冻结的 733 条路径在十个分片各覆盖一次；`node scripts/check-write-skill-routing-direction.mjs` 检出 17 条 write-skill 路由边且无环。
+- 未验证范围：5 个示例占位 wikilink被跳过；HTTP/HTTPS 和盘符绝对路径目标不作存在性检查；独立 HTML、非 Markdown 文件中的路径字符串、所有 MDX/JSX 形式、普通文字路由、个人运行时配置和仓库外调用不在此证明范围。`c:`/`f:` 形式被解析为 scheme 并跳过；扫描器不据此断言目标在仓库外。
+- 判定：`G-05 = partial`。本次证明限于扫描器识别的 Markdown 本地引用、write-skill 可识别路由和冻结分片路径覆盖；不外推为全库所有形式的有效路由均无断链。

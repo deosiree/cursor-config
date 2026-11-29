@@ -56,4 +56,4 @@ ssh-skills/
 
 ## 相关 OpenCLI 子 skill
 
-- [`opencli-ux-menu-import`](../浏览器自动化-skills/自生长的%20OpenCLI%20自动化知识体系/opencli-ux-menu-import/) — 菜单权限合并 YAML 预览导入 + SSH 定位 + 自动补 id
+- [`opencli-ux-menu-import`](../浏览器自动化-skills/自生长的OpenCLI自动化知识体系/opencli-ux-menu-import/) — 菜单权限合并 YAML 预览导入 + SSH 定位 + 自动补 id

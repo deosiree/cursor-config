@@ -19,7 +19,7 @@ description: 完整 Darwin：试跑 test-prompts、14 分制评分、keep/revert
 
 1. 从 [[../../evals/test-prompts.json]] 取 prompt
 2. 按 [[../../SKILL.md]] RED → intention → feature 执行
-3. 跑 [[质量-覆盖率自检/SKILL.md]]
+3. 跑 [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/质量-覆盖率自检/SKILL.md]]
 4. 按 [[../../evals/evaluate-only-baseline.md]] 评分
 5. 写入 `evals/results/{id}-{date}.md`
 6. keep/revert 决策

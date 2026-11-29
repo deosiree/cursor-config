@@ -9,14 +9,14 @@
 
 它写在这里：
 
-[Login.vue](</F:/Documents/Repertory/Sieyuan/nebula/microfb/src/views/login/components/Login.vue:217>)
-[LoginForgotPassword.vue](</F:/Documents/Repertory/Sieyuan/nebula/microfb/src/views/login/components/LoginForgotPassword.vue:143>)
-[LoginForgotPassword.vue](</F:/Documents/Repertory/Sieyuan/nebula/microfb/src/views/login/components/LoginForgotPassword.vue:156>)
-[LoginActivate.vue](</F:/Documents/Repertory/Sieyuan/nebula/microfb/src/views/login/components/LoginActivate.vue:82>)
+`microfb/src/views/login/components/Login.vue:217`
+`microfb/src/views/login/components/LoginForgotPassword.vue:143`
+`microfb/src/views/login/components/LoginForgotPassword.vue:156`
+`microfb/src/views/login/components/LoginActivate.vue:82`
 
 而根因在这里：
 
-[formRules.ts](</F:/Documents/Repertory/Sieyuan/nebula/microfb/src/utils/formRules.ts:14>)
+`microfb/src/utils/formRules.ts:14`
 
 ## 先用费曼式解释
 
@@ -52,8 +52,8 @@ const loginRules = computed(() => {
 
 而是在纯 TS 工厂里，提前发生了：
 
-[formRules.ts](</F:/Documents/Repertory/Sieyuan/nebula/microfb/src/utils/formRules.ts:26>)
-[formRules.ts](</F:/Documents/Repertory/Sieyuan/nebula/microfb/src/utils/formRules.ts:49>)
+`microfb/src/utils/formRules.ts:26`
+`microfb/src/utils/formRules.ts:49`
 
 例如：
 

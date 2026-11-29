@@ -25,7 +25,7 @@
 | 文件 | 说明 |
 |------|------|
 | [`词条导出_20260714074812_top5.csv`](./词条导出_20260714074812_top5.csv) | 测试输入 |
-| [`词条导出_20260714074812_top5_ru.xlsx`](./词条导出_20260714074812_top5_ru.xlsx) | 俄文回填输出（若有） |
+| `词条导出_20260714074812_top5_ru.xlsx` | 俄文回填输出（未随仓库归档） |
 | [`top5-对照表.md`](./top5-对照表.md) | 源/俄对照 |
 | `词条导出_20260714074812_top5_prompt_debug.md` | prompt 调试 |
 
@@ -46,8 +46,8 @@ node translateCsv.js "template/few-shot-example/词条导出_20260714074812_top5
 
 | 文件 | 说明 |
 |------|------|
-| `input.xlsx` | 去重后送翻前 3842 行 |
-| `output_RU.xlsx` / `output_RU.csv` | 俄文机翻全满结果 |
+| `input.xlsx` | 去重后送翻前 3842 行（工作簿未随仓库归档） |
+| `output_RU.xlsx` / [`output_RU.csv`](./mon-1.9.0-dedup-en2ru-all-models/output_RU.csv) | 俄文机翻全满结果；XLSX 未随仓库归档 |
 | [`实跑评估-全模型并发-en2ru.md`](./mon-1.9.0-dedup-en2ru-all-models/实跑评估-全模型并发-en2ru.md) | 耗时、8 模型、并发 20、时序与吞吐 |
 | `run-stats.json` | 机器可读指标快照 |
 

@@ -68,9 +68,9 @@ metadata:
 
 | 错误派发 | 纠正 |
 |----------|------|
-| 「继续 Goal」→ 又写一版空计划 | 改派 [[feature-skills/核验-门禁脚本与续跑/SKILL.md]] |
-| 「升阈值」→ 直接改脚本常量 | 改派 [[intention-skills/分析-语料缺口与阈值提案/SKILL.md]] |
-| 「补旅程」→ 只堆 FAQ | 改派 [[feature-skills/挖掘-跨模块旅程/SKILL.md]] |
+| 「继续 Goal」→ 又写一版空计划 | 改派 [[agent-skills/批量设计多元语料/feature-skills/核验-门禁脚本与续跑/SKILL.md]] |
+| 「升阈值」→ 直接改脚本常量 | 改派 [[agent-skills/批量设计多元语料/intention-skills/分析-语料缺口与阈值提案/SKILL.md]] |
+| 「补旅程」→ 只堆 FAQ | 改派 [[agent-skills/批量设计多元语料/feature-skills/挖掘-跨模块旅程/SKILL.md]] |
 | Darwin 评本 skill → 跑语料挖掘 | 停；走文末可选 Darwin 桥接 |
 
 ## 人工门禁
@@ -87,13 +87,13 @@ metadata:
 
 | 用户意图 / 信号 | 派发 |
 |-----------------|------|
-| 从 0 建场、继续 Goal、跑到 PASS | [[intention-skills/编排-语料Goal到门禁PASS/SKILL.md]] |
-| 觉得不够深、要抬阈值、只问缺口 | [[intention-skills/分析-语料缺口与阈值提案/SKILL.md]] |
-| 只写 EVAL_GATES / GOALS / matrix | [[feature-skills/落盘-门禁与看板/SKILL.md]] |
-| 只挖某一菜单/模块 | [[feature-skills/挖掘-模块语料/SKILL.md]] |
-| 只要跨模块闭环 / journey_id | [[feature-skills/挖掘-跨模块旅程/SKILL.md]] |
-| 只要 formats/raw 或 split-*.jsonl | [[feature-skills/导出-多格式raw与数据集/SKILL.md]] |
-| 「继续语料 Goal」续跑、只修 FAIL | [[feature-skills/核验-门禁脚本与续跑/SKILL.md]] |
+| 从 0 建场、继续 Goal、跑到 PASS | [[agent-skills/批量设计多元语料/intention-skills/编排-语料Goal到门禁PASS/SKILL.md]] |
+| 觉得不够深、要抬阈值、只问缺口 | [[agent-skills/批量设计多元语料/intention-skills/分析-语料缺口与阈值提案/SKILL.md]] |
+| 只写 EVAL_GATES / GOALS / matrix | [[agent-skills/批量设计多元语料/feature-skills/落盘-门禁与看板/SKILL.md]] |
+| 只挖某一菜单/模块 | [[agent-skills/批量设计多元语料/feature-skills/挖掘-模块语料/SKILL.md]] |
+| 只要跨模块闭环 / journey_id | [[agent-skills/批量设计多元语料/feature-skills/挖掘-跨模块旅程/SKILL.md]] |
+| 只要 formats/raw 或 split-*.jsonl | [[agent-skills/批量设计多元语料/feature-skills/导出-多格式raw与数据集/SKILL.md]] |
+| 「继续语料 Goal」续跑、只修 FAIL | [[agent-skills/批量设计多元语料/feature-skills/核验-门禁脚本与续跑/SKILL.md]] |
 
 ## 主工作流（必须可执行）
 
@@ -130,7 +130,7 @@ Intake(目标仓, 语料根, 阈值版本)
 
 ## 黑名单（硬约束）
 
-详见 [[references/反例黑名单.md]]。摘要：
+详见 [[agent-skills/批量设计多元语料/references/反例黑名单.md]]。摘要：
 
 - 人工勾选 / 目测篇数 ≠ PASS
 - 禁止无源码证据的 UI 字符串
@@ -141,7 +141,7 @@ Intake(目标仓, 语料根, 阈值版本)
 
 ## 默认阈值（可被产品需求覆盖）
 
-见 [[references/门禁阈值模板.md]]（对齐 translationtool `EVAL_GATES` v1.1 量级）：
+见 [[agent-skills/批量设计多元语料/references/门禁阈值模板.md]]（对齐 translationtool `EVAL_GATES` v1.1 量级）：
 
 - 去垫汉字 ≥ 80_000；styles 下 md ≥ 200；单文件汉字 ≤ 12_000
 - 旅程矩阵全绿；每旅程文档含 前置/步骤/模块切换/失败/证据
@@ -193,9 +193,9 @@ corpus_goal version=<EVAL_GATES版本> <PASS|FAIL> han≈<n> md=<n>/<min> journe
 
 ## 参考
 
-- [[references/门禁阈值模板.md]]
-- [[references/反例黑名单.md]]
-- [[references/翻译工具实战对照.md]]
-- [[assets/skill-output-checklist.md]]
-- [[assets/few-shot-example/]]
-- [[template/]]
+- [[agent-skills/批量设计多元语料/references/门禁阈值模板.md]]
+- [[agent-skills/批量设计多元语料/references/反例黑名单.md]]
+- [[agent-skills/批量设计多元语料/references/翻译工具实战对照.md]]
+- [[agent-skills/批量设计多元语料/assets/skill-output-checklist.md]]
+- [[agent-skills/批量设计多元语料/assets/few-shot-example]]
+- [[agent-skills/批量设计多元语料/template]]

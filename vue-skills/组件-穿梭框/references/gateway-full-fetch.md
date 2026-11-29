@@ -26,7 +26,7 @@ getUnbind(): Promise<{ list: DeviceForm[]; total: number }>
 
 ## 与集成 gateway 边界
 
-- `fetchAllDevicePages` 为设备域内部 helper；集成方法若编排多 API，遵循 [`api-gateway-add`](../../nebula-skills/api-gateway-add/SKILL.md) 通则
+- `fetchAllDevicePages` 为设备域内部 helper；集成方法若编排多 API，遵循 [`api-gateway-add`](../../../nebula-skills/api-gateway-add/SKILL.md) 通则
 - 单页场景用 `getBindPage`（角色列表分页等），不走全量合并
 
 ## 返回 total 用途

@@ -1,6 +1,6 @@
 # customTransfer DOM 类名真相表
 
-源码：[transfer-panel.vue](../../../../apex_dev/src/components/transfer/src/transfer-panel.vue) 使用 `ns.b('panel')` → `` `el-${blockName}` ``，**面板根不是** `el-transfer-panel`。
+源码：`apex_dev/src/components/transfer/src/transfer-panel.vue` 使用 `ns.b('panel')` → `` `el-${blockName}` ``，**面板根不是** `el-transfer-panel`。
 
 ## 类名对照
 
@@ -35,9 +35,9 @@ customTransfer 将 header、filter、footer、body 作为 **`.el-panel` 的直�
 
 | 样本 | 说明 |
 |------|------|
-| [BindDeviceDialog after](../../template/after/src/views/tenant/components/BindDeviceDialog.vue) | `#bindDevice`；`.full-height-transfer :deep(.el-panel)` + order 1/2/3/4（与 apex HEAD 一致） |
-| [ProjectDeviceConfigDialog after](../../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue) | `#projectDeviceConfig`；§⑤ 间距 + `.transfer-container` 行 checkbox 复刻 |
-| [DeviceTab after](../../template/after/src/views/system/role/components/DeviceTab.vue) | 注释已标明「真实类名为 el-panel」 |
+| [BindDeviceDialog after](../template/after/src/views/tenant/components/BindDeviceDialog.vue) | `#bindDevice`；`.full-height-transfer :deep(.el-panel)` + order 1/2/3/4（与 apex HEAD 一致） |
+| [ProjectDeviceConfigDialog after](../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue) | `#projectDeviceConfig`；§⑤ 间距 + `.transfer-container` 行 checkbox 复刻 |
+| [DeviceTab after](../template/after/src/views/system/role/components/DeviceTab.vue) | 注释已标明「真实类名为 el-panel」 |
 
 改页前在 DevTools 确认：面板根节点 class 含 `el-panel`，再写 `:deep`。
 

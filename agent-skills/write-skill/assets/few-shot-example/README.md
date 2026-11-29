@@ -25,7 +25,7 @@
 
 ```
 1. 策略-新建skill → 判断新建路径
-2. 子skill路由决策 → 选择最少必要子skill
+2. 读取目标与现有资产，由写skill主入口确定最少必要子流程
 3. 编写 SKILL.md（RED + GREEN 流程）
 4. 模板类型判定 → 确定 before/after/mvp/snapshot
 5. 编写 template/ 和 assets/

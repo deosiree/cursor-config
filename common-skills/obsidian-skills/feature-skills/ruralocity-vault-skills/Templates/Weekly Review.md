@@ -67,7 +67,7 @@
 - [ ] Improve organization
 - [ ] Update links
 
-**Canonical note updated:** [[___]]
+**Canonical note updated:** `[[___]]`
 
 ---
 

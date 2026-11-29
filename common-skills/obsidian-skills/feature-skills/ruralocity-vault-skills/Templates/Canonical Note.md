@@ -40,8 +40,8 @@ tags:
 - [[Related Note 2]]
 
 **Referenced in:**
-- [[Note that links here 1]]
-- [[Note that links here 2]]
+- `[[Note that links here 1]]`
+- `[[Note that links here 2]]`
 
 ---
 

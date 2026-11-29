@@ -34,7 +34,7 @@ Phase 1（准备）          Phase 2（拼装）                          Phase 
                                      步骤6.5 内容预览(CP1)                  步骤7.5 校验(CP3)
 ```
 
-> 期望输出样本见 [[template/mvp/weekly-report-output.md]]，拼装规则见 [[template/snapshot/section-rules.md]]。
+> 期望输出样本见 [[md-skills/昂惠的工作周报/feature-skills/生成-周报文档/template/mvp/weekly-report-output.md]]，拼装规则见 [[md-skills/昂惠的工作周报/feature-skills/生成-周报文档/template/snapshot/section-rules.md]]。
 
 ### Phase 1: 准备
 

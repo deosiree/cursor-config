@@ -10,7 +10,7 @@
 :titles="['待绑定设备', '已绑定设备']"
 ```
 
-**面板头勾选区**：禁止默认 `3/120`。组件 [`use-check.ts`](../../../apex_dev/src/components/transfer/src/composables/use-check.ts) 在未同时提供 `noChecked` 与 `hasChecked` 时会显示 `${checked}/${total}`。
+**面板头勾选区**：禁止默认 `3/120`。组件 `apex_dev/src/components/transfer/src/composables/use-check.ts` 在未同时提供 `noChecked` 与 `hasChecked` 时会显示 `${checked}/${total}`。
 
 ```vue
 :format="transferFormat"
@@ -114,7 +114,7 @@ flowchart TB
 
 ## ⑤ 间距、flex order 与 DevTools 验收（第二波回归）
 
-> 真相源视觉：**BindDeviceDialog** [`#bindDevice`](../../template/after/src/views/tenant/components/BindDeviceDialog.vue)；结构/order + §⑤ 间距：**ProjectDeviceConfigDialog** [`#projectDeviceConfig`](../../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue)（与 apex HEAD 同步）。**EP `transfer.scss` 四边 `padding:15px` 仅作参考**，Dialog 实例常需分段微调。
+> 真相源视觉：**BindDeviceDialog** [`#bindDevice`](../template/after/src/views/tenant/components/BindDeviceDialog.vue)；结构/order + §⑤ 间距：**ProjectDeviceConfigDialog** [`#projectDeviceConfig`](../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue)（与 apex HEAD 同步）。**EP `transfer.scss` 四边 `padding:15px` 仅作参考**，Dialog 实例常需分段微调。
 
 ### flex order（`.el-panel` 平铺子节点）
 
@@ -153,7 +153,7 @@ Dialog 常 `append-to-body`，列表行类名写死在子组件（`.el-transfer-
 
 ### 间距：BindDevice 视觉 > EP 文档（human-verified）
 
-[`ProjectDeviceConfigDialog`](../../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue) 实测（勿机械抄 EP 四边 15px）：
+[`ProjectDeviceConfigDialog`](../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue) 实测（勿机械抄 EP 四边 15px）：
 
 ```scss
 .transfer-container {

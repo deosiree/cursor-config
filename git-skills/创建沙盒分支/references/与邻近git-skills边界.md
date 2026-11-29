@@ -4,9 +4,9 @@
 | --- | --- |
 | 开 sibling worktree 沙盒 / 恢复 stash 到沙盒 | **本套件** 创建编排 |
 | 安全拆除沙盒 worktree + 本地分支 | **本套件** 删除编排 |
-| 整支合入主分支并删临时分支 | [[../merge临时分支到主分支并删除临时分支/SKILL.md]] |
-| 按顺序挑部分 commit | [[../按顺序cherry-pick到其他分支/SKILL.md]] |
-| 共享分支草稿 → 本地审查 → revert → 最终版 | [[../推送草稿+revert草稿，待审核结束再推送最终版本/SKILL.md]] |
+| 整支合入主分支并删临时分支 | [[git-skills/merge临时分支到主分支并删除临时分支/SKILL.md]] |
+| 按顺序挑部分 commit | [[git-skills/按顺序cherry-pick到其他分支/SKILL.md]] |
+| 共享分支草稿 → 本地审查 → revert → 最终版 | [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/SKILL.md]] |
 | 批提交文案与 push 计划 | `git-commit-batching-workflow` |
 
 ## 组合用法

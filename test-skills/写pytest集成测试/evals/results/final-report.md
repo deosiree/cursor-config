@@ -58,4 +58,4 @@
 
 ## 日志
 
-详见 [[darwin-results.tsv]]、[[baseline-round0.md]]、[[dry-run-evaluation.md]]。
+详见 [[test-skills/写pytest集成测试/evals/results/darwin-results.tsv]]、[[baseline-round0.md]]、[[test-skills/写pytest集成测试/evals/results/dry-run-evaluation.md]]。

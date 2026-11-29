@@ -1,6 +1,6 @@
 # 写 pytest 集成测试
 
-← [[SKILL.md]] · 并列 skill：[[../输出csv的测试用例/SKILL.md]] · [[../基于测试用例写后端的pytest自动化测试/SKILL.md]]
+← [[test-skills/写pytest集成测试/SKILL.md]] · 并列 skill：[[../输出csv的测试用例/SKILL.md]] · [[../基于测试用例写后端的pytest自动化测试/SKILL.md]]
 
 为 nebula 后端撰写 **pytest + requests HTTP 黑盒集成测试**，黄金样本：`F:\Documents\Repertory\Sieyuan\nebula\seccenter\tests`。
 
@@ -39,7 +39,7 @@
 3. `cd tests && pip install -r requirements.txt`
 4. 可选环境变量：`SECCENTER_TEST_BASE_URL`、`SECCENTER_TEST_ADMIN_EMAIL`、`SECCENTER_TEST_ADMIN_PASSWORD`
 
-详见 [[references/env-prerequisites.md]]。
+详见 [[test-skills/写pytest集成测试/references/env-prerequisites.md]]。
 
 ---
 

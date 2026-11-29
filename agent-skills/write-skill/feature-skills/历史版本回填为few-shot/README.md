@@ -10,7 +10,7 @@
 
 ## 与相邻节点边界
 - 模板类型未定：先进入 `[[../模板类型判定/SKILL.md]]`
-- references / evals 缺失：再进入 `[[../references与evals补全/SKILL.md]]`
+- references / evals 缺失：记录缺项，交由主入口安排后续补齐步骤
 - few-shot 回填不能替代主文档补全
 
 ## 资源入口

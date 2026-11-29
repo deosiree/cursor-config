@@ -3,7 +3,7 @@
 ## 范围
 
 - 判定依据是冻结协议 [[test-set-proposal.md]] 第 26 至 29 行，不用 Darwin 票据的通过总数替代逐项核对。
-- 原始输出、输入、快照、盲评材料、票据及解盲映射归档于 [[E-01/artifacts/README.md]]。
+- 原始输出、输入、快照、盲评材料、票据及解盲映射归档于 [[docs/development/skill-library-reduction/evaluations/E-01/artifacts/README.md]]。
 - `Pass` 表示归档产物中存在该冻结项要求的可观察证据；`Fail` 表示产物未满足；`N/A` 表示该条件不适用于该输出。这里的内容核对不等同于对真实项目或生产环境的验证。
 
 ## W-01：Python 自动化测试套件（dev）

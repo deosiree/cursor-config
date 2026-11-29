@@ -11,7 +11,7 @@ description: 同步 skill 样本、formRules 样本对齐、apex 改了 formRule
 
 - 用户说 **apex / microfb 的 formRules 变了，要更新 skill 样本**
 - 需要 **dry-run** 看 skill `template/.../formRules.ts` 与 apex 是否 drift
-- 落地会话后要把 [`apex_dev/src/utils/formRules.ts`](../../../../apex_dev/src/utils/formRules.ts) 对齐进 skill
+- 落地会话后要把 `apex_dev/src/utils/formRules.ts` 对齐进 skill
 
 ## 何时不要使用
 
@@ -35,7 +35,7 @@ description: 同步 skill 样本、formRules 样本对齐、apex 改了 formRule
 | `microfbRoot` | 否 | 用于 diff 报告 |
 | `mode` | 否 | `dryRun`（默认） / `apply` |
 
-\* 未提供时使用 [`references/sample-source.config.json`](../../references/sample-source.config.json)（从 [`sample-source.config.example.json`](../../references/sample-source.config.example.json) 复制并填本机路径）。
+\* 未提供时使用本机配置 `references/sample-source.config.json`（从 [`sample-source.config.example.json`](../../references/sample-source.config.example.json) 复制并填本机路径）。
 
 ## 执行步骤
 

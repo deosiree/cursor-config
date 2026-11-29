@@ -1,6 +1,6 @@
 # 设计 mock 服务进行异常测试
 
-← [[SKILL.md]] · 并列 skill：[[../基于测试用例写后端的pytest自动化测试/SKILL.md]]
+← [[test-skills/设计mock服务进行异常测试/SKILL.md]] · 并列 skill：[[../基于测试用例写后端的pytest自动化测试/SKILL.md]]
 
 从 **已筛选 CSV** 驱动 apex_dev **vite mock** + **hytests 手工自测**（8081 直连 + Console 注入权限）。
 
@@ -64,7 +64,7 @@
 
 - 文档评分：**87.3/100**（Round 3，HL-4 触顶）
 - 产物验收：12/12（Round 0 自检）
-- 详情：[[evals/results/final-report.md]]
+- 详情：[[test-skills/设计mock服务进行异常测试/evals/results/final-report.md]]
 
 ---
 

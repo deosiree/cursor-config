@@ -85,5 +85,5 @@ metadata:
 
 ## 下一步
 
-- 确认升阈值 → [[../../feature-skills/落盘-门禁与看板/SKILL.md]] → [[编排-语料Goal到门禁PASS/SKILL.md]]
+- 确认升阈值 → [[../../feature-skills/落盘-门禁与看板/SKILL.md]] → [[agent-skills/批量设计多元语料/intention-skills/编排-语料Goal到门禁PASS/SKILL.md]]
 - 只扩内容 → 编排或模块/旅程 feature

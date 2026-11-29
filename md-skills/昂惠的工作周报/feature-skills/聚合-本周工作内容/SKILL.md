@@ -36,7 +36,7 @@ Agent 在阅读内容后参考以下原则进行判断：
 | **会议汇聚** | 所有会议合并为一条 |
 | **单项独立** | 包装采购、团建等非达人任务各自独立 |
 
-> 详细的正例/反例、判定标准和历史映射表见 [[references/consolidation-heuristics.md]]。
+> 详细的正例/反例、判定标准和历史映射表见 [[md-skills/昂惠的工作周报/feature-skills/聚合-本周工作内容/references/consolidation-heuristics.md]]。
 
 ## 硬约束
 

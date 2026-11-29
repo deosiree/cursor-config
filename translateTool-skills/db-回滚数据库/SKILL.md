@@ -94,34 +94,34 @@ Agent **必须在 shell 实际执行** `reset-adm-matrix.ps1` 或 devtools 四�
 
 ## GREEN · 执行主线
 
-**0. [[intention-skills/分析-回滚模式判定/SKILL.md]]** — 五模式 Single Dispatch
+**0. [[translateTool-skills/db-回滚数据库/intention-skills/分析-回滚模式判定/SKILL.md]]** — 五模式 Single Dispatch
 
 ### 路径 A：backup
 
-1. **[[intention-skills/编排-备份数据库/SKILL.md]]**
-2. **[[feature-skills/执行-mysqldump备份/SKILL.md]]**
+1. **[[translateTool-skills/db-回滚数据库/intention-skills/编排-备份数据库/SKILL.md]]**
+2. **[[translateTool-skills/db-回滚数据库/feature-skills/执行-mysqldump备份/SKILL.md]]**
 
 ### 路径 B：restore
 
-1. **[[intention-skills/编排-整库恢复/SKILL.md]]**
-2. **[[feature-skills/查询-备份清单/SKILL.md]]** → 人工门禁 → **执行-整库恢复** → **验证-整库恢复**
+1. **[[translateTool-skills/db-回滚数据库/intention-skills/编排-整库恢复/SKILL.md]]**
+2. **[[translateTool-skills/db-回滚数据库/feature-skills/查询-备份清单/SKILL.md]]** → 人工门禁 → **执行-整库恢复** → **验证-整库恢复**
 
 ### 路径 C：audit_rollback
 
-1. **[[intention-skills/分析-回滚范围确认/SKILL.md]]**
-2. **[[intention-skills/编排-审核副作用回滚/SKILL.md]]**
+1. **[[translateTool-skills/db-回滚数据库/intention-skills/分析-回滚范围确认/SKILL.md]]**
+2. **[[translateTool-skills/db-回滚数据库/intention-skills/编排-审核副作用回滚/SKILL.md]]**
 
 ### 路径 D：adm_matrix_reset
 
-1. **[[intention-skills/编排-ADM验收数据还原/SKILL.md]]**
+1. **[[translateTool-skills/db-回滚数据库/intention-skills/编排-ADM验收数据还原/SKILL.md]]**
 2. 一键：`[[scripts/reset-adm-matrix.ps1]]` 或依次 feature skill
 
 ### 路径 E：term_day_cleanup
 
-1. **[[intention-skills/编排-术语学习时间窗清理/SKILL.md]]**
+1. **[[translateTool-skills/db-回滚数据库/intention-skills/编排-术语学习时间窗清理/SKILL.md]]**
 2. `[[scripts/term-day-cleanup.ps1]]` dry-run → 确认 → `-ConfirmApply`
 
-详见 **[[references/扩展场景-ADM矩阵验收污染.md]]**、**[[references/备份与整库恢复说明.md]]**。
+详见 **[[translateTool-skills/db-回滚数据库/references/扩展场景-ADM矩阵验收污染.md]]**、**[[translateTool-skills/db-回滚数据库/references/备份与整库恢复说明.md]]**。
 
 ## 路由表
 

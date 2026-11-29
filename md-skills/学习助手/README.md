@@ -49,7 +49,7 @@
 | `intention-skills/编排-读文档加项目沉淀/` | **编排器**：读文档 → 探索 → 落盘 → 回写 | 学习助手（沉淀意图） | 笔记目录 + 双链回写 |
 | `feature-skills/分析-文档章节结构/` | **分析**：提取概念/关注点/项目名 | 两 intention 共用 | JSON 结构输出 |
 | `feature-skills/沉淀-项目笔记落盘/` | **落盘**：写分析文档到指定目录 | 沉淀 intention | .md 文件（≥2KB） |
-| `feature-skills/回写-双链注入主文档/` | **注入**：核心结论 + [[双链]] 写回主文档 | 沉淀 intention | edit_file 到主文档 |
+| `feature-skills/回写-双链注入主文档/` | **注入**：核心结论 + `[[目标笔记]]` 写回主文档 | 沉淀 intention | edit_file 到主文档 |
 | `common-skills/方法论skills/` | **方法选择**（外部依赖） | 各 intention | 方法论标注 |
 | `common-skills/渲染图skills/` | **图表渲染**（外部依赖） | 各 intention | Mermaid 图 |
 | `common-skills/探索skills/` | **源码探索**（外部依赖） | 沉淀 intention | 目录结构 + 摘要 |

@@ -60,4 +60,4 @@ label 常量不会进入 i18n 抽取。须在 `buildTableColumns` 内对每个�
 </span>
 ```
 
-设备管理页（`.action-buttons` 无 flex gap）仍用 `ml-12px`，见 [`device/index.vue`](../../../apex_dev/src/views/deviceManage/device/index.vue)。
+设备管理页（`.action-buttons` 无 flex gap）仍用 `ml-12px`，见 `apex_dev/src/views/deviceManage/device/index.vue`。

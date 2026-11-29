@@ -1,6 +1,7 @@
 # 页面级静态 pagePerms 鉴权预算
 
-> 权威样本：apex_dev 租户 [`tenant.models.ts`](../../../../Repertory/Sieyuan/nebula/apex_dev/src/views/tenant/tenant.models.ts) + 用户 [`user.models.ts`](../../../../Repertory/Sieyuan/nebula/apex_dev/src/views/system/user/user.models.ts) + 菜单 [`menu.models.ts`](../../../../Repertory/Sieyuan/nebula/apex_dev/src/views/system/menu/menu.models.ts)  
+> 权威样本：apex_dev 租户 `apex_dev/src/views/tenant/tenant.models.ts` + 用户 `apex_dev/src/views/system/user/user.models.ts` + 菜单 `apex_dev/src/views/system/menu/menu.models.ts`。
+>
 > 与 `[[route-scope-auth-chain.md]]` 配合：`checkHasPerm` 仍是真相源，本模式优化**调用次数**。
 
 ## 核心思想
@@ -83,7 +84,7 @@ const perms = computed(() => props.perms ?? DEFAULT_TENANT_PAGE_PERMS);
 
 ### OpItem 反模式
 
-[`OpItem.vue`](../../../../Repertory/Sieyuan/nebula/apex_dev/src/components/OperationColumn/OpItem.vue) 在 `onBeforeMount` 内对 `:perm` 调用 `checkHasPerm`：
+`apex_dev/src/components/OperationColumn/OpItem.vue` 在 `onBeforeMount` 内对 `:perm` 调用 `checkHasPerm`：
 
 - 10 个 OpItem × N 行 ≈ **10N 次**鉴权
 - 父组件若还撒 `v-hasPerm`，同一 perm 再算一遍

@@ -4,7 +4,7 @@
 
 ## Frontmatter 模式
 
-**本地中文模式**：`name` / `description` 均为中文。见 [[SKILL.md]]。
+**本地中文模式**：`name` / `description` 均为中文。见 [[git-skills/merge临时分支到主分支并删除临时分支/SKILL.md]]。
 
 ## 职责边界
 
@@ -32,10 +32,10 @@ merge临时分支到主分支并删除临时分支/
 使用 $merge临时分支到主分支并删除临时分支。
 ```
 
-完整叙事：[[template/示例-merge进main并删临时分支.md]]
+完整叙事：[[git-skills/merge临时分支到主分支并删除临时分支/template/示例-merge进main并删临时分支.md]]
 
 ## 验收方式
 
 - 结构六件套齐全
-- 行为口径：[[evals/触发用例.md]]
-- Agent 自检：[[assets/执行检查清单.md]]
+- 行为口径：[[git-skills/merge临时分支到主分支并删除临时分支/evals/触发用例.md]]
+- Agent 自检：[[git-skills/merge临时分支到主分支并删除临时分支/assets/执行检查清单.md]]

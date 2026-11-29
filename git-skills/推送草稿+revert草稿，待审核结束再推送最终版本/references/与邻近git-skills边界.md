@@ -4,9 +4,9 @@
 | --- | --- |
 | 共享分支草稿 → 本地审查 →（热修）→ revert → 最终版 | **本套件** |
 | 审查中先修 CI/草稿 bug，再整包收回本地审查 | **本套件** `hotfix_during_review` |
-| 整支合入主分支并删临时分支 | [[../merge临时分支到主分支并删除临时分支/SKILL.md]] |
-| 按顺序挑部分 commit | [[../按顺序cherry-pick到其他分支/SKILL.md]] |
-| 开/删 sibling worktree 沙盒 | [[../创建沙盒分支/SKILL.md]] |
+| 整支合入主分支并删临时分支 | [[git-skills/merge临时分支到主分支并删除临时分支/SKILL.md]] |
+| 按顺序挑部分 commit | [[git-skills/按顺序cherry-pick到其他分支/SKILL.md]] |
+| 开/删 sibling worktree 沙盒 | [[git-skills/创建沙盒分支/SKILL.md]] |
 | 批提交文案与 push 计划 | `git-commit-batching-workflow` |
 | 私有分支 force-with-lease 覆盖 tip | **非本套件**（手动或另写 skill） |
 

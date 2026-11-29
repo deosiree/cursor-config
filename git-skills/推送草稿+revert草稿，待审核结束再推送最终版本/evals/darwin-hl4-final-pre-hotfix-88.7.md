@@ -3,7 +3,7 @@
 > `mode`: optimize（逐轮单维）  
 > `evalMode`: `dry_run`  
 > `darwinIntegrationMode`: `huiyanSkills/darwin-skill`  
-> 记录：[[results.tsv]] · [[test-prompts.json]] · [[darwin-dry-run.md]]
+> 记录：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/results.tsv]] · [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/test-prompts.json]] · [[darwin-dry-run.md]]
 
 ## 轮次轨迹
 

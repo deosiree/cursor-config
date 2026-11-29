@@ -97,7 +97,6 @@ Darwin 接入策略、执行顺序、人工门禁与回退策略不再在 README
 - 使用示例
 
 ## intention-skills
-- `[[intention-skills/分析-skill现状/SKILL.md]]`
 - `[[intention-skills/策略-新建skill/SKILL.md]]`
 - `[[intention-skills/策略-升级旧skill/SKILL.md]]`
 - `[[intention-skills/迁移-主skill改造为agent/SKILL.md]]`
@@ -106,7 +105,6 @@ Darwin 接入策略、执行顺序、人工门禁与回退策略不再在 README
 - `[[intention-skills/编排-skill质量迭代/SKILL.md]]`
 
 ## feature-skills
-- `[[feature-skills/子skill路由决策/SKILL.md]]`
 - `[[feature-skills/中文技能命名收敛/SKILL.md]]`
 - `[[feature-skills/子skill上提与中间层删除/SKILL.md]]`
 - `[[feature-skills/模板类型判定/SKILL.md]]`

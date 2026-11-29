@@ -24,11 +24,10 @@ description: 当 skill 套件已经有主流程，但缺少 references、should-
 
 ## 边界
 - 它补 supporting files，不替代主文档本身的摘要级输入 / 输出 / 边界说明。
-- 若 few-shot 来源不足，继续交给 `[[../历史版本回填为few-shot/SKILL.md]]`。
+- 若 few-shot 来源不足，列出缺少的真实案例来源与所需信息；由当前主入口决定是否增加历史样例整理步骤。
 - 若只是 Markdown 结构问题，不应误判为 references / evals 缺失。
 
 ## 常用配套
-- `[[../历史版本回填为few-shot/SKILL.md]]`
 - `[[../Markdown格式规范收尾/SKILL.md]]`
 - `[[../../references/write-skill-single-guardrails.md]]`
 

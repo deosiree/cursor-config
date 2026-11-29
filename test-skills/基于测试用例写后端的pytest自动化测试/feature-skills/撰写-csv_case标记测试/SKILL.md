@@ -14,7 +14,7 @@ description: 在 hytests/test_*.py 写 @pytest.mark.csv_case 对齐的 pytest �
 - [[../../references/csv-case-marker-conventions.md]]
 - [[../../references/case-report-terminal-spec.md]]（implemented 强制 case_report）
 - [[../../references/hytests-api-pitfalls.md]]
-- [[../../写pytest集成测试/references/seccenter-anatomy.md]]（docstring、断言）
+- [[../../../写pytest集成测试/references/seccenter-anatomy.md]]（docstring、断言）
 - 黄金样本：`seccenter/hytests/test_mvp_menu_9909_9913.py`
 
 ## 最小模板（implemented）

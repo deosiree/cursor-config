@@ -78,15 +78,15 @@ should-not-trigger:
 
 | 步骤 | Feature |
 |------|---------|
-| 1 建任务 | [[feature-skills/执行-创建验数任务/SKILL.md]] |
-| 2 设计词条 | [[feature-skills/设计-验数词条矩阵/SKILL.md]] |
-| 3 挂产品 | [[feature-skills/执行-产品挂载词条/SKILL.md]] |
-| 4 下发进翻译 | [[feature-skills/执行-任务下发到翻译阶段/SKILL.md]] |
-| 验收 | [[feature-skills/验证-翻译阶段就绪/SKILL.md]] |
+| 1 建任务 | [[translateTool-skills/工作台验数播种/feature-skills/执行-创建验数任务/SKILL.md]] |
+| 2 设计词条 | [[translateTool-skills/工作台验数播种/feature-skills/设计-验数词条矩阵/SKILL.md]] |
+| 3 挂产品 | [[translateTool-skills/工作台验数播种/feature-skills/执行-产品挂载词条/SKILL.md]] |
+| 4 下发进翻译 | [[translateTool-skills/工作台验数播种/feature-skills/执行-任务下发到翻译阶段/SKILL.md]] |
+| 验收 | [[translateTool-skills/工作台验数播种/feature-skills/验证-翻译阶段就绪/SKILL.md]] |
 
 ## 硬约束（摘要）
 
-完整真源：[[references/任务人员与词条状态机.md]]；项目侧：`docs/ops/DEV_DB_CHECKPOINT.md`。
+完整真源：[[translateTool-skills/工作台验数播种/references/任务人员与词条状态机.md]]；项目侧：`docs/ops/DEV_DB_CHECKPOINT.md`。
 
 - `t_task_info` 五人员必填：`creator` / `developer` / `entry_auditor` / `translator` / `translation_auditor`
 - 进翻译：`entry_state=3`，目标语种 `*_trans_id IS NULL`；禁止 `entry_state=0`
@@ -98,11 +98,11 @@ should-not-trigger:
 |-------------|--------------------------|
 | `syk_glossary`（产品 admin） | `db/opt/seed-verify-syk-admin-product.sql` |
 | `adm_matrix` / 旧 qt(ts) | `db/opt/seed-verify-term-syk.sql` |
-| `custom` | 先 [[template/custom-matrix.md]] → [[scripts/new-custom-seed.ps1]] → `db/opt/seed-verify-custom-<slug>.sql`（骨架见 [[template/custom-seed.example.sql]]） |
+| `custom` | 先 [[translateTool-skills/工作台验数播种/template/custom-matrix.md]] → [[translateTool-skills/工作台验数播种/scripts/new-custom-seed.ps1]] → `db/opt/seed-verify-custom-<slug>.sql`（骨架见 [[translateTool-skills/工作台验数播种/template/custom-seed.example.sql]]） |
 | 多检索（admin） | ProjectRoot `db/opt/seed-verify-admin-retrieval.sql`（exact/fuzzy/decomposed/none×6）→ apply custom + verify ExpectedEntryCount=6 → `python -m devtools.verify_adm_pretranslate --strict` |
 
-一键灌数：[[scripts/apply-workbench-verify-seed.ps1]]（custom 须 `-SeedSqlPath`）  
-一键验收：[[scripts/verify-workbench-translate-ready.ps1]]（exit 0/1）
+一键灌数：[[translateTool-skills/工作台验数播种/scripts/apply-workbench-verify-seed.ps1]]（custom 须 `-SeedSqlPath`）
+一键验收：[[translateTool-skills/工作台验数播种/scripts/verify-workbench-translate-ready.ps1]]（exit 0/1）
 
 ## 人工门禁
 

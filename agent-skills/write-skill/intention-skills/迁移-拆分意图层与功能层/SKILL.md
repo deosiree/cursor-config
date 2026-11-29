@@ -29,7 +29,7 @@ description: 当一个 skill 套件已经有多类子skill，但意图判断和�
 ## 常用配套
 - `[[../../feature-skills/子skill上提与中间层删除/SKILL.md]]`
 - `[[../../feature-skills/中文技能命名收敛/SKILL.md]]`
-- `[[../../feature-skills/子skill路由决策/SKILL.md]]`
+- 在本节点内依据已确认的功能缺口选择最少必要的 feature；缺少足以判断的输入时先询问用户，不回派给另一个路由 Skill。
 
 ## 使用示例
 ```text

@@ -41,7 +41,7 @@ description: >-
 
 ### RED（先判）
 
-必读 [[references/csv-hytests-workflow.md]] 与 [[references/hytests-vs-official-tests.md]]。
+必读 [[test-skills/基于测试用例写后端的pytest自动化测试/references/csv-hytests-workflow.md]] 与 [[test-skills/基于测试用例写后端的pytest自动化测试/references/hytests-vs-official-tests.md]]。
 
 核对下表（缺一则记入 `missingFacts`，勿猜测）：
 
@@ -55,23 +55,23 @@ description: >-
 
 **🔴 CHECKPOINT · RED 结束**：`csvPath` 不存在或 `caseIds` 在 CSV 中无匹配 → **STOP**，只输出追问清单，**禁止**生成 `test_*.py` 或改 README。
 
-路由现状分析 → [[intention-skills/分析-CSV自动化现状/SKILL.md]]（可选，复杂任务先跑）。
+路由现状分析 → [[test-skills/基于测试用例写后端的pytest自动化测试/intention-skills/分析-CSV自动化现状/SKILL.md]]（可选，复杂任务先跑）。
 
 ### 失败模式与兜底（HL-2）
 
 | 触发条件 | 一线修复 | 仍失败兜底 |
 |----------|----------|------------|
 | CSV 路径不存在 / 用例 ID 无匹配 | 核对 `csvPath`、glob 最新导出文件 | 记入 `missingFacts`，**STOP** |
-| Gateway 401 / 连不上 | 核对 `.env.local`、Gateway 非 SPA | 输出 [[references/hytests-vs-official-tests.md]] 环境表，**STOP** |
+| Gateway 401 / 连不上 | 核对 `.env.local`、Gateway 非 SPA | 输出 [[test-skills/基于测试用例写后端的pytest自动化测试/references/hytests-vs-official-tests.md]] 环境表，**STOP** |
 | `pytest` node 收集失败 | 核对 registry `pytest` 与类名/函数名 | 修 registry 或 test 文件，重跑 `--collect-only` |
-| README JSON 不渲染 | 查是否有 `<details>` 或缩进 code block | 修 `gen_readme.py`，见 [[references/readme-format-rules.md]] |
+| README JSON 不渲染 | 查是否有 `<details>` 或缩进 code block | 修 `gen_readme.py`，见 [[test-skills/基于测试用例写后端的pytest自动化测试/references/readme-format-rules.md]] |
 | `csv_coverage` marker 重复 | 同一 case_id 出现在多个 test 文件 | 合并 marker 到单文件 |
-| `DB=[]` 但 export 有数据 | 用 `menu/tree` 验隔离项目 | 改 `menu/list`，见 [[references/hytests-api-pitfalls.md]] |
+| `DB=[]` 但 export 有数据 | 用 `menu/tree` 验隔离项目 | 改 `menu/list`，见 [[test-skills/基于测试用例写后端的pytest自动化测试/references/hytests-api-pitfalls.md]] |
 | 只有测试摘要无 YAML | Cursor 折叠 PASSED 的 stdout | 打开 `hytests/.test-reports/latest.log` |
-| implemented 无 case_report | 未接 G6 可观测性 | → [[feature-skills/接入-用例验证摘要与中文终端/SKILL.md]] |
+| implemented 无 case_report | 未接 G6 可观测性 | → [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/接入-用例验证摘要与中文终端/SKILL.md]] |
 | 误路由到 `写pytest集成测试` | 用户要 CSV ID 对齐 hytests | **STOP**，告知用本 skill |
 | 误路由到 `输出csv的测试用例` | 用户要 hytests 自动化非 UI CSV | **STOP**，切换 skill |
-| 质量自检 G1–G5 任一项失败 | 按 [[feature-skills/质量-覆盖率自检/SKILL.md]] 修 | `passed=false` 时 **禁止** 宣称完成 |
+| 质量自检 G1–G5 任一项失败 | 按 [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/质量-覆盖率自检/SKILL.md]] 修 | `passed=false` 时 **禁止** 宣称完成 |
 
 ### GREEN（Single Dispatch）
 
@@ -79,26 +79,26 @@ description: >-
 
 | 信号 | 路由 |
 |------|------|
-| 尚无 hytests 或首批 MVP（如 9909–9913） | [[intention-skills/策略-从CSV写MVP用例/SKILL.md]] |
-| 已有 hytests，批量补 case_id | [[intention-skills/策略-批量补自动化/SKILL.md]] |
-| 只改 README / gen_readme 格式 | [[intention-skills/策略-仅生成README/SKILL.md]] |
+| 尚无 hytests 或首批 MVP（如 9909–9913） | [[test-skills/基于测试用例写后端的pytest自动化测试/intention-skills/策略-从CSV写MVP用例/SKILL.md]] |
+| 已有 hytests，批量补 case_id | [[test-skills/基于测试用例写后端的pytest自动化测试/intention-skills/策略-批量补自动化/SKILL.md]] |
+| 只改 README / gen_readme 格式 | [[test-skills/基于测试用例写后端的pytest自动化测试/intention-skills/策略-仅生成README/SKILL.md]] |
 
 Feature 组合（一次主 feature，可串联 REFACTOR）：
 
 | 任务 | feature |
 |------|---------|
-| 写 test_*.py + marker | [[feature-skills/撰写-csv_case标记测试/SKILL.md]] |
-| 接入 case_report + 中文终端 | [[feature-skills/接入-用例验证摘要与中文终端/SKILL.md]] |
-| 写 registry 条目 | [[feature-skills/撰写-cases_registry条目/SKILL.md]] |
-| 生成 README | [[feature-skills/生成-README手册/SKILL.md]] |
-| 覆盖率门禁 | [[feature-skills/质量-覆盖率自检/SKILL.md]] |
+| 写 test_*.py + marker | [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/撰写-csv_case标记测试/SKILL.md]] |
+| 接入 case_report + 中文终端 | [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/接入-用例验证摘要与中文终端/SKILL.md]] |
+| 写 registry 条目 | [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/撰写-cases_registry条目/SKILL.md]] |
+| 生成 README | [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/生成-README手册/SKILL.md]] |
+| 覆盖率门禁 | [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/质量-覆盖率自检/SKILL.md]] |
 
 **🔴 CHECKPOINT · GREEN 结束**：未选定唯一 intention 或同时改 pytest+gen_readme 却无 `deliverables: all` → **STOP**，让用户确认交付范围。
 
 ### REFACTOR（强制门禁）
 
-1. [[feature-skills/质量-覆盖率自检/SKILL.md]]（含 **G6 可观测性**）
-2. [[feature-skills/darwin质量评估与迭代/SKILL.md]]（100 分制 rubric，见 [[evals/evaluate-only-baseline.md]]）
+1. [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/质量-覆盖率自检/SKILL.md]]（含 **G6 可观测性**）
+2. [[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/darwin质量评估与迭代/SKILL.md]]（100 分制 rubric，见 [[test-skills/基于测试用例写后端的pytest自动化测试/evals/evaluate-only-baseline.md]]）
 3. `qualityReport.passed=false` → **STOP**，不得宣称完成
 
 **G6 强制：** 所有 `status: implemented` 用例必须接入 `case_report` 并产出 `latest.log`。
@@ -167,20 +167,20 @@ nextIterationAction: ...
 
 | 路径 | 用途 |
 |------|------|
-| [[references/csv-hytests-workflow.md]] | 全链路 |
-| [[references/case-report-terminal-spec.md]] | case_report + 中文终端 + 日志 |
-| [[references/hytests-api-pitfalls.md]] | menu/list、清空菜单等陷阱 |
-| [[references/readme-format-rules.md]] | Obsidian Markdown 规范 |
-| [[references/implementation-location-spec.md]] | 实现位置表格 |
-| [[references/cases-registry-schema.md]] | registry 字段 |
-| [[references/csv-case-marker-conventions.md]] | csv_case 命名 |
-| [[references/hytests-vs-official-tests.md]] | hytests vs tests |
-| [[assets/few-shot-example/seccenter菜单9909-9913/SKILL.md]] | before/after 样本 |
-| [[template/hytests-MVP骨架/after/SKILL.md]] | MVP 目标态 |
-| [[evals/test-prompts.json]] | Darwin 试跑 prompt |
-| [[evals/evaluate-only-baseline.md]] | Darwin 100 分制 + 产物 14 分制 |
-| [[evals/results/final-report.md]] | Darwin 终局报告 |
-| [[README.md]] | 自然语言模板 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/csv-hytests-workflow.md]] | 全链路 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/case-report-terminal-spec.md]] | case_report + 中文终端 + 日志 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/hytests-api-pitfalls.md]] | menu/list、清空菜单等陷阱 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/readme-format-rules.md]] | Obsidian Markdown 规范 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/implementation-location-spec.md]] | 实现位置表格 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/cases-registry-schema.md]] | registry 字段 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/csv-case-marker-conventions.md]] | csv_case 命名 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/references/hytests-vs-official-tests.md]] | hytests vs tests |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/assets/few-shot-example/seccenter菜单9909-9913/SKILL.md]] | before/after 样本 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/template/hytests-MVP骨架/after/SKILL.md]] | MVP 目标态 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/evals/test-prompts.json]] | Darwin 试跑 prompt |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/evals/evaluate-only-baseline.md]] | Darwin 100 分制 + 产物 14 分制 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/evals/results/final-report.md]] | Darwin 终局报告 |
+| [[test-skills/基于测试用例写后端的pytest自动化测试/README.md]] | 自然语言模板 |
 
 ## 使用示例
 

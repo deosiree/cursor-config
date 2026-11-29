@@ -66,5 +66,5 @@ opencli browser nebula-ux click --role option --name "test0415"
 
 ## 相关源码
 
-- [`MenuFormDialog.vue`](../../../../apex_dev/src/views/system/menu/components/MenuFormDialog.vue)
-- [`menu/index.vue`](../../../../apex_dev/src/views/system/menu/index.vue)
+- `apex_dev/src/views/system/menu/components/MenuFormDialog.vue`
+- `apex_dev/src/views/system/menu/index.vue`

@@ -86,7 +86,7 @@ node scripts/extract-week.js \
 
 > **未来日期门禁：** 目标周超出文档最新记录时，脚本直接报错 `EXTRACT_FAILED`，不回退到最近一周。
 
-算法详见 [[references/week-anchor-pattern.md]]。
+算法详见 [[md-skills/昂惠的工作周报/feature-skills/提取-本周飞书内容/references/week-anchor-pattern.md]]。
 
 #### LLM 兜底（脚本失败时）
 
@@ -118,7 +118,7 @@ Agent 读取 `docSummary` 和 `llmPrompt`，根据标题结构找到最接近目
 }
 ```
 
-期望输出样本见 [[template/mvp/extract-result.json]]。
+期望输出样本见 [[md-skills/昂惠的工作周报/feature-skills/提取-本周飞书内容/template/mvp/extract-result.json]]。
 
 ### 4. 检测勾选状态（已由脚本内置）
 
@@ -131,7 +131,7 @@ Agent 读取 `docSummary` 和 `llmPrompt`，根据标题结构找到最接近目
 | `~~文本~~`（删除线） | `true`（同时 strip 删除线） |
 | 无 checkbox 标记 | `null` |
 
-> 旧方案（OpenCLI todo-line-through 检测）见 [[references/feishu-checkbox-detect.md]]；仅在下载文本没有 checkbox 标记时降级使用。
+> 旧方案（OpenCLI todo-line-through 检测）见 [[md-skills/昂惠的工作周报/feature-skills/提取-本周飞书内容/references/feishu-checkbox-detect.md]]；仅在下载文本没有 checkbox 标记时降级使用。
 
 ### 5. 输出（向下游传递）
 

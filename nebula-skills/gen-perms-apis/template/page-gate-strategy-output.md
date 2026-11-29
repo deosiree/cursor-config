@@ -25,6 +25,6 @@
 
 ### 参考
 
-- [[../../references/page-no-permission-pattern.md]]
-- [[../sample-run/before-02-页面空态/]]
-- [[../sample-run/after-02-页面空态/]]
+- [[../references/page-no-permission-pattern.md]]
+- [[./sample-run/before-02-页面空态/index.md]]
+- [[./sample-run/after-02-页面空态/index.md]]

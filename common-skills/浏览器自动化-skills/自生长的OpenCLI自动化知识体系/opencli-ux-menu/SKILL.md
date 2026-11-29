@@ -53,8 +53,8 @@ should-not-trigger:
 
 ## 与源码落点
 
-- 判重逻辑：[`MenuFormDialog.vue`](../../../apex_dev/src/views/system/menu/components/MenuFormDialog.vue) — `getAllRoutePathItems(projectId)`、`ensureRoutePathUnique`
-- 页面入口：[`menu/index.vue`](../../../apex_dev/src/views/system/menu/index.vue) — 项目选择器、`selectedProjectId`
+- 判重逻辑：`apex_dev/src/views/system/menu/components/MenuFormDialog.vue` — `getAllRoutePathItems(projectId)`、`ensureRoutePathUnique`
+- 页面入口：`apex_dev/src/views/system/menu/index.vue` — 项目选择器、`selectedProjectId`
 
 ## 前置检查
 

@@ -46,6 +46,8 @@ single 的通用规范已内化为本套件的最低约束。
 - 主 `SKILL.md` 与 `README.md` 都保留使用示例
 - 子 skill 主文档不能空心化
 - `template/`、`assets/`、`references/`、`evals/` 的职责边界清晰
+- 每个需要人工停点的条件都写明触发条件、待人工提供的信息或决定、交接方式，以及恢复自动流程的条件；只写“停止”而不说明如何交接不算完整
+- 保留用户规定的停点范围；全流程停点不能缩小为只暂停受影响项
 
 细则见：`[[references/write-skill-single-guardrails.md]]`
 
@@ -56,7 +58,7 @@ single 的通用规范已内化为本套件的最低约束。
    - 当前套件会漏掉什么
    - 误触发 / 不触发的主要原因
    - 产物结构最不稳定的部分
-3. 先进入 `[[intention-skills/分析-skill现状/SKILL.md]]`
+3. 读取目标现有文件，由本入口直接判断新建、升级、拆层、单项补强或质量迭代；无法判定时先询问必要信息。
 
 
 ### 🛟 失败模式与 fallback 树
@@ -65,7 +67,7 @@ single 的通用规范已内化为本套件的最低约束。
 |---------|---------|-----------|
 | targetPath 无法定位 | 询问用户确切路径 | 提示用户提供绝对路径 |
 | skillTopic 超出路由范围 | 退化为"通用 skill 新建"流程 | 提示用户当前 skill 分类不存在 |
-| currentStructure 判断错误 | 重新分析目录结构 | 要求用户明确当前结构类型 |
+| 无法从目标路径确认 currentStructure | 阅读目标 `SKILL.md`、README 与相关 supporting files；仍有歧义时询问用户 | 不调用单独的结构分析或子技能选择 Skill |
 | Darwin 评估流程不可用 | 请求用户提供外部 darwin-skill | 退化到内部简化闭环（简化评分+半手动优化） |
 | 子 skill 模板缺失 | 复用同类模板 | 提示用户手动创建 |
 
@@ -86,7 +88,6 @@ single 的通用规范已内化为本套件的最低约束。
 - 质量迭代：`[[intention-skills/编排-skill质量迭代/SKILL.md]]`
 
 ### 常用功能层
-- `[[feature-skills/子skill路由决策/SKILL.md]]`
 - `[[feature-skills/模板类型判定/SKILL.md]]`
 - `[[feature-skills/历史版本回填为few-shot/SKILL.md]]`
 - `[[feature-skills/主SKILL瘦身与下沉/SKILL.md]]`
@@ -113,7 +114,7 @@ single 的通用规范已内化为本套件的最低约束。
 
 | 反模式 | 为什么错 | 正确做法 |
 |--------|---------|---------|
-| 跳过当前技能现状分析 | 不知道起点就无法规划路径 | 先进入 `分析-skill现状` |
+| 缺少结构依据就选改造路径 | 目标形态不清会导致误选新建或升级 | 先检查目标文件；仍不能确定时询问用户 |
 | 不确认输入契约就开始写 | 缺 targetPath 或 goalState 则路径不稳定 | 缺关键事实先停下来问清楚 |
 | 模板只写说明壳不写样本 | 说明壳无法当作 few-shot 使用 | template/ 下必须有实体样本 |
 | 跳过 Darwin 评估直接交付 | 无质量门禁的 skill 不稳定 | 默认接入 Darwin 评估闭环 |
@@ -174,18 +175,17 @@ single 的通用规范已内化为本套件的最低约束。
 
 执行路径：
 1. 策略-新建skill → 确认 targetPath 和 skillTopic
-2. 子skill路由决策 → 选最少必要子skill（intention: 分析-代码风格 + feature: 审查-代码扫描）
+2. 本入口按目标需要选择模板类型、示例、references/evals 与 Markdown 收尾；不创建无关的 intention/feature 节点
 3. 编写 SKILL.md（RED: 漏检模式 + GREEN: 审查流程）
-4. 模板类型判定 → mvp（最小可用）+ snapshot（完整用例）
-5. references与evals补全 → 测试 prompt 3条
-6. Darwin-集成评估闭环 → baseline 评分 → results.tsv 记录
+4. 按实际需要补模板、references 与 evals
+5. Darwin-集成评估闭环 → baseline 评分 → results.tsv 记录
 
 ### 示例2：旧 skill 升级
 
 用户：`把旧的 proofreading skill 升级为 agent 套件`
 
 执行路径：
-1. 分析-skill现状 → 确认是单文件 skill
-2. 策略-升级旧skill → 拆 intention: 分析-文本类型 + feature: 执行-拼写检查
-3. 主SKILL瘦身与下沉 → 保留路由入口
+1. 读取现有单文件与 supporting files，确认保留行为和目标
+2. 策略-升级旧skill → 只拆出确有独立触发职责的节点
+3. 主SKILL瘦身与下沉 → 保留可直接使用的入口
 4. Darwin-集成评估闭环 → baseline → 优化 → keep/revert

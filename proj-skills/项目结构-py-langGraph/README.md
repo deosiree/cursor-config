@@ -1,6 +1,6 @@
 # 项目结构-py-langGraph
 
-← [[SKILL.md]] · 金样：terminology-agent
+← [[proj-skills/项目结构-py-langGraph/SKILL.md]] · 金样：terminology-agent
 
 FastAPI + LangGraph Agent **全项目结构**标准 skill 套件。frontmatter 采用 **本地中文模式**。
 

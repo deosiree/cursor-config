@@ -17,10 +17,10 @@ description: 在已有 test_*.py 内追加 Test* 类或 test_* 方法，保持 s
 2. 类命名：`Test{Feature}{Aspect}`，与 [[../../references/seccenter-anatomy.md]] 一致
 3. 方法命名：`test_{action}_{scenario}`；中文 docstring 必填
 4. 按 `scenarioType` 选 feature：
-   - `CRUD` → [[../feature-skills/撰写-CRUD类用例/SKILL.md]]
-   - `isolation` / `permission` → [[../feature-skills/撰写-权限隔离类用例/SKILL.md]]
-   - `e2e_flow` → [[../feature-skills/撰写-多步E2E流程/SKILL.md]]
-5. 产出后 → [[../feature-skills/质量-集成测试自检/SKILL.md]]
+   - `CRUD` → [[../../feature-skills/撰写-CRUD类用例/SKILL.md]]
+   - `isolation` / `permission` → [[../../feature-skills/撰写-权限隔离类用例/SKILL.md]]
+   - `e2e_flow` → [[../../feature-skills/撰写-多步E2E流程/SKILL.md]]
+5. 产出后 → [[../../feature-skills/质量-集成测试自检/SKILL.md]]
 
 ## 追加 vs 新建类
 

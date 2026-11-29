@@ -11,10 +11,10 @@ README「##### 自动化测试」下的 **###### 实现位置** 表格，让测�
 | 项 | 说明 | 示例 |
 |----|------|------|
 | 相对路径 | 自 repo 或 hytests 视角 | `` `hytests/test_mvp_menu_9909_9913.py` `` |
-| 文件 | 链到 def 行 | [`test_mvp_menu_9909_9913.py:26`](test_mvp_menu_9909_9913.py#L26) |
-| 测试类 | 类名 + 类定义行 | TestCsvMenuMvp9909_9913 · [`L22`](test_mvp_menu_9909_9913.py#L22) |
-| csv_case 标记 | marker 行 + snippet | [`L25`](...#L25) `` `@pytest.mark.csv_case("9909")` `` |
-| 测试函数 | def 行 + 函数名 | [`L26`](...#L26) `` `test_csv_9909_export_project_menus_yaml` `` |
+| 文件 | 链到 def 行 | `test_mvp_menu_9909_9913.py#L26` |
+| 测试类 | 类名 + 类定义行 | TestCsvMenuMvp9909_9913 · `L22` |
+| csv_case 标记 | marker 行 + snippet | `...#L25` `` `@pytest.mark.csv_case("9909")` `` |
+| 测试函数 | def 行 + 函数名 | `...#L26` `` `test_csv_9909_export_project_menus_yaml` `` |
 | pytest node | 完整 node id | `` `test_mvp_menu_9909_9913.py::TestCsvMenuMvp9909_9913::test_csv_9909_...` `` |
 
 无测试类时省略「测试类」行（如 `test_csv_session_sdk.py`）。
@@ -26,9 +26,9 @@ README「##### 自动化测试」下的 **###### 实现位置** 表格，让测�
 | 项 | 示例 |
 |----|------|
 | 相对路径 | `` `tests/test_04_menu.py` `` |
-| 文件 | [`test_04_menu.py:3181`](../tests/test_04_menu.py#L3181) |
-| 测试类 | TestProjectMenuImportExport · [`L2865`](../tests/test_04_menu.py#L2865) |
-| 测试函数 | [`L3181`](../tests/test_04_menu.py#L3181) `test_import_project_invalid_yaml` |
+| 文件 | `test_04_menu.py#L3181` |
+| 测试类 | TestProjectMenuImportExport · `L2865` |
+| 测试函数 | `L3181` `test_import_project_invalid_yaml` |
 | pytest node | `` `test_04_menu.py::TestProjectMenuImportExport::test_import_project_invalid_yaml` `` |
 
 ## Obsidian 链接规则

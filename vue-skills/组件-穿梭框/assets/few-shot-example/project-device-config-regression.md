@@ -2,7 +2,7 @@
 
 ## 场景
 
-租户创建流程 [`TenantProjectSelectStep`](../../../../apex_dev/src/views/tenant/components/TenantProjectSelectStep.vue) 打开 [`ProjectDeviceConfigDialog`](../../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue)：设备列表由父组件 `devices` prop 注入，**无 gateway**、无 `deviceActivate`。
+租户创建流程 `apex_dev/src/views/tenant/components/TenantProjectSelectStep.vue` 打开 [`ProjectDeviceConfigDialog`](../../template/after/src/views/tenant/components/ProjectDeviceConfigDialog.vue)：设备列表由父组件 `devices` prop 注入，**无 gateway**、无 `deviceActivate`。
 
 典型需求：标题不显示设备数量、列表可**纵向**滚动、列宽 100% 放不下用省略号 + tooltip、**不要**横向滚动条。
 

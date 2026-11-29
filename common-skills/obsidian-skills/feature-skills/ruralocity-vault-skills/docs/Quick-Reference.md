@@ -380,8 +380,8 @@ Is it a daily journal entry?
 
 - [Full System Guide](./Vault-Organization-System.md)
 - [Implementation Plan](./plans/2026-02-12-vault-organization-implementation.md)
-- [Home Page](../Home.md)
-- [Scripts](../scripts/scripts.md)
+- Home Page (`../Home.md`)
+- Scripts (`../scripts/scripts.md`)
 
 ---
 

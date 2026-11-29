@@ -64,7 +64,7 @@ should-not-trigger:
 | 场景 | 条件 | 策略 | 状态 |
 |------|------|------|------|
 | **K8s 浏览后端日志** | seccenter / platform 命名空间 / 导入失败 / 100000 | → [`feature-skills/ssh-k8s-浏览后端日志/SKILL.md`](feature-skills/ssh-k8s-浏览后端日志/SKILL.md) | ✅ 已实现 |
-| **菜单导入 + SSH 联调** | 菜单 YAML import 预览/正式导入失败 | → OpenCLI 子 skill [`../浏览器自动化-skills/自生长的OpenCLI自动化知识体系/opencli-ux-menu-import/`](../浏览器自动化-skills/自生长的%20OpenCLI%20自动化知识体系/opencli-ux-menu-import/SKILL.md)（内嵌 SSH 步骤） | ✅ 已实现（跨 skill） |
+| **菜单导入 + SSH 联调** | 菜单 YAML import 预览/正式导入失败 | → OpenCLI 子 skill [`../浏览器自动化-skills/自生长的OpenCLI自动化知识体系/opencli-ux-menu-import/`](../浏览器自动化-skills/自生长的OpenCLI自动化知识体系/opencli-ux-menu-import/SKILL.md)（内嵌 SSH 步骤） | ✅ 已实现（跨 skill） |
 | **多集群切换** | 需要在 47/cloudtest 而非 48 集群操作 | → `config/ssh.config.json` → `multiCluster`；切换 morbax profile 后按 K8s 浏览后端日志流程 | ✅ config 已就绪 |
 | **仅 Network 足够** | 本地 dev + vite proxy，响应体含完整 code/message | 优先浏览器 Network，不必 SSH | ⚠️ 无需 feature skill |
 | **Pod 深度诊断** | CrashLoopBackOff / OOMKilled / ImagePullBackOff / Pod NotReady / `kubectl describe` | → [`feature-skills/ssh-k8s-pod-诊断/SKILL.md`](feature-skills/ssh-k8s-pod-诊断/SKILL.md) | ✅ 新增 |
@@ -89,7 +89,7 @@ should-not-trigger:
 | 文件 | 用途 |
 |------|------|
 | [`config/ssh.config.json`](config/ssh.config.json) | 非敏感默认值（集群 IP、命名空间、Pod 前缀、plink 路径、grep 模式、多集群） |
-| [`config/ssh.config.local.json`](config/ssh.config.local.json)（gitignore） | 本地覆盖（密码/ hostkey / 当前 Pod 名）；从 `.example` 复制 |
+| `config/ssh.config.local.json`（gitignore） | 本地覆盖（密码/ hostkey / 当前 Pod 名）；从 `.example` 复制 |
 | [`config/ssh.config.local.json.example`](config/ssh.config.local.json.example) | 本地覆盖模板（用户/密码/ hostkey / 占位示例） |
 
 ## 与 OpenCLI 知识体系协作
@@ -102,7 +102,7 @@ SSH → kubectl logs → 真实 ERRO（如：菜单 '查看首页' 的 ID 无效
 修复 YAML/补丁/补 id → OpenCLI 或 HTTP dry_run 再验证
 ```
 
-详见 OpenCLI 侧：[`references/场景-菜单导入与SSH联调.md`](../浏览器自动化-skills/自生长的%20OpenCLI%20自动化知识体系/references/场景-菜单导入与SSH联调.md)
+详见 OpenCLI 侧：[`references/场景-菜单导入与SSH联调.md`](../浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-菜单导入与SSH联调.md)
 
 ## 会话沉淀（自生长回路）
 
