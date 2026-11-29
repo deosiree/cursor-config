@@ -190,6 +190,7 @@ describe('pr-hygiene-check CLI', () => {
       );
       assert.equal(run.status, 0);
       assert.match(run.stdout, /private-ip/);
+      assert.match(run.stdout, /untracked\.txt/);
       assert.ok(!run.stdout.includes(oldIp));
       assert.ok(!run.stdout.includes(newIp));
 
