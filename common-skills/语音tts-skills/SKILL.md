@@ -45,7 +45,7 @@ trigger: 文字转语音, TTS, 生成MP3, 朗读, 语音合成, 转成音频, �
 | **仅 MP3** | 语速/音色效果 | `[[template/few-shot-edge-tts.md]]` |
 | **MP3 + SRT** | 字幕时间戳效果 | `[[template/few-shot-agent-loop.mp3]]` + `[[template/few-shot-agent-loop.srt]]` |
 | **长文本分片** | 8000字分段预览+合并效果 | `[[template/few-shot-long-text-split.md]]` |
-| **完整播客** | 双人对话稿 + MP3 | [[../../../md-skills/文档转播客/template/snapshot/]] |
+| **完整播客** | 双人对话稿 + MP3 | [[../../md-skills/文档转播客/template/snapshot/]] |
 
 ## 交付模式
 
@@ -54,7 +54,7 @@ trigger: 文字转语音, TTS, 生成MP3, 朗读, 语音合成, 转成音频, �
 | **仅 MP3**（默认） | 单个音频文件 | `edge-tts --voice zh-CN-XiaoxiaoNeural --text "..." --write-media out.mp3` |
 | **MP3 + SRT** | 音频 + 字幕 | 加 `--write-subtitles out.srt` |
 | **长文本分片** | 多个 MP3 + 合并 | 走下方"长文本策略" |
-| **完整播客** | 对话稿 + MP3 + SRT | 路由到 [[../../../md-skills/文档转播客/SKILL.md]] |
+| **完整播客** | 对话稿 + MP3 + SRT | 路由到 [[../../md-skills/文档转播客/SKILL.md]] |
 
 ## GREEN（执行主线）
 
@@ -62,7 +62,7 @@ trigger: 文字转语音, TTS, 生成MP3, 朗读, 语音合成, 转成音频, �
 |------|---------|------|
 | **免费 TTS**（推荐） | edge-tts CLI | `edge-tts --voice zh-CN-XiaoxiaoNeural --text "..." --write-media output.mp3` |
 | **Node.js 集成** | andresayac/edge-tts | `npm install edge-tts` |
-| **播客级 TTS**（含 SRT 字幕） | 文档转播客 脚本 | `python scripts/md-podcast-to-mp3.py`（见 [[../../../md-skills/文档转播客/scripts/md-podcast-to-mp3.py]]） |
+| **播客级 TTS**（含 SRT 字幕） | 文档转播客 脚本 | `python scripts/md-podcast-to-mp3.py`（见 [[../../md-skills/文档转播客/scripts/md-podcast-to-mp3.py]]） |
 | **API 端点** | openai-edge-tts | 自部署 HTTP API，兼容 OpenAI TTS 格式 |
 | **Obsidian 内 TTS** | obsidian-edge-tts | Obsidian 插件，边读笔记边听 |
 
@@ -117,7 +117,7 @@ edge-tts --file input.txt --voice zh-CN-XiaoxiaoNeural --write-media out.mp3
 |---------|---------------|
 | "把这段文字转成 MP3" | TTS → edge-tts → `--voice zh-CN-XiaoxiaoNeural` |
 | "生成这段文章的朗读音频，要字幕" | TTS + SRT → edge-tts `--write-subtitles` |
-| "把这个技术文档转成播客" | 播客 → 调 [[../../../md-skills/文档转播客/SKILL.md]] |
+| "把这个技术文档转成播客" | 播客 → 调 [[../../md-skills/文档转播客/SKILL.md]] |
 
 ## 外部参考
 

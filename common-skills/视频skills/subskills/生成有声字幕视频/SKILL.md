@@ -44,8 +44,8 @@ description: 为视频添加中文配音和字幕。支持 React 渲染视频、
 | 需求 | 用 |
 |------|-----|
 | 只要无声视频 | 直接用 Remotion / muapi |
-| 只要音频不要视频 | [[../../语音tts-skills/SKILL.md\|语音tts-skills]] |
-| 已有完整有声视频，只要字幕 | [[../../语音tts-skills/SKILL.md\|语音tts-skills]] 的 SRT 生成 |
+| 只要音频不要视频 | [[common-skills/语音tts-skills/SKILL.md\|语音tts-skills]] |
+| 已有完整有声视频，只要字幕 | [[common-skills/语音tts-skills/SKILL.md\|语音tts-skills]] 的 SRT 生成 |
 
 ## REFACTOR
 
@@ -57,7 +57,7 @@ description: 为视频添加中文配音和字幕。支持 React 渲染视频、
 | 路径 | 用途 |
 |------|------|
 | `[[scripts/merge_audio_video.py]]` | Python 音视频合并脚本（含字幕烧录） |
-| `[[../../语音tts-skills/SKILL.md]]` | edge-tts 语音合成路由 |
+| `[[common-skills/语音tts-skills/SKILL.md]]` | edge-tts 语音合成路由 |
 | `[[../SKILL.md]]` | 视频skills 主路由（Remotion/muapi/OpenMontage） |
 | `[[../template/few-shot-detailed-intro.mp4]]` | 真实输出示例 |
 | `[[../template/few-shot-detailed-intro.srt]]` | 真实 SRT 字幕示例 |

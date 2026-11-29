@@ -1,6 +1,6 @@
 # Darwin baseline · 创建沙盒分支
 
-> 完整拐点报告见 [[darwin-hl4-final.md]]；轨迹见 [[results.tsv]]。
+> 完整拐点报告见 [[git-skills/创建沙盒分支/evals/darwin-hl4-final.md]]；轨迹见 [[git-skills/创建沙盒分支/evals/results.tsv]]。
 
 ## 摘要
 

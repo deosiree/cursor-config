@@ -65,4 +65,4 @@
 
 ## 日志
 
-详见 [[darwin-results.tsv]]、[[dry-run-evaluation.md]]、[[round0-20260702.md]]（16 分制产物验收）。
+详见 [[test-skills/基于测试用例写后端的pytest自动化测试/evals/results/darwin-results.tsv]]、[[test-skills/基于测试用例写后端的pytest自动化测试/evals/results/dry-run-evaluation.md]]、[[round0-20260702.md]]（16 分制产物验收）。

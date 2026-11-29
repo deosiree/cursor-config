@@ -4,8 +4,8 @@
 
 ## 分工
 
-- **父页** [`user/index.vue`](../../../../apex_dev/src/views/system/user/index.vue)：持 `useSubmitGuard`，`startLoad/stopLoad` 包住 Gateway 请求
-- **子组件** [`UserEditDialog.vue`](../../../../apex_dev/src/views/system/user/components/UserEditDialog.vue)：只展示，接收 `confirmLoading`
+- **父页** `apex_dev/src/views/system/user/index.vue`：持 `useSubmitGuard`，`startLoad/stopLoad` 包住 Gateway 请求
+- **子组件** `apex_dev/src/views/system/user/components/UserEditDialog.vue`：只展示，接收 `confirmLoading`
 
 ## 子组件遮罩
 

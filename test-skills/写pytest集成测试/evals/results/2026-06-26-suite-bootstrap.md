@@ -28,5 +28,5 @@
 
 ## 说明
 
-v1 建立评分 rubric 与 prompt 集；**≥10/12** 通过线见 [[evaluate-only-baseline.md]]。  
+v1 建立评分 rubric 与 prompt 集；**≥10/12** 通过线见 [[../evaluate-only-baseline.md]]。
 对 `nebula/seccenter` 实仓试跑需在 Gateway+DB 就绪环境执行，不在本文件伪造分数。

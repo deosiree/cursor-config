@@ -50,7 +50,7 @@ opencli browser nebula-ux eval "document.querySelector('.project-select') ? 'ok'
 
 - 默认：`admin@system.local` / `123456`（与 tenant/user-perm 一致）
 - Session：`p2ejw7ww`（Chrome：`huiyan19990112@gmail.com`；**勿**用 `q5prwymq`，见 `config.sessionName`）
-- 约定全文：[`references/opencli-默认会话与登录约定.md`](../../references/opencli-默认会话与登录约定.md)
+- 约定全文：[`references/opencli-默认会话与登录约定.md`](../../../references/opencli-默认会话与登录约定.md)
 
 ## 输出
 

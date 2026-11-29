@@ -60,12 +60,12 @@ description: 当需要基于基线分支（默认 develop）用 git worktree 开
 
 | 用户意图 | 先走 | 再走 |
 | --- | --- | --- |
-| 开沙盒 / 并发分支 / 恢复 stash 到沙盒 | [[intention-skills/分析-沙盒现状/SKILL.md]] | [[intention-skills/策略-创建或删除/SKILL.md]] → [[intention-skills/编排-创建沙盒/SKILL.md]] |
-| 删沙盒 / 拆 worktree / 不要这条沙盒了 | 同上分析 | 策略 → [[intention-skills/编排-安全删除沙盒/SKILL.md]] |
+| 开沙盒 / 并发分支 / 恢复 stash 到沙盒 | [[git-skills/创建沙盒分支/intention-skills/分析-沙盒现状/SKILL.md]] | [[git-skills/创建沙盒分支/intention-skills/策略-创建或删除/SKILL.md]] → [[git-skills/创建沙盒分支/intention-skills/编排-创建沙盒/SKILL.md]] |
+| 删沙盒 / 拆 worktree / 不要这条沙盒了 | 同上分析 | 策略 → [[git-skills/创建沙盒分支/intention-skills/编排-安全删除沙盒/SKILL.md]] |
 | 收工要合进 main/develop | **改路由** merge skill | 合入后再视需要回本套件删残留 worktree |
 | 只要中间几次 commit | **改路由** cherry-pick skill | — |
 
-策略判定细节见 [[intention-skills/策略-创建或删除/SKILL.md]]。
+策略判定细节见 [[git-skills/创建沙盒分支/intention-skills/策略-创建或删除/SKILL.md]]。
 
 ## 输出契约（每轮必出）
 
@@ -85,10 +85,10 @@ devmgr 沙盒做完了（或不要了），帮我安全删掉 apex_devmgr worktr
 
 ## 资源
 
-- 检查清单：[[assets/执行检查清单.md]]
-- few-shot：[[assets/few-shot-example/SKILL.md]]
-- 边界：[[references/与邻近git-skills边界.md]]
-- worktree/stash：[[references/worktree与stash注意事项.md]]
-- 删除检查点：[[references/安全删除检查点.md]]
-- 触发用例：[[evals/触发用例.md]]
-- 叙事样本：[[template/示例-从develop开沙盒并恢复stash.md]]、[[template/示例-安全删除未合入沙盒.md]]
+- 检查清单：[[git-skills/创建沙盒分支/assets/执行检查清单.md]]
+- few-shot：[[git-skills/创建沙盒分支/assets/few-shot-example/SKILL.md]]
+- 边界：[[git-skills/创建沙盒分支/references/与邻近git-skills边界.md]]
+- worktree/stash：[[git-skills/创建沙盒分支/references/worktree与stash注意事项.md]]
+- 删除检查点：[[git-skills/创建沙盒分支/references/安全删除检查点.md]]
+- 触发用例：[[git-skills/创建沙盒分支/evals/触发用例.md]]
+- 叙事样本：[[git-skills/创建沙盒分支/template/示例-从develop开沙盒并恢复stash.md]]、[[git-skills/创建沙盒分支/template/示例-安全删除未合入沙盒.md]]

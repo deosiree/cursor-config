@@ -3,7 +3,7 @@
 > `mode`: optimize（逐轮单维）  
 > `evalMode`: `dry_run`  
 > `darwinIntegrationMode`: `huiyanSkills/darwin-skill`  
-> 记录：[[results.tsv]] · [[test-prompts.json]]
+> 记录：[[git-skills/创建沙盒分支/evals/results.tsv]] · [[git-skills/创建沙盒分支/evals/test-prompts.json]]
 
 ## 轮次轨迹
 

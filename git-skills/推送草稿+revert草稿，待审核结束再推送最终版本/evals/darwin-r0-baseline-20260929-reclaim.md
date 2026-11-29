@@ -5,7 +5,7 @@
 > `date`: 2026-09-29  
 > `darwinIntegrationMode`: `write-skill/darwin质量评估与迭代`（外部 darwin-skill 路径未找到，降级闭环）  
 > `note`: 相对 HL-4（87.8 / hotfix）已增 `revert_and_reclaim`，**重新开基线**  
-> 备份：[[bak-20260929-darwin-reclaim/SKILL-R0.md]]
+> 备份：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/bak-20260929-darwin-reclaim/SKILL-R0.md]]
 
 ## 失败基线
 

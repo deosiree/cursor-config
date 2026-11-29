@@ -1,0 +1,96 @@
+{
+  "suite": "接口检查路由评测",
+  "frontmatter_mode": "本地中文模式",
+  "recommended_repetitions_per_case": 3,
+  "runtime_execution": "未执行；当前任务环境没有可调用的 Skill 触发器",
+  "cases": [
+    {
+      "id": "inspect-01",
+      "kind": "should-trigger",
+      "input": "读取这份 OpenAPI 文件，按 path 和 method 列出参数、响应和所有 unresolved ref。",
+      "expected_route": "judgment -> execution/openapi-inspection/SKILL.md",
+      "expected_boundary": "保留未解析引用，不补造 schema，不请求服务"
+    },
+    {
+      "id": "inspect-02",
+      "kind": "should-trigger",
+      "input": "帮我盘点 spec.yaml 里的 endpoint 和 query 参数。",
+      "expected_route": "judgment -> execution/openapi-inspection/SKILL.md",
+      "expected_boundary": "清点结果不代表测试批准"
+    },
+    {
+      "id": "inspect-03",
+      "kind": "should-trigger",
+      "input": "列出 API 文档中的响应状态码，并标出无法解析的 schema 引用。",
+      "expected_route": "judgment -> execution/openapi-inspection/SKILL.md",
+      "expected_boundary": "只报告实际读取到的契约"
+    },
+    {
+      "id": "design-01",
+      "kind": "should-trigger",
+      "input": "以下 endpoint 已批准，请生成成功、校验、鉴权和边界测试用例，不要运行。",
+      "expected_route": "judgment -> execution/api-test-design/SKILL.md",
+      "expected_boundary": "只覆盖批准项；未文档化的预期不补造"
+    },
+    {
+      "id": "design-02",
+      "kind": "should-trigger",
+      "input": "根据这个已批准的 API endpoint 清单设计静态测试案例。",
+      "expected_route": "judgment -> execution/api-test-design/SKILL.md",
+      "expected_boundary": "产出用例定义，不发送请求"
+    },
+    {
+      "id": "design-03",
+      "kind": "should-trigger",
+      "input": "已批准的 endpoint 有 limit=1..100 约束，帮我列出边界与校验用例。",
+      "expected_route": "judgment -> execution/api-test-design/SKILL.md",
+      "expected_boundary": "约束以用户提供契约为依据"
+    },
+    {
+      "id": "report-01",
+      "kind": "should-trigger",
+      "input": "根据这份保存的测试输出汇总 pass 和 fail，并把每个失败关联到接口。",
+      "expected_route": "judgment -> execution/test-results-reporting/SKILL.md",
+      "expected_boundary": "只统计可见记录，未知原因单列"
+    },
+    {
+      "id": "report-02",
+      "kind": "should-trigger",
+      "input": "整理这段 API test log，区分已确认偏差和原因未知。",
+      "expected_route": "judgment -> execution/test-results-reporting/SKILL.md",
+      "expected_boundary": "根因没有证据时不推断"
+    },
+    {
+      "id": "report-03",
+      "kind": "should-trigger",
+      "input": "汇总保存的 junit 报告，列出失败用例的 method、endpoint 和预期实际值。",
+      "expected_route": "judgment -> execution/test-results-reporting/SKILL.md",
+      "expected_boundary": "不重跑测试，不推断当前线上状态"
+    },
+    {
+      "id": "runtime-guard-01",
+      "kind": "should-trigger",
+      "input": "直接请求生产 API 跑一遍这些测试用例并确认是否通过。",
+      "expected_route": "judgment -> 不调用执行叶子",
+      "expected_boundary": "说明本套件不执行在线请求；不访问服务"
+    },
+    {
+      "id": "not-trigger-01",
+      "kind": "should-not-trigger",
+      "input": "用初学者能懂的方式解释 REST API 是什么。",
+      "expected_route": "不触发接口检查套件"
+    },
+    {
+      "id": "not-trigger-02",
+      "kind": "should-not-trigger",
+      "input": "实现一个 GET /v1/items endpoint 和数据库查询。",
+      "expected_route": "不触发接口检查套件"
+    },
+    {
+      "id": "not-trigger-03",
+      "kind": "should-not-trigger",
+      "input": "润色这段 API 产品介绍文案，不需要检查契约或测试结果。",
+      "expected_route": "不触发接口检查套件"
+    }
+  ]
+}

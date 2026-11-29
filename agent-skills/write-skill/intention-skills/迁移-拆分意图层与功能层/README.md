@@ -11,7 +11,7 @@
 ## 与相邻节点边界
 - 主 skill 过重：`[[../迁移-主skill改造为agent/SKILL.md]]`
 - 只是删除无效中间层：`[[../../feature-skills/子skill上提与中间层删除/SKILL.md]]`
-- 只缺 feature 组合：`[[../../feature-skills/子skill路由决策/SKILL.md]]`
+- 只缺 feature 组合：在本节点根据已确认的功能缺口选择最少必要的 feature；缺少判断依据时先询问用户。
 
 ## 资源入口
 - 模板：`[[template/README.md]]`

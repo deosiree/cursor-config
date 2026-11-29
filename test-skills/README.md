@@ -6,8 +6,8 @@ huiyanSkills 下与测试相关的 Agent skill 套件。
 
 | Skill | 产物 | 触发场景 |
 |-------|------|----------|
-| [[输出csv的测试用例/SKILL.md]] | 测试系统可导入 CSV | UI 手工用例、Vitest → 步骤、功能集合 v2 |
-| [[写pytest集成测试/SKILL.md]] | pytest + requests `.py` | seccenter 类 HTTP 黑盒 API 集成测试 |
+| [[test-skills/输出csv的测试用例/SKILL.md]] | 测试系统可导入 CSV | UI 手工用例、Vitest → 步骤、功能集合 v2 |
+| [[test-skills/写pytest集成测试/SKILL.md]] | pytest + requests `.py` | seccenter 类 HTTP 黑盒 API 集成测试 |
 
 ## 如何选择
 
@@ -22,7 +22,7 @@ flowchart TD
 ## Darwin 质量（2026-06-26）
 
 - 父 SKILL 九维评分：**86.9 / 100**（6 轮优化，HL-4 收手）
-- 详见 [[写pytest集成测试/evals/results/final-report.md]]
+- 详见 [[test-skills/写pytest集成测试/evals/results/final-report.md]]
 
 
 - HTTP 集成：`F:\Documents\Repertory\Sieyuan\nebula\seccenter\tests`

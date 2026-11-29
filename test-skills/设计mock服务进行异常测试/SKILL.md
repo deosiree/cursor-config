@@ -20,7 +20,7 @@ description: >-
 
 - 传入已筛选 `csvPath`，为 **每一行** 写 mock + 用例 README
 - 维护 `mock/csv-error*.mock.ts`、`.mock-shared/error-scenario.json`
-- 方案 A：**8081 直连 + Console 注入权限**（见 [[references/手工自测流程-8081注入权限.md]]）
+- 方案 A：**8081 直连 + Console 注入权限**（见 [[test-skills/设计mock服务进行异常测试/references/手工自测流程-8081注入权限.md]]）
 
 ## 何时不要使用
 
@@ -40,7 +40,7 @@ description: >-
 
 ### RED（先判）
 
-必读 [[references/csv-input-columns.md]]、[[references/target-repo-profiles.md]]、[[references/apex-mock架构与路径约定.md]]。
+必读 [[test-skills/设计mock服务进行异常测试/references/csv-input-columns.md]]、[[test-skills/设计mock服务进行异常测试/references/target-repo-profiles.md]]、[[test-skills/设计mock服务进行异常测试/references/apex-mock架构与路径约定.md]]。
 
 核对下表（缺一则记入 `missingFacts`，勿猜测）：
 
@@ -56,21 +56,21 @@ description: >-
 
 **🔴 CHECKPOINT · RED 结束**：`csvPath` 不存在或 `caseIds` 在 CSV 中无匹配 → **STOP**，只输出追问清单，**禁止**生成 mock 或改 registry。
 
-路由分析 → [[intention-skills/分析-CSV异常用例/SKILL.md]]（复杂批次先跑）。
+路由分析 → [[test-skills/设计mock服务进行异常测试/intention-skills/分析-CSV异常用例/SKILL.md]]（复杂批次先跑）。
 
 ### 失败模式与兜底（HL-2）
 
 | 触发条件 | 一线修复 | 仍失败兜底 |
 |----------|----------|------------|
 | CSV 路径不存在 / case_id 无匹配 | 核对 `csvPath`、glob 最新导出 | 记入 `missingFacts`，**STOP** |
-| 8080 访问全真实数据、`code:0` | 改 **8081** 直连 | 输出 [[references/手工自测流程-8081注入权限.md]] 第 1 节 |
-| mock 未命中 | 查 `forward/` 路径、`.env.development.local` | 见 [[references/apex-mock架构与路径约定.md]] Windows 正斜杠 |
+| 8080 访问全真实数据、`code:0` | 改 **8081** 直连 | 输出 [[test-skills/设计mock服务进行异常测试/references/手工自测流程-8081注入权限.md]] 第 1 节 |
+| mock 未命中 | 查 `forward/` 路径、`.env.development.local` | 见 [[test-skills/设计mock服务进行异常测试/references/apex-mock架构与路径约定.md]] Windows 正斜杠 |
 | 「暂无页面访问权限」 | workflow 第 4 节 Console 注入 | `perm_status: pending_human`，浏览器步骤 **blocked** |
 | 权限码无法从源码推断 | **AskQuestion** 请人类确认 | 不猜 `permissions`；mock/curl 可先交付 |
 | 场景未切换 | 保存 `error-scenario.json` 后刷新 | 确认 mock `activeScenario()` 读文件 |
 | curl 有 mock、页面没有 | 确认非 8080；清缓存 | 对照 Network URL 是否含 `/dev-api/forward/` |
 | 误写 pytest / 改 vite | **STOP** | 路由 [[../基于测试用例写后端的pytest自动化测试/SKILL.md]] |
-| 手工门禁 G1–G4 任一项失败 | 按 [[feature-skills/质量-手工自测门禁/SKILL.md]] 修 | `passed=false` 时 **禁止** 宣称完成 |
+| 手工门禁 G1–G4 任一项失败 | 按 [[test-skills/设计mock服务进行异常测试/feature-skills/质量-手工自测门禁/SKILL.md]] 修 | `passed=false` 时 **禁止** 宣称完成 |
 | mock README 膨胀 >40 行 | 步骤下沉 workflow / automation | 只保留索引表 |
 
 ### GREEN（Single Dispatch）
@@ -79,25 +79,25 @@ description: >-
 
 | 信号 | 路由 |
 |------|------|
-| 新 CSV 批次写 mock | [[intention-skills/策略-新增异常Mock用例/SKILL.md]] |
+| 新 CSV 批次写 mock | [[test-skills/设计mock服务进行异常测试/intention-skills/策略-新增异常Mock用例/SKILL.md]] |
 
 Feature 组合（一次主 intention，feature 可串联）：
 
 | 任务 | feature |
 |------|---------|
-| mock 端点 | [[feature-skills/撰写-mock端点/SKILL.md]] |
-| 用例 README | [[feature-skills/撰写-用例README/SKILL.md]] |
-| registry | [[feature-skills/撰写-cases_registry条目/SKILL.md]] |
-| 场景 JSON | [[feature-skills/维护-error-scenario/SKILL.md]] |
-| 门禁 | [[feature-skills/质量-手工自测门禁/SKILL.md]] |
-| Darwin | [[feature-skills/darwin质量评估与迭代/SKILL.md]] |
+| mock 端点 | [[test-skills/设计mock服务进行异常测试/feature-skills/撰写-mock端点/SKILL.md]] |
+| 用例 README | [[test-skills/设计mock服务进行异常测试/feature-skills/撰写-用例README/SKILL.md]] |
+| registry | [[test-skills/设计mock服务进行异常测试/feature-skills/撰写-cases_registry条目/SKILL.md]] |
+| 场景 JSON | [[test-skills/设计mock服务进行异常测试/feature-skills/维护-error-scenario/SKILL.md]] |
+| 门禁 | [[test-skills/设计mock服务进行异常测试/feature-skills/质量-手工自测门禁/SKILL.md]] |
+| Darwin | [[test-skills/设计mock服务进行异常测试/feature-skills/darwin质量评估与迭代/SKILL.md]] |
 
 **🔴 CHECKPOINT · GREEN 结束**：未选定唯一 intention，或 `deliverables` 与实际操作不一致（如只写 readme 却改 mock）→ **STOP**，让用户确认交付范围。
 
 ### REFACTOR（强制门禁）
 
-1. [[feature-skills/质量-手工自测门禁/SKILL.md]]（G1 环境 → G4 浏览器 / G4-blocked）
-2. [[feature-skills/darwin质量评估与迭代/SKILL.md]]（`allowDarwin` 时；见 [[evals/evaluate-only-baseline.md]]）
+1. [[test-skills/设计mock服务进行异常测试/feature-skills/质量-手工自测门禁/SKILL.md]]（G1 环境 → G4 浏览器 / G4-blocked）
+2. [[test-skills/设计mock服务进行异常测试/feature-skills/darwin质量评估与迭代/SKILL.md]]（`allowDarwin` 时；见 [[test-skills/设计mock服务进行异常测试/evals/evaluate-only-baseline.md]]）
 3. `qualityReport.passed=false` → **STOP**，不得宣称完成
 
 **🔴 CHECKPOINT · 交付前**：`qualityReport.passed=false` 或 Darwin 总分 <85 且无 HL-4 触顶记录 → 只输出 violations，不得标记任务完成。
@@ -144,7 +144,7 @@ nextIterationAction: ...
 
 | 字段 | 必填 | 说明 |
 |------|------|------|
-| `targetRepoProfile` | 否 | 默认 `apex_dev`；见 [[references/target-repo-profiles.md]] |
+| `targetRepoProfile` | 否 | 默认 `apex_dev`；见 [[test-skills/设计mock服务进行异常测试/references/target-repo-profiles.md]] |
 | `csvPath` | 是 | 已筛选 CSV；**逐行全量**处理 |
 | `caseIds` | 否 | 子集；未指定则 CSV 全量 |
 | `deliverables` | 是 | `mock` / `registry` / `readme` / `workflow` / `all` |
@@ -180,20 +180,20 @@ nextIterationAction: ...
 
 | 路径 | 用途 |
 |------|------|
-| [[references/apex-mock架构与路径约定.md]] | forward 路径、Windows 坑、8080/8081 |
-| [[references/手工自测流程-8081注入权限.md]] | 7 节完整流程 + 权限人工门禁 |
-| [[references/手工自测流程-8080基座mock.md]] | Phase 2 基座用例（3699）双进程流程 |
-| [[references/csv-input-columns.md]] | CSV 列映射（非筛选） |
-| [[references/cases-registry-schema.md]] | registry 字段 |
-| [[references/用例README模板.md]] | automation 模板 |
-| [[references/gitignore与本地产物约定.md]] | gitignore 条目 |
-| [[references/target-repo-profiles.md]] | 多仓库落盘 |
-| [[assets/few-shot-example/3545-3570-3571-mvp/SKILL.md]] | before/after 黄金样本 |
-| [[template/mock-case-skeleton.mock.ts.snippet]] | mock 片段模板 |
-| [[evals/test-prompts.json]] | Darwin 试跑 prompt |
-| [[evals/evaluate-only-baseline.md]] | 100 分制 + 产物 12 分制 |
-| [[evals/results/dry-run-evaluation.md]] | dim8 推演记录 |
-| [[README.md]] | 自然语言模板 |
+| [[test-skills/设计mock服务进行异常测试/references/apex-mock架构与路径约定.md]] | forward 路径、Windows 坑、8080/8081 |
+| [[test-skills/设计mock服务进行异常测试/references/手工自测流程-8081注入权限.md]] | 7 节完整流程 + 权限人工门禁 |
+| [[test-skills/设计mock服务进行异常测试/references/手工自测流程-8080基座mock.md]] | Phase 2 基座用例（3699）双进程流程 |
+| [[test-skills/设计mock服务进行异常测试/references/csv-input-columns.md]] | CSV 列映射（非筛选） |
+| [[test-skills/设计mock服务进行异常测试/references/cases-registry-schema.md]] | registry 字段 |
+| [[test-skills/设计mock服务进行异常测试/references/用例README模板.md]] | automation 模板 |
+| [[test-skills/设计mock服务进行异常测试/references/gitignore与本地产物约定.md]] | gitignore 条目 |
+| [[test-skills/设计mock服务进行异常测试/references/target-repo-profiles.md]] | 多仓库落盘 |
+| [[test-skills/设计mock服务进行异常测试/assets/few-shot-example/3545-3570-3571-mvp/SKILL.md]] | before/after 黄金样本 |
+| [[test-skills/设计mock服务进行异常测试/template/mock-case-skeleton.mock.ts.snippet]] | mock 片段模板 |
+| [[test-skills/设计mock服务进行异常测试/evals/test-prompts.json]] | Darwin 试跑 prompt |
+| [[test-skills/设计mock服务进行异常测试/evals/evaluate-only-baseline.md]] | 100 分制 + 产物 12 分制 |
+| [[test-skills/设计mock服务进行异常测试/evals/results/dry-run-evaluation.md]] | dim8 推演记录 |
+| [[test-skills/设计mock服务进行异常测试/README.md]] | 自然语言模板 |
 
 ## 使用示例
 

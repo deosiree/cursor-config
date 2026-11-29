@@ -36,7 +36,7 @@ Agent 在阅读内容后参考以下原则进行判断：
 | **会议汇聚** | 所有会议合并为一条 |
 | **单项独立** | 包装采购、团建等非达人任务各自独立 |
 
-> 详细的正例/反例、判定标准和历史映射表见 [[references/consolidation-heuristics.md]]。
+> 详细的正例/反例、判定标准和历史映射表见 [[md-skills/昂惠的工作周报/feature-skills/聚合-本周工作内容/references/consolidation-heuristics.md]]。
 
 ## 硬约束
 
@@ -52,6 +52,7 @@ Agent 在阅读内容后参考以下原则进行判断：
 |------|------|
 | 所有子项 checked=true | → `进展100%` |
 | 所有子项 checked=false | → `进展____%` |
+| 任一子项 checked=null，且原文无明确进展 | → `进展____%`，留给用户补填；不得把 null 当作 false 或据缺少标记估算 |
 | 进度不一致 | → Agent 给整体估计值（如：规划完成+预算待审批 → `进展50%`；大部分完成一项卡住 → `进展70%`） |
 
 不取 max 也不取 min，给反映整体推进状态的估计值。
@@ -171,7 +172,7 @@ Agent 从上游接收 JSON 输入后，按以下 7 步执行，每步输出中�
 | 路径 | 用途 |
 |------|------|
 | `[[../../references/聚合原则.md]]` | 聚合原则 + 历史映射表（正例/反例） |
-| `[[../../references/consolidation-heuristics.md]]` | Agent 判定启发式规则详解 |
+| `[[references/consolidation-heuristics.md]]` | Agent 判定启发式规则详解 |
 | `[[../../template/snapshot/周报模板结构.md]]` | 输出 domain 对应的模板结构约束 |
 
 ## 参考

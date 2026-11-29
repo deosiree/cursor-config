@@ -4,7 +4,7 @@
 
 ## Frontmatter 模式
 
-**本地中文模式**：`name` / `description` 均为中文。见 [[SKILL.md]]。
+**本地中文模式**：`name` / `description` 均为中文。见 [[git-skills/创建沙盒分支/SKILL.md]]。
 
 ## 职责边界
 
@@ -40,11 +40,11 @@
 使用 $创建沙盒分支。
 ```
 
-完整叙事：[[template/示例-从develop开沙盒并恢复stash.md]]、[[template/示例-安全删除未合入沙盒.md]]
+完整叙事：[[git-skills/创建沙盒分支/template/示例-从develop开沙盒并恢复stash.md]]、[[git-skills/创建沙盒分支/template/示例-安全删除未合入沙盒.md]]
 
 ## 验收方式
 
 - 父级精简 + intention/feature 节点非空心
-- 行为口径：[[evals/触发用例.md]]
-- Agent 自检：[[assets/执行检查清单.md]]
-- Darwin：[[evals/darwin-hl4-final.md]]（已达 HL-4，建议收手；轨迹 [[evals/results.tsv]]）
+- 行为口径：[[git-skills/创建沙盒分支/evals/触发用例.md]]
+- Agent 自检：[[git-skills/创建沙盒分支/assets/执行检查清单.md]]
+- Darwin：[[git-skills/创建沙盒分支/evals/darwin-hl4-final.md]]（已达 HL-4，建议收手；轨迹 [[git-skills/创建沙盒分支/evals/results.tsv]]）

@@ -116,13 +116,13 @@ publishConfig registry  → Artifactory @nebula scope
 
 **few-shot**
 
-- [[assets/few-shot-example/NeSecretInput-库内结构]]
-- [[assets/few-shot-example/apex-NeI18nInput消费]]
+- [[vue-skills/npm依赖包项目/assets/few-shot-example/NeSecretInput-库内结构]]
+- [[vue-skills/npm依赖包项目/assets/few-shot-example/apex-NeI18nInput消费]]
 
 **references**
 
-- [[references/nebula-ui拓扑]]
-- [[references/消费方checklist]]
+- [[vue-skills/npm依赖包项目/references/nebula-ui拓扑]]
+- [[vue-skills/npm依赖包项目/references/消费方checklist]]
 
 ## 验证要求（按序执行）
 

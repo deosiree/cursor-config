@@ -1,15 +1,16 @@
 ---
 name: 提取-本周飞书内容
-description: 从飞书文档《达人BD每日工作记录》中提取指定周的工作内容。先用 feishu2md 下载文档到本地，自动排版标题层级（## 时间段 / ### 星期），再按双锚点截取目标周内容，检测勾选状态，输出带 checked 标记的原始工作项 JSON 列表。触发词：提取飞书内容、提取本周内容、提取上周工作、parse feishu doc、extract weekly tasks、拉取飞书周报数据。
+description: 从飞书文档《达人BD每日工作记录》中提取指定周的工作内容。优先使用当前可用的飞书官方 Skill 或下载 MVP；否则使用 OpenCLI 获取全文，再按双锚点截取目标周内容并输出带 checked 标记的工作项 JSON。触发词：提取飞书内容、提取本周内容、提取上周工作、parse feishu doc、extract weekly tasks、拉取飞书周报数据。
 ---
 
 # 提取-本周飞书内容
 
 ## 依赖
 
-- `feishu2md` CLI（通过 `feishu2md-下载到本地` skill 调用）
+- 当前环境可用的飞书官方 Skill 或下载 MVP；没有时调用 `[[../../../../common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/SKILL.md]]`
 - `scripts/extract-week.js` — 本地脚本，双锚点截取目标周内容
-- 飞书应用"爱马仕"（凭证已配置在 `%APPDATA%/feishu2md/config.json`）
+- `scripts/format-headings.py` — 本地脚本，统一周标题层级
+- OpenCLI 回退要求浏览器已登录飞书；不需要飞书应用凭据。
 
 ## 输入
 
@@ -20,17 +21,16 @@ description: 从飞书文档《达人BD每日工作记录》中提取指定周�
 
 ## 流程
 
-### 1. 下载飞书文档 → 本地缓存
+### 1. 获取飞书文档全文 → 本地缓存
 
-调用 `feishu2md-下载到本地` skill（路径：`../../common-skills/探索skills/feature-skills/feishu2md-下载到本地/SKILL.md`）：
+按以下顺序获取文档 Markdown：
 
-```
-默认 URL：https://zru9fxhvq5.feishu.cn/wiki/IbuLwEv7fituvMkrSaWc86CjncX
-默认输出：D:\FILE\Obsidian Vault\昂惠的工作周报\feishu2md\达人 BD 每日工作记录.md
-默认 feishu2md 路径：本 skill 同级 script/ 下的 feishu2md.exe（如未安装，参见 feishu2md-下载到本地 skill 的 %FEISHU2MD_PATH% 环境变量配置）
-```
 
-> 每次下载覆盖旧文件。图片自动存入 `feishu2md/static/`。
+1. 当前环境有可用的飞书官方 Skill 时优先使用；否则使用已可用的飞书下载 MVP。
+2. 两者均不可用时，调用 `OpenCLI-下载飞书文档`，传入上方固定 URL 和本地缓存路径。
+3. OpenCLI 不可用但内置浏览器可以访问时，用已登录的浏览器读取文档并将文本保存到同一缓存路径；未登录或无权限时停止并说明。
+
+缓存路径默认为 `D:\FILE\Obsidian Vault\昂惠的工作周报\cache\达人 BD 每日工作记录.md`；获取全文时覆盖此缓存。该路径位于仓库外，避免改写仓库内的空快照文件。后续提取只消费文本和 checkbox，图片不会写入工作项 JSON。
 
 ### 2. 格式化标题层级
 
@@ -38,7 +38,7 @@ description: 从飞书文档《达人BD每日工作记录》中提取指定周�
 
 ```bash
 python scripts/format-headings.py \
-  --input "D:\FILE\Obsidian Vault\昂惠的工作周报\feishu2md\达人 BD 每日工作记录.md" \
+  --input "D:\FILE\Obsidian Vault\昂惠的工作周报\cache\达人 BD 每日工作记录.md" \
   --inplace
 ```
 
@@ -73,12 +73,12 @@ re.match(r'^\*{0,2}(周[一二三四五六日](?:\s*\+\s*周[一二三四五六�
 ```bash
 # 方式 A：传入自然语言（脚本内置日期映射）
 node scripts/extract-week.js \
-  --cache "D:\FILE\Obsidian Vault\昂惠的工作周报\feishu2md\达人 BD 每日工作记录.md" \
+  --cache "D:\FILE\Obsidian Vault\昂惠的工作周报\cache\达人 BD 每日工作记录.md" \
   --target-week "本周"
 
 # 方式 B：传入精确日期范围
 node scripts/extract-week.js \
-  --cache "D:\FILE\Obsidian Vault\昂惠的工作周报\feishu2md\达人 BD 每日工作记录.md" \
+  --cache "D:\FILE\Obsidian Vault\昂惠的工作周报\cache\达人 BD 每日工作记录.md" \
   --start "5.25" --end "5.29"
 ```
 
@@ -86,7 +86,7 @@ node scripts/extract-week.js \
 
 > **未来日期门禁：** 目标周超出文档最新记录时，脚本直接报错 `EXTRACT_FAILED`，不回退到最近一周。
 
-算法详见 [[references/week-anchor-pattern.md]]。
+算法详见 [[md-skills/昂惠的工作周报/feature-skills/提取-本周飞书内容/references/week-anchor-pattern.md]]。
 
 #### LLM 兜底（脚本失败时）
 
@@ -118,7 +118,7 @@ Agent 读取 `docSummary` 和 `llmPrompt`，根据标题结构找到最接近目
 }
 ```
 
-期望输出样本见 [[template/mvp/extract-result.json]]。
+期望输出样本见 [[md-skills/昂惠的工作周报/feature-skills/提取-本周飞书内容/template/mvp/extract-result.json]]。
 
 ### 4. 检测勾选状态（已由脚本内置）
 
@@ -131,7 +131,7 @@ Agent 读取 `docSummary` 和 `llmPrompt`，根据标题结构找到最接近目
 | `~~文本~~`（删除线） | `true`（同时 strip 删除线） |
 | 无 checkbox 标记 | `null` |
 
-> 旧方案（OpenCLI todo-line-through 检测）见 [[references/feishu-checkbox-detect.md]]，仅在 feishu2md 下载的 Markdown 无 checkbox 标记时降级使用。
+> 旧方案（OpenCLI todo-line-through 检测）见 [[md-skills/昂惠的工作周报/feature-skills/提取-本周飞书内容/references/feishu-checkbox-detect.md]]；仅在下载文本没有 checkbox 标记时降级使用。
 
 ### 5. 输出（向下游传递）
 
@@ -150,10 +150,10 @@ Agent 读取 `docSummary` 和 `llmPrompt`，根据标题结构找到最接近目
 ### CP1：下载 + 格式化确认（步骤 1-2 之后）
 
 ```
-1. 校验 feishu2md 下载产物存在且非空
+1. 校验全文缓存存在且非空
 2. 展示：文件大小 (KB)、行数、标题列表（所有 ## 和 ###）
 3. 确认标题层级正确后回复"继续"
-4. 如 feishu2md 下载失败 → 检查飞书应用权限和网络
+4. 如文档获取失败 → 检查所选 Skill/MVP 的错误；使用 OpenCLI 时检查浏览器登录状态和网络
 ```
 
 ### CP2：提取确认（步骤 3 之后）
@@ -192,15 +192,15 @@ Agent 读取 `docSummary` 和 `llmPrompt`，根据标题结构找到最接近目
 | `[[references/feishu-checkbox-detect.md]]` | OpenCLI todo-line-through 检测（旧方案，降级用） |
 | `[[references/飞书文档-全文缓存-template.md]]` | 文档结构参考 |
 | `[[template/mvp/extract-result.json]]` | 期望输出样本（17 条原始项） |
-| `[[template/snapshot/]]` | 运行时缓存（feishu2md 下载到独立目录，此处不再使用） |
+| `[[template/snapshot/]]` | `eval-download.js` 的下载结果路径；日常运行使用周报目录下的仓库外缓存 |
 
 ## 门禁
 
 | 条件 | 处理 |
 |------|------|
-| feishu2md 下载超时（>120s） | 终止，检查网络和飞书应用权限 |
-| feishu2md 下载失败（权限/认证错误） | 报错：检查飞书应用权限（wiki:wiki:readonly + drive:drive:readonly） |
-| 本地 Markdown 文件不存在 | 报错：feishu2md 下载失败，缓存未生成 |
+| 文档获取超时（>120s） | 终止并检查当前下载方式或浏览器状态 |
+| 文档获取失败（权限/认证错误） | 检查当前登录态或所选官方 Skill/MVP 的授权状态；不读取或配置应用密钥 |
+| 本地 Markdown 文件不存在 | 报错并说明缓存未生成 |
 | Markdown 文件为空 | 报错：飞书文档为空或下载不完整 |
 | 标题格式化后层级异常 | 展示 ## 和 ### 列表供人工确认，重新调整 |
 | extract-week.js 执行失败 | 报错并展示 stderr，检查 Node.js 环境 |

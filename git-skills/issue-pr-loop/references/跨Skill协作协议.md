@@ -65,7 +65,7 @@
    - 多模块计费需求存在影响验收的 `NEEDS CLARIFICATION` 时，`HITL-1` 写明 `协作 Skill 计划：澄清与规划 → $speckit-loop`，调用前披露 5 要素，不使用 `speckit-taskstoissues`，澄清后回流 `$issue-pr-loop` 规划 Issue。
    - 接手无文档旧仓仅需补齐基线规格时，单点路由至 `$speckit-baseline`（或轻量单点阶段）而不强行跑全套文档，产出基线后回到 `$issue-pr-loop` 规划后续 Issue。
 2. **Skill 改造两阶段分离**：
-   - 修改 `agent-skills/translate/SKILL.md` 三行触发说明时，识别路径命中 `SKILL.md` 硬信号，`HITL-1` 写明 `协作 Skill 计划：实现 → $写skill；验证 → $darwin-skill`，分阶段依次调用并披露 5 要素，Issue 与 PR 仍由 `$issue-pr-loop` 独占。
+   - 修改 `translateTool-skills/translate/SKILL.md` 三行触发说明时，识别路径命中 `SKILL.md` 硬信号，`HITL-1` 写明 `协作 Skill 计划：实现 → $写skill；验证 → $darwin-skill`，分阶段依次调用并披露 5 要素，Issue 与 PR 仍由 `$issue-pr-loop` 独占。
 3. **普通业务零罗列与头脑风暴例外**：
    - 修复订单详情页金额四舍五入显示错误时，未命中任何硬信号，`HITL-1` 仅写 `协作 Skill 计划：无（按普通改动处理）`，绝不罗列未用 Skill。
    - 用户开启“头脑风暴”模式重构报错通知架构并要求 AI 自行判断 Skill 时，免除刚性埋点与披露格式，仍保留确认前不改代码、不写远端的边界。

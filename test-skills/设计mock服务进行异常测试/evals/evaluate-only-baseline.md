@@ -62,4 +62,4 @@ Round 2–3 连续 Δ < 2 → **HL-4 触顶**，停止 hill-climbing
 
 ## 日志
 
-[[results/darwin-results.tsv]] · [[results/dry-run-evaluation.md]] · [[results/final-report.md]] · [[results/round0-selfcheck.md]]
+[[test-skills/设计mock服务进行异常测试/evals/results/darwin-results.tsv]] · [[test-skills/设计mock服务进行异常测试/evals/results/dry-run-evaluation.md]] · [[test-skills/设计mock服务进行异常测试/evals/results/final-report.md]] · [[test-skills/设计mock服务进行异常测试/evals/results/round0-selfcheck.md]]

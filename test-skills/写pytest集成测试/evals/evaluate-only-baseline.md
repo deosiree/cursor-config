@@ -27,7 +27,7 @@
 
 ## 试跑流程
 
-1. 从 [[test-prompts.json]] 取一条 `prompt`
+1. 从 [[test-skills/写pytest集成测试/evals/test-prompts.json]] 取一条 `prompt`
 2. 按 [[../SKILL.md]] RED → intention → feature 执行
 3. 跑 `质量-集成测试自检` 清单
 4. 填下表写入 `evals/results/{id}-{date}.md`（目录首次评估时创建）
@@ -42,8 +42,8 @@
 
 ## 与 write-skill Darwin 关系
 
-- 全量优化 → 见 [[results/final-report.md]]（2026-06-26 终局 **86.9 分**，HL-4 收手）
-- 全量优化历史 → [[results/darwin-results.tsv]]
+- 全量优化 → 见 [[test-skills/写pytest集成测试/evals/results/final-report.md]]（2026-06-26 终局 **86.9 分**，HL-4 收手）
+- 全量优化历史 → [[test-skills/写pytest集成测试/evals/results/darwin-results.tsv]]
 - 本文件 **12 分 rubric** 评的是 **产出代码**；Darwin **100 分 rubric** 评的是 **SKILL.md 套件**
 
 ## Baseline 记录（v1 初始）
@@ -51,7 +51,7 @@
 | 日期 | 说明 |
 |------|------|
 | 2026-06-26 | 套件初建；test-prompts 5 条 |
-| 2026-06-26 | Darwin 6 轮优化终局 **86.9 分** → [[results/final-report.md]] |
+| 2026-06-26 | Darwin 6 轮优化终局 **86.9 分** → [[test-skills/写pytest集成测试/evals/results/final-report.md]] |
 
 试跑命令示例（人工）：
 

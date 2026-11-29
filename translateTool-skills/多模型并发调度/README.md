@@ -13,7 +13,7 @@
 ## 文件结构
 
 ```
-agent-skills/多模型并发调度/
+translateTool-skills/多模型并发调度/
 ├── SKILL.md                                  # 主 agent 路由
 ├── README.md                                 # 本文件
 ├── intention-skills/

@@ -123,7 +123,7 @@ status: awaiting_confirm
 
 ### GREEN
 
-先 [[intention-skills/分析-流程现状/SKILL.md]] → [[intention-skills/策略-选择阶段/SKILL.md]] → 对应编排；命令细节只在 feature 节点。
+先 [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/分析-流程现状/SKILL.md]] → [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/策略-选择阶段/SKILL.md]] → 对应编排；命令细节只在 feature 节点。
 
 ### REFACTOR
 
@@ -152,11 +152,11 @@ status: awaiting_confirm
 
 | 用户意图 | 先走 | 再走 |
 | --- | --- | --- |
-| 推草稿给后端 / 先上 develop 一版 | [[intention-skills/分析-流程现状/SKILL.md]] | [[intention-skills/策略-选择阶段/SKILL.md]] → [[intention-skills/编排-推送草稿/SKILL.md]] |
-| 本地收回改动审查 / reset 草稿提交 | 同上 | 策略 → [[intention-skills/编排-本地审查回滚/SKILL.md]] |
-| 审查中发现 bug / CI 先止血再回审查分支 | 同上 | 策略 → [[intention-skills/编排-审查中热修草稿/SKILL.md]] |
-| 保护分支推 revert 回滚上一版，改动拿回本地先审 | 同上 | 策略 → [[intention-skills/编排-revert并收回本地审查/SKILL.md]] |
-| 审查完了，revert（若尚未）再推最终版 | 同上 | 策略 → [[intention-skills/编排-revert并推送最终版/SKILL.md]] |
+| 推草稿给后端 / 先上 develop 一版 | [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/分析-流程现状/SKILL.md]] | [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/策略-选择阶段/SKILL.md]] → [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/编排-推送草稿/SKILL.md]] |
+| 本地收回改动审查 / reset 草稿提交 | 同上 | 策略 → [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/编排-本地审查回滚/SKILL.md]] |
+| 审查中发现 bug / CI 先止血再回审查分支 | 同上 | 策略 → [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/编排-审查中热修草稿/SKILL.md]] |
+| 保护分支推 revert 回滚上一版，改动拿回本地先审 | 同上 | 策略 → [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/编排-revert并收回本地审查/SKILL.md]] |
+| 审查完了，revert（若尚未）再推最终版 | 同上 | 策略 → [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/intention-skills/编排-revert并推送最终版/SKILL.md]] |
 | 要 force push 覆盖草稿 | 同上 | `handoff_force_push`：**STOP**，不执行 |
 | 整支 merge / 只挑 commit / 开沙盒 | **改路由** 邻近 skill | — |
 
@@ -285,11 +285,11 @@ cherry-pick 最终版，push，再删临时分支。
 
 ## 资源
 
-- 检查清单：[[assets/执行检查清单.md]]
-- few-shot：[[assets/few-shot-example/SKILL.md]]
-- 边界：[[references/与邻近git-skills边界.md]]
-- 为何 revert：[[references/为何用revert而非强推.md]]
-- 为何保护分支推 revert:：[[references/为何保护分支用revert提交回滚.md]]
-- 为何热修不 amend：[[references/为何审查中热修不amend草稿.md]]
-- 触发用例：[[evals/触发用例.md]]
-- 叙事样本：[[template/示例-develop草稿后审查再最终版.md]]、[[template/示例-审查中热修js-yaml依赖.md]]
+- 检查清单：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/assets/执行检查清单.md]]
+- few-shot：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/assets/few-shot-example/SKILL.md]]
+- 边界：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/references/与邻近git-skills边界.md]]
+- 为何 revert：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/references/为何用revert而非强推.md]]
+- 为何保护分支推 revert:：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/references/为何保护分支用revert提交回滚.md]]
+- 为何热修不 amend：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/references/为何审查中热修不amend草稿.md]]
+- 触发用例：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/触发用例.md]]
+- 叙事样本：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/template/示例-develop草稿后审查再最终版.md]]、[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/template/示例-审查中热修js-yaml依赖.md]]

@@ -1,7 +1,7 @@
 # 写skill
 
 ## 定位
-`写skill` 已从“单体 meta-skill”升级为“父级 agent + 意图层 + 功能层 + Darwin 质量闭环”的中文套件。
+`写skill` 是“父级 agent + 意图层 + 功能层 + Darwin 质量闭环”的中文套件。
 
 它吸收了三类已验证经验：
 - `gen-README`：主 skill 应 agent 化，细节下沉到同级子skill。
@@ -12,7 +12,6 @@
 
 ```text
 write-skill/
-├── write-skill-lite/        # 5 分钟上手入口（新用户优先读此）
 ├── README.md
 ├── SKILL.md
 ├── intention-skills/
@@ -24,10 +23,6 @@ write-skill/
 ```
 
 ## 目录职责
-- `write-skill-lite/`
-  - 5 分钟上手入口，≤200 字触发到行动的决策表。
-  - 新用户、忘记流程时的快速查阅点。
-  - 完整版路由仍走 `SKILL.md`。
 - `SKILL.md`
   - 父级 agent 入口。
   - 只负责分类、路由、人工门禁、Darwin 入口。
@@ -52,11 +47,10 @@ write-skill/
 当前 README 主要保留长期背景、结构职责和演化边界，不再承接完整执行手册。
 
 ## callback 约束基线
-当前分层版 `write-skill` 不是自由演化状态，它受 `write-skill-single` 约束。
+套件必须满足以下最低要求：
 
 约束来源：
-- `[[../write-skill-single/SKILL.md]]`
-- `[[references/write-skill-single-guardrails.md]]`
+- `[[references/callback-guardrails.md]]`
 
 这份基线要求至少满足：
 - 主 `SKILL.md` 保留 `RED`、`GREEN`、`REFACTOR`
@@ -75,7 +69,7 @@ write-skill/
 
 对应规则入口：
 - `[[references/write-skill-operating-guide.md]]`
-- `[[references/write-skill-single-guardrails.md]]`
+- `[[references/callback-guardrails.md]]`
 - `[[references/writing-skills-core.md]]`
 
 ## Darwin 与执行流
@@ -103,7 +97,6 @@ Darwin 接入策略、执行顺序、人工门禁与回退策略不再在 README
 - 使用示例
 
 ## intention-skills
-- `[[intention-skills/分析-skill现状/SKILL.md]]`
 - `[[intention-skills/策略-新建skill/SKILL.md]]`
 - `[[intention-skills/策略-升级旧skill/SKILL.md]]`
 - `[[intention-skills/迁移-主skill改造为agent/SKILL.md]]`
@@ -112,7 +105,6 @@ Darwin 接入策略、执行顺序、人工门禁与回退策略不再在 README
 - `[[intention-skills/编排-skill质量迭代/SKILL.md]]`
 
 ## feature-skills
-- `[[feature-skills/子skill路由决策/SKILL.md]]`
 - `[[feature-skills/中文技能命名收敛/SKILL.md]]`
 - `[[feature-skills/子skill上提与中间层删除/SKILL.md]]`
 - `[[feature-skills/模板类型判定/SKILL.md]]`

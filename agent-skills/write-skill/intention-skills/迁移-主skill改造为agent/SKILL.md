@@ -28,7 +28,6 @@ description: 当一个主 skill 已经承担过多职责，需要瘦身为父级
 
 ## 常用配套
 - `[[../../feature-skills/主SKILL瘦身与下沉/SKILL.md]]`
-- `[[../../feature-skills/子skill路由决策/SKILL.md]]`
 - `[[../../feature-skills/子skill上提与中间层删除/SKILL.md]]`
 
 ## 使用示例

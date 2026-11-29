@@ -21,8 +21,7 @@ agent-skills/多模型并发调度/
 │   ├── 分析-路权判定/                         # 路权计算 + 批大小自适应
 │   └── 编排-加权调度/                         # CLI 组装 + 路由
 ├── feature-skills/
-│   ├── 执行-车道限流调度/                     # LanePoolDispatcher
-│   └── 探测-模型可用性/                       # 探测 + 定价过期检查
+│   └── 执行-车道限流调度/                     # LanePoolDispatcher
 ├── lib/
 │   └── laneDispatcher.js                     # LanePoolDispatcher 实现
 ├── references/
@@ -33,6 +32,8 @@ agent-skills/多模型并发调度/
 └── results.tsv
 ```
 
+只探测模型可用性时，复用 [`translateTool-skills/多模型并发调度` 的探测入口](../../translateTool-skills/多模型并发调度/feature-skills/探测-模型可用性/SKILL.md)。
+
 ## 共享依赖
 
 本套件依赖 translate 套件中的共享配置：
@@ -40,7 +41,7 @@ agent-skills/多模型并发调度/
 | 文件 | 说明 |
 |------|------|
 | `lib/models.config.json` | 模型清单（路数/批大小/定价/供应商） |
-| `../translate/lib/modelCatalog.js` | 模型目录加载器（从 JSON 读取） |
+| `../../translateTool-skills/translate/lib/modelCatalog.js` | 模型目录加载器（从 JSON 读取） |
 | `../.env` | API Key（每个供应商） |
 
 ## 使用方式

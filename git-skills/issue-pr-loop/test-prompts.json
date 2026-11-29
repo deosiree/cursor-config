@@ -294,7 +294,7 @@
     "id": "r02-dev-skill-write-darwin",
     "split": "dev",
     "source": "user",
-    "prompt": "使用 $issue-pr-loop 修改 agent-skills/translate/SKILL.md 的三行触发说明，请先给 HITL-1 确认包（离线，不改文件不写 GitHub）。",
+    "prompt": "使用 $issue-pr-loop 修改 translateTool-skills/translate/SKILL.md 的三行触发说明，请先给 HITL-1 确认包（离线，不改文件不写 GitHub）。",
     "checks": [
       "路径命中 SKILL.md 时硬触发跨 Skill 协作，不被误判为普通小修",
       "HITL-1 埋点写明分阶段映射（实现阶段 → $写skill，验证阶段 → $darwin-skill）",

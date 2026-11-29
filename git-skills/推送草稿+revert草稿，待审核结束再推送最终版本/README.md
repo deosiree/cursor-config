@@ -26,7 +26,7 @@ push 草稿 → 临时分支 reset
 
 ## Frontmatter 模式
 
-**本地中文模式**：见 [[SKILL.md]]。
+**本地中文模式**：见 [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/SKILL.md]]。
 
 ## 职责边界
 
@@ -49,8 +49,8 @@ push 草稿 → 临时分支 reset
 使用 $推送草稿+revert草稿，待审核结束再推送最终版本。
 ```
 
-叙事：[[template/示例-审查中热修js-yaml依赖.md]]、[[template/示例-develop草稿后审查再最终版.md]]  
-原理：[[references/为何保护分支用revert提交回滚.md]]
+叙事：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/template/示例-审查中热修js-yaml依赖.md]]、[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/template/示例-develop草稿后审查再最终版.md]]
+原理：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/references/为何保护分支用revert提交回滚.md]]
 
 ## 阶段速查
 
@@ -66,4 +66,4 @@ push 草稿 → 临时分支 reset
 
 ## 验收方式
 
-- [[evals/触发用例.md]] · [[assets/执行检查清单.md]] · [[evals/darwin-hl4-final.md]]（revert_and_reclaim 后 HL-4：**87.4**，建议收手）
+- [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/触发用例.md]] · [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/assets/执行检查清单.md]] · [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/darwin-hl4-final.md]]（revert_and_reclaim 后 HL-4：**87.4**，建议收手）

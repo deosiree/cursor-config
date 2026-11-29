@@ -50,6 +50,15 @@ metadata:
 - 单条聊天润色、无文件输入的临时翻译
 - 把 `acceptanceReport.pass=false` 的产物直接回填业务库
 
+## 外部最佳实践校验（每次必做）
+
+每次执行本入口前都先进行一次 Web 搜索，确认当前任务适用的最佳实践与最新约束。
+
+1. 来源优先级：官方文档 > 标准组织或维护者仓库 > 高质量技术资料。
+2. 至少核对并引用 2 个来源；涉及生产、权限、安全或数据的高风险任务至少交叉核对 3 个来源。
+3. 输出来源链接、采纳点、未采纳点及原因。
+4. 检索结果不足或互相冲突时，明确不确定性并给出保守方案。
+
 ## 输入契约
 
 | 字段 | 说明 | 默认 |
@@ -131,7 +140,7 @@ metadata:
 2. **（可选）多模型并发调度** — 仅当需要多模型且名单未定  
    - 入：任务类型  
    - 出：确认后的模型列表 + lane 说明  
-   - `[[../../多模型并发调度/SKILL.md]]`  
+   - `[[../多模型并发调度/SKILL.md]]`
    - 说明：运行时 `translateCsv.js` **自读 `.env` 建 worker**，不 import 调度套件代码；解耦只影响编排文档，不影响 Key 注入
 3. **编排**  
    - 入：上步产物 + 路径  
@@ -159,7 +168,7 @@ metadata:
 | zh2en_batch | 执行-中译英 → 校验 → 验证-译后防错位 |
 | en2ru_batch | 执行-英译俄 → 校验 → 验证-译后防错位 |
 | pipeline_batch | DAG → 校验 → 验证-译后防错位 |
-| probe_models | 探测-模型可用性 / 或多模型并发调度 probe |
+| probe_models | `../多模型并发调度/feature-skills/探测-模型可用性/SKILL.md` |
 | accept_anti_misalign | `scripts/verify-post-translate.js` |
 
 ## 默认命令
@@ -236,8 +245,8 @@ node evals/batch-wire-multiline.js
 ## 资源索引
 
 - 脚本：`translateCsv.js`、`scripts/verify-post-translate.js`、`scripts/remediate-en2ru-until-clean.js`、`scripts/remediate-ru-mixed-en.js`、`scripts/test-en2ru-residual.js`、`evals/batch-wire-multiline.js`
-- 模型配置：`[[../../多模型并发调度/lib/models.config.json]]`（验收固定 `deepseek:deepseek-v4-flash`）
+- 模型配置：`[[../多模型并发调度/lib/models.config.json]]`（验收固定 `deepseek:deepseek-v4-flash`）
 - 细则：`references/modes-en2ru.md`、`references/batch-wire-protocol.md`、`references/providers-siliconflow.md`
 - 防错位 / 质量环：`feature-skills/验证-译后防错位/`（含 `实跑报告-质量环-2026-07-15.md`）、`template/few-shot-example/misalign-10-regression/`
-- 并发调度：`[[../../多模型并发调度/SKILL.md]]`
+- 并发调度：`[[../多模型并发调度/SKILL.md]]`
 - `.env.example`（仓库根目录；`DEEPSEEK_API_KEY` 供质量环）

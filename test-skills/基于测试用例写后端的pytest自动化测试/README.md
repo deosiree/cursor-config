@@ -1,6 +1,6 @@
 # 基于测试用例写后端 pytest 自动化测试
 
-← [[SKILL.md]] · 并列 skill：[[../输出csv的测试用例/SKILL.md]] · [[../写pytest集成测试/SKILL.md]]
+← [[test-skills/基于测试用例写后端的pytest自动化测试/SKILL.md]] · 并列 skill：[[../输出csv的测试用例/SKILL.md]] · [[../写pytest集成测试/SKILL.md]]
 
 从 **CSV 自测单** 驱动 `hytests/` pytest + **Obsidian 兼容 README**（含实现位置行号）。
 
@@ -80,7 +80,7 @@ python scripts/csv_coverage.py
 python scripts/gen_readme.py
 ```
 
-生成器黄金实现：`seccenter/hytests/scripts/gen_readme.py`（本 skill 不复制整文件，见 [[references/csv-hytests-workflow.md]]）。
+生成器黄金实现：`seccenter/hytests/scripts/gen_readme.py`（本 skill 不复制整文件，见 [[test-skills/基于测试用例写后端的pytest自动化测试/references/csv-hytests-workflow.md]]）。
 
 格式样例：`seccenter/hytests/README.format-demo.md`
 
@@ -95,7 +95,7 @@ python scripts/gen_readme.py
 | 中文终端 | `plugins/pytest_zh_terminal.py` |
 | `automation_doc` | `docs/automation/{id}.md` → README 嵌入 |
 
-详见 [[references/case-report-terminal-spec.md]]、[[feature-skills/接入-用例验证摘要与中文终端/SKILL.md]]。  
+详见 [[test-skills/基于测试用例写后端的pytest自动化测试/references/case-report-terminal-spec.md]]、[[test-skills/基于测试用例写后端的pytest自动化测试/feature-skills/接入-用例验证摘要与中文终端/SKILL.md]]。
 Cursor 跑通后若只见「测试摘要」，**打开 latest.log** 看完整验证结果。
 
 ---

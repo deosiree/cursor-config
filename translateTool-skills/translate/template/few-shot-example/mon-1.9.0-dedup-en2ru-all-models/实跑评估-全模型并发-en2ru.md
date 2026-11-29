@@ -26,8 +26,8 @@
 
 | 文件 | 说明 |
 |------|------|
-| [`input.xlsx`](./input.xlsx) | 送翻前去重表（词条+英文翻译多为英文源） |
-| [`output_RU.xlsx`](./output_RU.xlsx) | 机翻回填结果（俄文列已满） |
+| `input.xlsx` | 送翻前去重表（词条+英文翻译多为英文源；工作簿未随仓库归档） |
+| `output_RU.xlsx` | 机翻回填结果（俄文列已满；工作簿未随仓库归档） |
 | [`output_RU.csv`](./output_RU.csv) | 同内容 CSV |
 | 本评估文档 | `实跑评估-全模型并发-en2ru.md` |
 

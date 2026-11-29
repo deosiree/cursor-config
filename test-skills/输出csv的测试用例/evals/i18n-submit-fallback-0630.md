@@ -5,7 +5,7 @@
 
 ## 产出
 
-**合并导入（推荐）**：[`docs/问题单/0630/i18n-submit-fallback-0630.csv`](../../../Repertory/Sieyuan/nebula/docs/问题单/0630/i18n-submit-fallback-0630.csv) — **8 条**（租户 3 + 角色 3 + 菜单 2）
+**合并导入（推荐）**：`docs/问题单/0630/i18n-submit-fallback-0630.csv` — **8 条**（租户 3 + 角色 3 + 菜单 2）
 
 | 分模块 CSV（可选） | 条数 |
 |-------------------|------|

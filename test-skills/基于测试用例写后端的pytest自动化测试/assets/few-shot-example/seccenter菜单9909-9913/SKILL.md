@@ -112,4 +112,4 @@ Darwin 评分 <10 时，按本 few-shot **AFTER** 列重写 pytest + registry + 
 
 ## 迁移 backlog
 
-9909 已完整 AFTER；9910–9913 与其余 `test_csv_*.py` 的 implemented 用例待补 case_report（见 [[../../references/case-report-terminal-spec.md]] §存量迁移）。
+9909 已完整 AFTER；9910–9913 与其余 `test_csv_*.py` 的 implemented 用例待补 case_report（见 [[../../../references/case-report-terminal-spec.md]] §存量迁移）。

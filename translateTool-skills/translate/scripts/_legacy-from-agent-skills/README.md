@@ -1,4 +1,3 @@
-# Legacy (from agent-skills/translate)
+# 翻译工具历史脚本
 
-`compress-ru-utf8-63.js` was the only file present in `agent-skills/translate` but missing from the migrated tree.
-Superseded by `translateTool-skills/excel-精简超长翻译`. Kept for reference only.
+`compress-ru-utf8-63.js` 是独立的俄文 Excel 压缩脚本，按 UTF-8 字节长度限制处理文本。其实现保留在本目录供需要该专用处理流程时使用。

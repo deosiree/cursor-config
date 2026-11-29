@@ -1,10 +1,10 @@
 # PreTranslateGraph — 预翻译 LangGraph 工作域
 
-← 图级索引：[`../README.md`](../README.md) · 节点规范：[`nodes/README.md`](nodes/README.md)
+← 图级索引：`../README.md` · 节点规范：`nodes/README.md`
 
 ## 1. 这个 Agent 做什么
 
-对**单条**工作台词条执行 RAG 预翻译：先在术语库做精确/模糊检索，再判定译文应来自术语库还是 LLM 机翻，最后按置信度阈值决定自动回填或写入待审核表。批量循环与 HTTP 不在本包，由 [`services/pre_translate/`](../../services/pre_translate/) 负责。
+对**单条**工作台词条执行 RAG 预翻译：先在术语库做精确/模糊检索，再判定译文应来自术语库还是 LLM 机翻，最后按置信度阈值决定自动回填或写入待审核表。批量循环与 HTTP 不在本包，由 `services/pre_translate/` 负责。
 
 ---
 
@@ -108,7 +108,7 @@ flowchart LR
   route_after_resolve_source -->|"hybrid_path"| assess_route
 ```
 
-实现：[`edges/after_resolve_source.py`](edges/after_resolve_source.py)
+实现：`edges/after_resolve_source.py`
 
 ### 业务说明（人类阅读）
 
@@ -132,7 +132,7 @@ flowchart LR
 
 ## 6. State 字段
 
-定义：[`state.py`](state.py)
+定义：`state.py`
 
 | 分组 | 字段 | 说明 |
 |------|------|------|
@@ -150,12 +150,12 @@ flowchart LR
 
 | 节点名 | 中文职责 | 文件 |
 |--------|----------|------|
-| `retrieve_similar` | 术语库 exact + fuzzy 检索 | [`nodes/features/io/retrieve_similar.py`](nodes/features/io/retrieve_similar.py) |
-| `rerank_candidates` | 模糊候选重排与置信度 | [`nodes/features/rules/rerank_candidates.py`](nodes/features/rules/rerank_candidates.py) |
-| `resolve_translation_source` | 判定 term / llm / hybrid | [`nodes/intentions/resolve_translation_source.py`](nodes/intentions/resolve_translation_source.py) |
-| `translate_suggest` | LLM 整句机翻 | [`nodes/features/llm/translate_suggest.py`](nodes/features/llm/translate_suggest.py) |
-| `assess_route` | 阈值分流 auto_approved / needs_human | [`nodes/features/workflow/assess_route.py`](nodes/features/workflow/assess_route.py) |
-| `write_result` | 格式化 reasoning、写 audit | [`nodes/features/io/write_result.py`](nodes/features/io/write_result.py) |
+| `retrieve_similar` | 术语库 exact + fuzzy 检索 | `nodes/features/io/retrieve_similar.py` |
+| `rerank_candidates` | 模糊候选重排与置信度 | `nodes/features/rules/rerank_candidates.py` |
+| `resolve_translation_source` | 判定 term / llm / hybrid | `nodes/intentions/resolve_translation_source.py` |
+| `translate_suggest` | LLM 整句机翻 | `nodes/features/llm/translate_suggest.py` |
+| `assess_route` | 阈值分流 auto_approved / needs_human | `nodes/features/workflow/assess_route.py` |
+| `write_result` | 格式化 reasoning、写 audit | `nodes/features/io/write_result.py` |
 
 ---
 
@@ -163,7 +163,7 @@ flowchart LR
 
 | 函数 | 触发节点 | 文件 |
 |------|----------|------|
-| `route_after_resolve_source` | `resolve_translation_source` 之后 | [`edges/after_resolve_source.py`](edges/after_resolve_source.py) |
+| `route_after_resolve_source` | `resolve_translation_source` 之后 | `edges/after_resolve_source.py` |
 
 ---
 
@@ -177,9 +177,9 @@ flowchart LR
 
 ## 10. 维护 Checklist
 
-改 [`builder.py`](builder.py) 连边或新增节点时：
+改 `builder.py` 连边或新增节点时：
 
 1. 同步更新本节 **双轨 Mermaid**（源码 + 业务）
-2. 更新 [`nodes/README.md`](nodes/README.md) 分类表（若新增节点类型）
-3. 在 [`tests/`](tests/) 补单测；mock LLM 时 patch `builder.translate_suggest_node`
-4. 更新 [`../../../references/agent-testing.md`](../../../references/agent-testing.md)（若影响测试路径）
+2. 更新 `nodes/README.md` 分类表（若新增节点类型）
+3. 在 `tests/` 补单测；mock LLM 时 patch `builder.translate_suggest_node`
+4. 更新 [测试共置与 mock 约定](../../../references/测试共置与mock约定.md)（若影响测试路径）

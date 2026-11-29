@@ -2,7 +2,7 @@
 
 ## 图谱元数据
 
-- Goal：[[goal.md]] (`asset-inventory` / baseline `1`)
+- Goal：[[git-skills/issue-pr-loop/template/snapshot/goal.md]] (`asset-inventory` / baseline `1`)
 - 仓库：`example-org/asset-inventory`（示例）
 - 最后核对 GitHub：`not-synced`（示例未连接远端）
 - 依赖事实源：本表；Mermaid 只作展示。

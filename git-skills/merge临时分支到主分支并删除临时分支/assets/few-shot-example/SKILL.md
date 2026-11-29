@@ -13,4 +13,4 @@ description: few-shot 样本壳；正式规则以父级 SKILL.md 为准。
 
 **用户：** 临时分支里只要那三次 translate 相关提交到 main。
 
-**Agent：** 不激活本 skill；引导 [[../../按顺序cherry-pick到其他分支/SKILL.md]]。
+**Agent：** 不激活本 skill；引导 [[git-skills/按顺序cherry-pick到其他分支/SKILL.md]]。

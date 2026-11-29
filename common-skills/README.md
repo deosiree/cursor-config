@@ -6,16 +6,16 @@
 
 | 需求 | 去哪个目录 | 提供什么 |
 |------|-----------|---------|
-| 🧑‍🏫 用费曼/苏格拉底/金字塔写内容 | [[方法论skills/SKILL.md]] | 根据知识点特征选择方法论 → 跳转到已有方法文档 |
-| 📊 画流程图/架构图/数据表 | [[渲染图skills/SKILL.md]] | Mermaid（内嵌）或 output-html（独立页面） |
-| 🔍 探索本地仓库/GitHub/网站 | [[探索skills/SKILL.md]] | 本地 tree+read / GitHub raw / OpenCLI 网站抓取 |
-| 🖼️ 生成图片 | [[生图skills/SKILL.md]] | GPT Image 2 · image-gen · Mermaid→PNG · HTML截图 |
-| 🎬 生成视频 | [[视频skills/SKILL.md]] | Web Video Presentation · Remotion · OpenMontage · TikTok模板 |
-| 🌐 网页设计 | [[网页设计-skills/SKILL.md]] | Web Design Engineer（企业级网页原型） |
-| 📚 知识库检索 | [[知识库检索-skills/SKILL.md]] | KB Retriever（层次化索引 + 专业阅读器） |
-| 🔊 文字转语音 | [[语音tts-skills/SKILL.md]] | edge-tts（免费）· 文档转播客 · OpenAI TTS |
-| 🌐 浏览器自动化 | [[浏览器自动化-skills/OpenCLI/SKILL.md]] | OpenCLI 驱动真实 Chrome · 自动化测试 · 手动操作模拟 · SPA 爬虫 |
-| 📚 Obsidian 知识库管理 | [[obsidian-skills/README.md]] | route-obsidian（路由器）· llm-wiki（9 动词）· vault-maintainer（维护）· obsidian-vault（读写）|
+| 🧑‍🏫 用费曼/苏格拉底/金字塔写内容 | [[common-skills/方法论skills/SKILL.md]] | 根据知识点特征选择方法论 → 跳转到已有方法文档 |
+| 📊 画流程图/架构图/数据表 | [[common-skills/渲染图skills/SKILL.md]] | Mermaid（内嵌）或 output-html（独立页面） |
+| 🔍 探索本地仓库/GitHub/网站 | [[common-skills/探索skills/SKILL.md]] | 本地 tree+read / GitHub raw / OpenCLI 网站抓取 |
+| 🖼️ 生成图片 | [[common-skills/生图skills/SKILL.md]] | GPT Image 2 · image-gen · Mermaid→PNG · HTML截图 |
+| 🎬 生成视频 | [[common-skills/视频skills/SKILL.md]] | Web Video Presentation · Remotion · OpenMontage · TikTok模板 |
+| 🌐 网页设计 | [[common-skills/网页设计-skills/SKILL.md]] | Web Design Engineer（企业级网页原型） |
+| 📚 知识库检索 | [[common-skills/知识库检索-skills/SKILL.md]] | KB Retriever（层次化索引 + 专业阅读器） |
+| 🔊 文字转语音 | [[common-skills/语音tts-skills/SKILL.md]] | edge-tts（免费）· 文档转播客 · OpenAI TTS |
+| 🌐 浏览器自动化 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/SKILL.md]] | OpenCLI 驱动真实 Chrome · 自动化测试 · 手动操作模拟 · SPA 爬虫 |
+| 📚 Obsidian 知识库管理 | [[common-skills/obsidian-skills/README.md]] | route-obsidian（路由器）· llm-wiki（9 动词）· vault-maintainer（维护）· obsidian-vault（读写）|
 
 ## 目录结构
 
@@ -55,7 +55,6 @@ common-skills/
 | 被引用的已有 Skill | 被哪些路由中心引用 |
 |-------------------|-------------------|
 | `agent-skills/QA转面经/方法论库/` | 方法论skills |
-| `role-skills/feynman-skill/` | 方法论skills |
 | `html-skills/output-html/` | 渲染图skills · 生图skills |
 | `md-skills/通用-Mermaid绘图/` | 渲染图skills |
 | `md-skills/文档转播客/` | 语音tts-skills（MP3 脚本） |

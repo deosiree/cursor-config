@@ -2,7 +2,7 @@
 
 ## 图谱元数据
 
-- Goal: [[goal.md]] (`<GOAL-SLUG>` / baseline `1`)
+- Goal: [[git-skills/issue-pr-loop/template/mvp/goal.md]] (`<GOAL-SLUG>` / baseline `1`)
 - 仓库：`<owner/repo>`
 - 最后核对 GitHub：`<时间或 not-synced>`
 - 依赖事实源：下方 Issue 表；Mermaid 图只作展示。

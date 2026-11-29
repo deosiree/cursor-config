@@ -16,7 +16,7 @@
 
 ## 测试提示词
 
-见 [[test-prompts.json]]（P1–P4；优化轮次将扩展）。
+见 [[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/test-prompts.json]]（P1–P4；优化轮次将扩展）。
 
 ## 8 维评分（0–10）
 

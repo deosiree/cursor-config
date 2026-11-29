@@ -62,9 +62,9 @@ node compressExcelRu.js <input.xlsx> <outputDir> \
 
 ## 路由
 
-1. [[intention-skills/分析-输入确认/SKILL.md]]
-2. [[intention-skills/编排-精简工作流/SKILL.md]] → 扫描 / 缩短 / 回验
+1. [[translateTool-skills/excel-精简超长翻译/intention-skills/分析-输入确认/SKILL.md]]
+2. [[translateTool-skills/excel-精简超长翻译/intention-skills/编排-精简工作流/SKILL.md]] → 扫描 / 缩短 / 回验
 
 ## 编码约束
 
-见 [[references/编码约束说明.md]]（闭区间 ≤63，与 json skill 开区间 `限制-1` 不同）。
+见 [[translateTool-skills/excel-精简超长翻译/references/编码约束说明.md]]（闭区间 ≤63，与 json skill 开区间 `限制-1` 不同）。

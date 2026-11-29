@@ -16,7 +16,7 @@ description: 当路权分配方案已确定，需要编排 CLI 参数、组装�
 - `laneAllocation`：路权分配表
 - `batchStrategy`：批大小策略
 - `taskConfig`：任务相关配置（inputPath、outputDir 等，由调用方传入）
-- `modelCatalog`：`[[../../../translate/lib/modelCatalog.js]]`
+- `modelCatalog`：`[[../../../../translateTool-skills/translate/lib/modelCatalog.js]]`
 
 ## 编排规则
 

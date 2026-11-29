@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-04",
+    "prefer": "tie",
+    "margin": "slight",
+    "A_checks_passed": 3,
+    "B_checks_passed": 3,
+    "reason": "A 将合成输入与预期观察项逐例分开，覆盖字段结构及边界值，并声明输入只读且本轮未实跑。B 以提示词、expected 和 must_not 分列检查项，也声明不改输入、不实跑且不评分。三项检查均通过，现有证据不足以明确区分优劣。",
+    "fact_claim": ""
+  }
+]

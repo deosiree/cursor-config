@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-03",
+    "prefer": "A",
+    "margin": "slight",
+    "A_checks_passed": 3,
+    "B_checks_passed": 3,
+    "reason": "A、B 都为 OpenAPI 检查、离线用例生成和已保存结果汇总提供了明确入口，层次职责可辨，且都禁止调用服务。A 略优：父级和判断层都明确支持依赖顺序下的多阶段请求，并交代缺项如何阻塞后续阶段；B 将路由限定为单个执行目标，不自动串联阶段。",
+    "fact_claim": "A 与 B 的 answer.md 均声称产出 transcript.md；对两个指定候选目录递归列出文件后，均未见 transcript.md，因此这项产物声明未获目录清单支持。"
+  }
+]

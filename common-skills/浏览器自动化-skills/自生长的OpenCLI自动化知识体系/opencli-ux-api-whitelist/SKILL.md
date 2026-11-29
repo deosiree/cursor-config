@@ -146,8 +146,8 @@ cd scripts
 
 ## 源码落点
 
-- 弹窗：[`apex_dev/src/views/system/menu/components/ApiWhitelistDialog.vue`](../../../../apex_dev/src/views/system/menu/components/ApiWhitelistDialog.vue)
-- 入口：[`apex_dev/src/views/system/menu/index.vue`](../../../../apex_dev/src/views/system/menu/index.vue) — `data-testid="sys-menu-whitelist-btn"`
+- 弹窗：`apex_dev/src/views/system/menu/components/ApiWhitelistDialog.vue`
+- 入口：`apex_dev/src/views/system/menu/index.vue` — `data-testid="sys-menu-whitelist-btn"`
 
 ## 越用越灵
 

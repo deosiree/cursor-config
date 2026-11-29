@@ -30,5 +30,5 @@
 
 ## 源码对照
 
-- before：[[sample-run/before-02-页面空态/]]
-- after：[[sample-run/after-02-页面空态/]]
+- before：[[nebula-skills/gen-perms-apis/template/sample-run/before-02-页面空态]]
+- after：[[nebula-skills/gen-perms-apis/template/sample-run/after-02-页面空态]]

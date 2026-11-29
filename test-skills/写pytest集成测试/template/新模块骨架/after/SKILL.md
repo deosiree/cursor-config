@@ -48,7 +48,7 @@ TEST_PREFIX = "TEST_AUTO_"
 
 ## test_01 最小用例
 
-见 [[../../assets/few-shot-example/租户CRUD最小样本/SKILL.md]]
+见 [[../../../assets/few-shot-example/租户CRUD最小样本/SKILL.md]]
 
 ## 验收
 

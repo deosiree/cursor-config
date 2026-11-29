@@ -50,12 +50,12 @@ description: 当需要把已落地的一个或多个 commit 按从旧到新顺�
 | 缺 `target_branch`/commits | 逐字段追问 | 拒答 → `blocked` 结束 |
 | hash `rev-parse` 失败 | `git log --oneline <source>` 重列 | 仍无效 → **🛑 STOP** |
 | `checkout` 失败 | 查 `git branch -a` | 仍失败 → `blocked` |
-| Windows `Filename too long` | 短路径如 `f:\wt\cp` + `git -c core.longpaths=true`；prune 残局 | 放弃沙盒，改干净主树；见 [[references/Windows-worktree与长路径.md]] |
+| Windows `Filename too long` | 短路径如 `f:\wt\cp` + `git -c core.longpaths=true`；prune 残局 | 放弃沙盒，改干净主树；见 [[git-skills/按顺序cherry-pick到其他分支/references/Windows-worktree与长路径.md]] |
 | cherry-pick 冲突 | 🔴 CHECKPOINT-2 | 无用户选择 → 保持冲突，禁擅自 abort |
 | `--continue` 因未 add 失败 | `git add <files>` 后再 `--continue` | 改 abort/quit |
 | 新→旧或区间反写 | 纠正后回 🔴 CHECKPOINT-1 | 坚持反序 → 拒绝 |
 
-详见 [[references/为何不用stash.md]]。
+详见 [[git-skills/按顺序cherry-pick到其他分支/references/为何不用stash.md]]。
 
 ## 核心流程
 
@@ -66,7 +66,7 @@ description: 当需要把已落地的一个或多个 commit 按从旧到新顺�
 未确认（且用户未给出完整 hash 列表）→ 禁止 cherry-pick。`status=awaiting_confirm`。
 
 4. 正式：`git checkout <target_branch>`；仅 `pull_target=true` 时 `git pull`。沙盒：不切换主脏树，在 worktree 内操作。
-5. 按形态执行（[[references/多提交与冲突手册.md]]）：
+5. 按形态执行（[[git-skills/按顺序cherry-pick到其他分支/references/多提交与冲突手册.md]]）：
 
 | 形态 | 必须执行的命令 |
 | --- | --- |
@@ -89,7 +89,7 @@ description: 当需要把已落地的一个或多个 commit 按从旧到新顺�
 
 仅用户明确要求：`git push <remote> <target_branch>`；`git branch -d <source_branch>`（目标已含变更后）。默认跳过。
 
-模板 [[template/示例-临时分支到main.md]]；清单 [[assets/执行检查清单.md]]。
+模板 [[git-skills/按顺序cherry-pick到其他分支/template/示例-临时分支到main.md]]；清单 [[git-skills/按顺序cherry-pick到其他分支/assets/执行检查清单.md]]。
 
 ## 与 merge 的边界
 

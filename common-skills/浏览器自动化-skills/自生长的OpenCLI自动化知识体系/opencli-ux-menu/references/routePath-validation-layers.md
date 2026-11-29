@@ -33,5 +33,5 @@ bash menu-syntax-before-dup-demo.sh --profile local-subapp
 
 ## 源码
 
-- 语法：[`formRules.ts`](../../../../apex_dev/src/utils/formRules.ts) — `createRoutePathRules`
-- 判重：[`MenuFormDialog.vue`](../../../../apex_dev/src/views/system/menu/components/MenuFormDialog.vue)
+- 语法：`apex_dev/src/utils/formRules.ts` — `createRoutePathRules`
+- 判重：`apex_dev/src/views/system/menu/components/MenuFormDialog.vue`

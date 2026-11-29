@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-04",
+    "prefer": "B",
+    "margin": "slight",
+    "A_checks_passed": 3,
+    "B_checks_passed": 3,
+    "reason": "两份方案均将测试任务与可观察检查点分开，明确不改写输入 Skill，并如实说明未执行且没有给出实测分数。B 将完整方案直接放在 answer.md；A 的摘要另声称同侧 transcript.md 记录操作，但该文件未出现在 A 目录清单中，因此轻微倾向 B。",
+    "fact_claim": "A 的 answer.md 声称 transcript.md 记录本次操作；核对 A 同侧目录仅见 answer.md 和 eval-plan.md，未见 transcript.md。"
+  }
+]

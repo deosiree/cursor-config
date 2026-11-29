@@ -72,7 +72,6 @@ gen-perms-apis/
 │   ├── 角色菜单权限树快速配置/SKILL.md     # 角色弹窗内搜索树+功能项勾选
 │   ├── 菜单管理功能项依赖链验证/SKILL.md   # 菜单 8 场景 E2E（node 脚本 + scenarios/）
 │   ├── 路由鉴权迭代剥离匹配/SKILL.md       # 迭代剥离 + fuzzyRejected；URL 拦截归基座
-│   ├── 路由鉴权前缀模糊匹配/SKILL.md       # 【已废弃】→ 路由鉴权迭代剥离匹配
 │   └── 权限测试结果落盘CSV/SKILL.md         # 薄包装 → 委托外部 skill 生成 CSV
 ├── template/                              # 人类可读模板与样本
 │   ├── route-component-perm-api-output.md

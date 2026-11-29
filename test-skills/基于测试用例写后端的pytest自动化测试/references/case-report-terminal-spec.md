@@ -127,7 +127,7 @@ pytest 内置 `test session starts` 横幅仍为英文（框架限制）。
 - 运行时日志 → `.test-reports/*.log`（动态）
 - 静态设计说明 → `docs/automation/{case_id}.md` + `cases_registry.yaml` 的 `automation_doc` 字段 → `gen_readme.py` 嵌入 README
 
-见 [[cases-registry-schema.md]]、`[[readme-format-rules.md]]`、[[../feature-skills/生成-README手册/SKILL.md]]。
+见 [[test-skills/基于测试用例写后端的pytest自动化测试/references/cases-registry-schema.md]]、`[[readme-format-rules.md]]`、[[../feature-skills/生成-README手册/SKILL.md]]。
 
 ## 存量迁移清单
 

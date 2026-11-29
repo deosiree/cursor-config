@@ -2,6 +2,8 @@
 
 # 马斯克.skill
 
+> 当前目录仅保留研究资料与示例说明，不包含可触发的独立 Skill 入口。
+
 <p align="center">
   <img src="assets/hero.gif" alt="elon-musk-skill Hero Animation" />
   <br/>
@@ -231,7 +233,6 @@ npx skills add alchaincyf/nuwa-skill
 ```
 elon-musk-skill/
 ├── README.md
-├── SKILL.md                                    # 可直接安装使用
 ├── LICENSE
 ├── references/                                 # 调研文件
 │   ├── research.md
@@ -280,9 +281,7 @@ MIT — 随便用，随便改，随便蒸馏。
 | 📺 B站 | [花叔](https://space.bilibili.com/14097567) |
 | ▶️ YouTube | [@Alchain](https://www.youtube.com/@Alchain) |
 | 📕 小红书 | [花叔](https://www.xiaohongshu.com/user/profile/5abc6f17e8ac2b109179dfdf) |
-| 💬 公众号 | 微信搜「花叔」或扫码关注 ↓ |
-
-<img src="wechat-qrcode.jpg" alt="公众号二维码" width="360">
+| 💬 公众号 | 微信搜「花叔」 |
 
 <div align="center">
 

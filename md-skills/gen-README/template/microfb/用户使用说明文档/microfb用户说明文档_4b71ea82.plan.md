@@ -28,8 +28,8 @@ isProject: false
 
 ## 文档落点
 
-- 新增主文档：[microfb/docs/mvp/说明文档/用户使用说明书_MVP版.md](microfb/docs/mvp/说明文档/用户使用说明书_MVP版.md)
-- 更新索引：[microfb/docs/mvp/README.md](microfb/docs/microfb/README.md)
+- 新增主文档：`microfb/docs/mvp/说明文档/用户使用说明书_MVP版.md`
+- 更新索引：`microfb/docs/mvp/README.md`
 
 ## 文档结构（MVP）
 
@@ -44,13 +44,13 @@ isProject: false
 ## 内容来源与对齐策略
 
 - 使用现有 MVP 文档作为事实来源，避免与实现偏离：
-  - [microfb/docs/mvp/状态链路/页面显示链路_登录-路由-守卫-组件.md](页面显示链路_登录-路由-守卫-组件.md)
-  - [microfb/docs/mvp/状态链路/菜单存储链路.md](菜单存储链路.md)
-  - [microfb/docs/mvp/状态链路/子应用注册链路_qiankun启动与Apex自动降级.md](子应用注册链路_qiankun启动与Apex自动降级.md)
-  - [microfb/docs/mvp/状态链路/子应用Props同步链路_menuVersion驱动.md](子应用Props同步链路_menuVersion驱动.md)
-  - [microfb/docs/mvp/说明文档/联调验收脚本_手工回归最小步骤.md](联调验收脚本_手工回归最小步骤.md)
-  - [microfb/docs/mvp/说明文档/常见故障排障手册_白屏404子应用挂载失败串权.md](常见故障排障手册_白屏404子应用挂载失败串权.md)
-  - [microfb/docs/mvp/说明文档/菜单模型与动态路由生成说明.md](菜单模型与动态路由生成说明.md)
+  - `microfb/docs/mvp/状态链路/页面显示链路_登录-路由-守卫-组件.md`
+  - `microfb/docs/mvp/状态链路/菜单存储链路.md`
+  - `microfb/docs/mvp/状态链路/子应用注册链路_qiankun启动与Apex自动降级.md`
+  - `microfb/docs/mvp/状态链路/子应用Props同步链路_menuVersion驱动.md`
+  - `microfb/docs/mvp/说明文档/联调验收脚本_手工回归最小步骤.md`
+  - `microfb/docs/mvp/说明文档/常见故障排障手册_白屏404子应用挂载失败串权.md`
+  - `microfb/docs/mvp/说明文档/菜单模型与动态路由生成说明.md`
 
 ## 写作规范（执行时遵循）
 

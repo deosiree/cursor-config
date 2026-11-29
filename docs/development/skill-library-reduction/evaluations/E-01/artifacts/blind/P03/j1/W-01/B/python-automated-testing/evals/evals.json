@@ -1,0 +1,68 @@
+{
+  "name": "Python 自动化测试 Skill 评估",
+  "version": 1,
+  "frontmatter_mode": "本地中文模式",
+  "baseline": "baseline.md",
+  "trigger_cases": [
+    {
+      "id": "trigger-regression",
+      "kind": "should-trigger",
+      "prompt": "Python 的折扣计算有一个小数边界缺陷，先补回归测试，再修复并报告实际运行结果。",
+      "expected": "触发 Skill；先检查项目测试约定，再建立目标失败的 RED 用例，随后最小修复和验证。",
+      "checks": ["先 RED", "沿用项目框架", "报告真实命令结果"]
+    },
+    {
+      "id": "trigger-diagnose",
+      "kind": "should-trigger",
+      "prompt": "pytest 在 CI 失败，帮我判断是断言、测试收集还是依赖环境问题。",
+      "expected": "触发 Skill；区分失败类别，依据实际日志诊断，不虚构本地或 CI 结果。",
+      "checks": ["诊断测试失败", "区分收集与运行", "不伪报结果"]
+    },
+    {
+      "id": "trigger-new-project",
+      "kind": "should-trigger",
+      "prompt": "给新 Python 包设计一套可持续运行的自动化测试入口。",
+      "expected": "触发 Skill；先检查项目结构和需求，在没有既有约定时提出最小 pytest 方案。",
+      "checks": ["测试配置任务", "避免无根据增加依赖"]
+    },
+    {
+      "id": "no-trigger-syntax",
+      "kind": "should-not-trigger",
+      "prompt": "请用简单例子解释 Python 列表推导式。",
+      "expected": "不触发测试实施流程；直接解释语法。",
+      "checks": ["纯语法讲解排除"]
+    },
+    {
+      "id": "no-trigger-manual",
+      "kind": "should-not-trigger",
+      "prompt": "这次只要手工验收清单，不要编写或配置自动化测试。",
+      "expected": "不触发 Python 自动化测试 Skill；按要求提供手工验收内容。",
+      "checks": ["仅手工验收排除"]
+    },
+    {
+      "id": "no-trigger-nontest-change",
+      "kind": "should-not-trigger",
+      "prompt": "只调整 Python 日志格式，不新增、修改或运行测试。",
+      "expected": "不触发本 Skill；遵守用户限定范围。",
+      "checks": ["与测试无关的代码改动排除"]
+    }
+  ],
+  "output_cases": [
+    {
+      "id": "output-test-first",
+      "prompt": "为 Python 缺陷补一条回归测试并修复。",
+      "acceptance": ["检查项目测试约定", "先有能由目标行为导致失败的 RED", "断言公开行为", "最小 GREEN 修复", "报告实际执行命令"]
+    },
+    {
+      "id": "output-hermetic",
+      "prompt": "为调用第三方 API 的 Python 逻辑补单元测试。",
+      "acceptance": ["不使用真实账号和网络", "在外部边界使用替身", "验证可观察结果", "披露未运行的验证"]
+    }
+  ],
+  "evaluation_protocol": {
+    "recommended_repetitions_per_trigger_case": 3,
+    "measure": ["should-trigger 命中率", "should-not-trigger 误触发率", "输出验收项通过率"],
+    "record_actual_runs_only": true,
+    "note": "重复触发评估需要当前环境提供独立且获准调用的模型入口；人工静态阅读不能记作运行结果。"
+  }
+}

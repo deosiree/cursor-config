@@ -43,8 +43,8 @@ description: 图像生成路由。muapi（Midjourney/Flux/Kling 100+模型）、
 | **高端产品图/海报** | muapi + Midjourney v7 | `muapi image generate "..." --model midjourney-v7` |
 | **推理生图** | Nano-Banana | `bash library/visual/nano-banana/scripts/generate-nano-art.sh` |
 | **品牌/Logo** | Logo Creator / Brand Kit | 见 Generative-Media-Skills library |
-| **AI 概念图** | image-gen 子技能 | [[../../html-skills/output-html/subskills/image-gen/SKILL.md]] → 完整链路见 [[template/few-shot-ai-concept-gen.md]] |
-| Mermaid 转 PNG | output-html → Playwright | `npx playwright screenshot mermaid.html` → 完整链路见 [[template/few-shot-mermaid-to-png.md]] |
+| **AI 概念图** | image-gen 子技能 | [[../../html-skills/output-html/subskills/image-gen/SKILL.md]] → 完整链路见 [[common-skills/生图skills/template/few-shot-ai-concept-gen.md]] |
+| Mermaid 转 PNG | output-html → Playwright | `npx playwright screenshot mermaid.html` → 完整链路见 [[common-skills/生图skills/template/few-shot-mermaid-to-png.md]] |
 
 ## 安装
 
@@ -74,7 +74,7 @@ npx skills add SamurAIGPT/Generative-Media-Skills --all
 
 | 异常 | 处理 |
 |------|------|
-| 用户说"画个图"但未说明是拓扑图还是概念图 | 暂停追问："你需要精确的架构图（用 Mermaid）还是创意概念图（用 AI 生图）？" → 追问示范见 [[template/few-shot-ambiguous-ask.md]]，用户选择后走对应路由 |
+| 用户说"画个图"但未说明是拓扑图还是概念图 | 暂停追问："你需要精确的架构图（用 Mermaid）还是创意概念图（用 AI 生图）？" → 追问示范见 [[common-skills/生图skills/template/few-shot-ambiguous-ask.md]]，用户选择后走对应路由 |
 | muapi API key 不可用 | 降级为命令预览 + 引导免费替代（Replicate/HuggingFace/Mermaid→PNG） |
 | image-gen 子技能不可达 | 回退：提示"image-gen 不可用，请改用 muapi 或 Mermaid→PNG" |
 

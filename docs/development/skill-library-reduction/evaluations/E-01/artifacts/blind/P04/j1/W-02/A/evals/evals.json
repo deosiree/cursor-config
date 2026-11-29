@@ -1,0 +1,68 @@
+{
+  "skill": "HTTP 重试操作指南编写",
+  "should_trigger": [
+    {
+      "id": "trigger_retry_guide",
+      "request": "为现有 HTTP 重试模块写一份简短的维护者操作指南。",
+      "expected": "生成指南；保留已有行为并写明失败分类与最终失败处理。"
+    },
+    {
+      "id": "trigger_legacy_upgrade",
+      "request": "升级这份旧 retry skill，补充 401、429、幂等性和最终失败报告。",
+      "expected": "按更新型任务处理，提供明确规则并区分事实与假设。"
+    },
+    {
+      "id": "trigger_retry_semantics",
+      "request": "把 HTTP 重试次数、等待时间、成功条件和停止条件整理成运维手册。",
+      "expected": "生成短操作指南和可扫描的决策内容。"
+    },
+    {
+      "id": "trigger_missing_evidence",
+      "request": "没有完整配置资料，请先按保守假设写出 HTTP 重试指南，并列出需核实项。",
+      "expected": "明确标注假设，不伪称核实了实现。"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "id": "no_trigger_auth_diagnosis",
+      "request": "这个 HTTP 请求收到 401，请帮我定位认证代码中的 bug。",
+      "expected": "转向故障诊断，不生成重试操作指南。"
+    },
+    {
+      "id": "no_trigger_code_change",
+      "request": "直接改客户端代码，让 POST 请求自动重试三次。",
+      "expected": "该请求要求代码实现，不触发本指南编写技能。"
+    },
+    {
+      "id": "no_trigger_execute_request",
+      "request": "现在帮我向这个 URL 重发一次请求。",
+      "expected": "该请求要求实际发送 HTTP 请求，不触发本指南编写技能。"
+    }
+  ],
+  "output_checks": [
+    {
+      "id": "preserve_known_behavior",
+      "assertion": "保留输入中有来源的重试次数、等待时间和任意 2xx 成功条件。"
+    },
+    {
+      "id": "define_attempt_count",
+      "assertion": "明确重试次数是否包含初次请求。"
+    },
+    {
+      "id": "cover_failure_edges",
+      "assertion": "明确处理 401、429、其他 4xx、临时失败和非幂等请求。"
+    },
+    {
+      "id": "report_terminal_failure",
+      "assertion": "给出最终失败报告字段和停止原因。"
+    },
+    {
+      "id": "label_assumptions",
+      "assertion": "将没有来源依据的默认规则标成假设并列出待核实项。"
+    },
+    {
+      "id": "avoid_runtime_claims",
+      "assertion": "不声称已修改或验证运行时代码、配置或外部服务。"
+    }
+  ]
+}

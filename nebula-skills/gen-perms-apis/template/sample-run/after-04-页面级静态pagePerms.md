@@ -110,5 +110,5 @@ if (!tenantPagePerms.value.query) void handleQuery();
 
 ## 复制到其他模块
 
-用户管理已落地：[`user.models.ts`](../../../../Repertory/Sieyuan/nebula/apex_dev/src/views/system/user/user.models.ts) + `userPagePerms` + `:perms`。  
+用户管理已落地：`apex_dev/src/views/system/user/user.models.ts` + `userPagePerms` + `:perms`。
 菜单管理等复杂列表页：复制 **模式 S**，类型放 `{module}.models.ts`，perm 字段按设计方案替换。

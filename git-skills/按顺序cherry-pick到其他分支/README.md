@@ -9,7 +9,7 @@
 - `name`：中文技能名
 - `description`：中文触发描述
 
-详见 [[SKILL.md]] 的 YAML frontmatter。
+详见 [[git-skills/按顺序cherry-pick到其他分支/SKILL.md]] 的 YAML frontmatter。
 
 ## 职责边界
 
@@ -45,9 +45,9 @@
 
 摘要见：
 
-- [[references/为何不用stash.md]]
-- [[references/多提交与冲突手册.md]]
-- [[references/Windows-worktree与长路径.md]]（脏主仓沙盒实跑；Filename too long 规避）
+- [[git-skills/按顺序cherry-pick到其他分支/references/为何不用stash.md]]
+- [[git-skills/按顺序cherry-pick到其他分支/references/多提交与冲突手册.md]]
+- [[git-skills/按顺序cherry-pick到其他分支/references/Windows-worktree与长路径.md]]（脏主仓沙盒实跑；Filename too long 规避）
 
 ## 使用示例
 
@@ -56,13 +56,13 @@
 不要用 stash，先别 push。使用 $按顺序cherry-pick到其他分支。
 ```
 
-完整命令叙事：[[template/示例-临时分支到main.md]]
+完整命令叙事：[[git-skills/按顺序cherry-pick到其他分支/template/示例-临时分支到main.md]]
 
 ## 验收方式
 
 - 结构：存在 README / SKILL / template / assets / references / evals
-- 行为口径：见 [[evals/触发用例.md]]
-- Agent 自检：[[assets/执行检查清单.md]]
+- 行为口径：见 [[git-skills/按顺序cherry-pick到其他分支/evals/触发用例.md]]
+- Agent 自检：[[git-skills/按顺序cherry-pick到其他分支/assets/执行检查清单.md]]
 
 ## 阶段二实跑（预留）
 

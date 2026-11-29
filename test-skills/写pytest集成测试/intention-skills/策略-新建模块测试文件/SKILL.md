@@ -23,7 +23,7 @@ description: 为新 API 域创建 test_NN_{module}.py，含策略型或简短文
 ## 执行步骤
 
 1. 读 [[../../references/pytest-layout-conventions.md]] 确定 `test_{NN}_{module}.py` 文件名
-2. 若 `tests/` 无三件套 → 先路由 [[../feature-skills/撰写-conftest与fixtures/SKILL.md]] + [[../feature-skills/撰写-utils断言助手/SKILL.md]]
+2. 若 `tests/` 无三件套 → 先路由 [[../../feature-skills/撰写-conftest与fixtures/SKILL.md]] + [[../../feature-skills/撰写-utils断言助手/SKILL.md]]
 3. 选文件头风格：
    - 简单 CRUD → 一行 docstring（见 [[../../assets/few-shot-example/租户CRUD最小样本/SKILL.md]]）
    - 权限/多场景 → 策略型（见 [[../../assets/few-shot-example/API权限策略文档头/SKILL.md]]）

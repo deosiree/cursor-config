@@ -15,7 +15,7 @@ description: 当 PageTabShell Tab 标签需随语言切换宽度时，在 locale
 
 ## 何时不要使用
 
-- 纯 `$t()` 翻译 Tab 文案、不涉及宽度 → [`i18n-server`](../../../nebula-skills/i18n-server/SKILL.md)
+- 纯 `$t()` 翻译 Tab 文案、不涉及宽度 → [`i18n-server`](../../../../nebula-skills/i18n-server/SKILL.md)
 - 侧栏宽度问题 → [`../扩展-已有locale-layout侧栏/SKILL.md`](../扩展-已有locale-layout侧栏/SKILL.md)
 
 ## 规范样本（apex 实跑 2026-06）

@@ -12,7 +12,7 @@
 ## 适合被哪些节点复用
 
 - `策略-新建skill`
-- `子skill路由决策`
+- `写skill`（按目标检查现有资产并直接选择必要子流程）
 - `主SKILL瘦身与下沉`
 - `references与evals补全`
 - `Darwin-集成评估闭环`

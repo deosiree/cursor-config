@@ -8,7 +8,7 @@
 
 ## Superpowers / 手动 fallback
 
-- `{gitRoot}/.worktrees/*`（[`apex_dev/.gitignore`](../../../../apex_dev/.gitignore) 已 ignore）
+- `{gitRoot}/.worktrees/*`（`apex_dev/.gitignore` 已 ignore）
 - `{gitRoot}/worktrees/*`（少数项目非隐藏目录）
 
 ## 不在白名单内（本 skill 不碰）

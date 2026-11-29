@@ -8,7 +8,7 @@ API契约: "F:\\Documents\\Repertory\\Sieyuan\\nebula\\docs\\api\\seccenter.swag
 关注模块: []
 关注路由: []
 非关注路由处理策略: "未提供关注范围时不启用"
-约束与边界文件: "[[references/default-project-boundary.md]]"
+约束与边界文件: "[[nebula-skills/gen-perms-apis/references/default-project-boundary.md]]"
 路由入口: "src/router/index.ts"
 视图根目录: "src/views"
 组件根目录: "src/components"
@@ -24,7 +24,7 @@ extra_api_contracts: []
 focus_modules: []
 focus_routes: []
 non_focus_route_strategy: "disabled_when_focus_empty"
-boundary_file: "[[references/default-project-boundary.md]]"
+boundary_file: "[[nebula-skills/gen-perms-apis/references/default-project-boundary.md]]"
 router_entry: "src/router/index.ts"
 views_root: "src/views"
 components_root: "src/components"

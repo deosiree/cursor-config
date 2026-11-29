@@ -19,7 +19,7 @@
 | 项目目标锚点、Issue 拆解、依赖编排、逐 Issue 交付与最终收敛 | [[../daily-open-source-contribution/SKILL.md]]：从外部开源项目筛选每日贡献 Issue |
 | 为并发 Issue 设定文件边界和是否隔离的要求 | [[../创建沙盒分支/SKILL.md]]：具体创建或删除 worktree 沙盒 |
 | 编排目标、计划、验收和证据 | [[../推送草稿+revert草稿，待审核结束再推送最终版本/SKILL.md]]：处理特定共享分支草稿与 revert 发布流程 |
-| 登记反馈、批量评审候选和排期 | 本套件的 [[intention-skills/需求收敛与Backlog排程/SKILL.md]]；不会默认创建 Issue 或开始实现 |
+| 登记反馈、批量评审候选和排期 | 本套件的 [[git-skills/issue-pr-loop/intention-skills/需求收敛与Backlog排程/SKILL.md]]；不会默认创建 Issue 或开始实现 |
 
 本套件不替代仓库的贡献规则、CI、代码审查者或安全负责人，也不会把人工审查和合并变成自动动作。
 
@@ -101,5 +101,5 @@ Issue #84 已由同事创建，我负责实现，另一位 reviewer 负责审查
 - 性能、安全结论只基于实际执行的测试、明确范围和记录证据。
 - 新需求与项目优化先用公理设计分析；源码学习只读；简单单点 Bug 和只发布 Issue 沿用精简路径。
 - GitHub 外部写入、人审和合并遵守本次会话的授权。
-- Darwin 用例见 [[test-prompts.json]] 与 [[evals/evals.json]]；基线和结果见 [[evals/darwin-baseline.md]]、[[evals/results.tsv]]。
-- 写作规则和样例见 [[assets/few-shot-example/README.md]]，外部规范取舍见 [[references/调研与设计取舍.md]]。
+- Darwin 用例见 [[git-skills/issue-pr-loop/test-prompts.json]] 与 [[git-skills/issue-pr-loop/evals/evals.json]]；基线和结果见 [[git-skills/issue-pr-loop/evals/darwin-baseline.md]]、[[git-skills/issue-pr-loop/evals/results.tsv]]。
+- 写作规则和样例见 [[git-skills/issue-pr-loop/assets/few-shot-example/README.md]]，外部规范取舍见 [[git-skills/issue-pr-loop/references/调研与设计取舍.md]]。

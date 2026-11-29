@@ -34,7 +34,7 @@ Phase 1（准备）          Phase 2（拼装）                          Phase 
                                      步骤6.5 内容预览(CP1)                  步骤7.5 校验(CP3)
 ```
 
-> 期望输出样本见 [[template/mvp/weekly-report-output.md]]，拼装规则见 [[template/snapshot/section-rules.md]]。
+> 期望输出样本见 [[md-skills/昂惠的工作周报/feature-skills/生成-周报文档/template/mvp/weekly-report-output.md]]，拼装规则见 [[md-skills/昂惠的工作周报/feature-skills/生成-周报文档/template/snapshot/section-rules.md]]。
 
 ### Phase 1: 准备
 
@@ -167,8 +167,8 @@ node ../../scripts/embed-fewshot.js     # → few-shot prompt block（内嵌到 
 | `[[../../scripts/embed-template.js]]` | 内嵌模板为 prompt block |
 | `[[../../scripts/embed-fewshot.js]]` | 内嵌 few-shot 为 prompt block |
 | `[[../../template/snapshot/周报模板结构.md]]` | 四段结构约束 |
-| `[[../../template/mvp/weekly-report-output.md]]` | 期望输出样本 |
-| `[[../../template/snapshot/section-rules.md]]` | 拼装规则详解 |
+| `[[template/mvp/weekly-report-output.md]]` | 期望输出样本 |
+| `[[template/snapshot/section-rules.md]]` | 拼装规则详解 |
 | `[[../../references/聚合原则.md]]` | 领域分组关键词 |
 
 ## 关键约束

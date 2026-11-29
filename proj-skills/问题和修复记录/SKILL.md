@@ -105,7 +105,7 @@ description: 仅在用户人工要求发版前核对问题并生成报告时使�
 
 ## 验收入口
 
-- 意图编排：[[intention-skills/编排-版本前问题核对/SKILL.md]]
-- 证据与只读规则：[[references/证据分级与只读边界.md]]
-- 报告模板：[[template/问题和修复记录报告.md]]
-- 触发和边界用例：[[evals/evals.json]]
+- 意图编排：[[proj-skills/问题和修复记录/intention-skills/编排-版本前问题核对/SKILL.md]]
+- 证据与只读规则：[[proj-skills/问题和修复记录/references/证据分级与只读边界.md]]
+- 报告模板：[[proj-skills/问题和修复记录/template/问题和修复记录报告.md]]
+- 触发和边界用例：[[proj-skills/问题和修复记录/evals/evals.json]]

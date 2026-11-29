@@ -41,7 +41,7 @@ description: >-
 
 ### RED（先判）
 
-必读 [[references/test-type-taxonomy.md]] 确认本次为 **HTTP 集成** 而非单元/进程内 API。
+必读 [[test-skills/写pytest集成测试/references/test-type-taxonomy.md]] 确认本次为 **HTTP 集成** 而非单元/进程内 API。
 
 核对下表（缺一则记入 `missingFacts`，勿猜测）：
 
@@ -53,7 +53,7 @@ description: >-
 | `scenarioType` | 场景类型 | `CRUD` / `isolation` / `permission` / `e2e_flow` |
 | `fileStrategy` | 文件策略 | `new_numbered_file` / `append_to_existing` |
 
-环境前置见 [[references/env-prerequisites.md]]。
+环境前置见 [[test-skills/写pytest集成测试/references/env-prerequisites.md]]。
 
 **🔴 CHECKPOINT · RED 结束**：`missingFacts` 非空时 **STOP**，只输出追问清单，**禁止**生成 `test_*.py`。
 
@@ -61,12 +61,12 @@ description: >-
 
 | 触发条件 | 一线修复 | 仍失败兜底 |
 |----------|----------|------------|
-| Gateway 连不上 / 登录 401 | 核对 `baseUrl`、服务是否启动、`.env` 凭证 | 记入 `missingFacts`，输出 [[references/env-prerequisites.md]] 检查清单，**STOP** |
+| Gateway 连不上 / 登录 401 | 核对 `baseUrl`、服务是否启动、`.env` 凭证 | 记入 `missingFacts`，输出 [[test-skills/写pytest集成测试/references/env-prerequisites.md]] 检查清单，**STOP** |
 | `assert_success` 失败但 HTTP 200 | 读 `unwrap_response` 业务 code；查 camelCase 字段名 | 附 `resp.text[:500]` 到 violation，**不**改断言为裸 status_code |
 | 创建成功但无 id | 用 `safe_get_id` + 双写 key 读取 | 检查响应是否嵌套 `tenant`/`data` 包装 |
 | teardown delete 失败 | `safe_cleanup` 打 Warning，不抛异常 | 提示运行 `cleanup_test_tenants.py`（若有） |
-| 误路由到 terminology-agent TDD | 重读 [[references/test-type-taxonomy.md]] | **STOP**，告知用户换 skill |
-| 质量自检 G1–G5 任一项失败 | 按 [[feature-skills/质量-集成测试自检/SKILL.md]] 修 violations | `passed=false` 时 **禁止** 宣称完成 |
+| 误路由到 terminology-agent TDD | 重读 [[test-skills/写pytest集成测试/references/test-type-taxonomy.md]] | **STOP**，告知用户换 skill |
+| 质量自检 G1–G5 任一项失败 | 按 [[test-skills/写pytest集成测试/feature-skills/质量-集成测试自检/SKILL.md]] 修 violations | `passed=false` 时 **禁止** 宣称完成 |
 
 ### GREEN（意图路由 — Single Dispatch）
 
@@ -74,24 +74,24 @@ description: >-
 
 | 信号 | 路由 |
 |------|------|
-| 新 API 域，尚无 `test_NN_*.py` | [[intention-skills/策略-新建模块测试文件/SKILL.md]] |
-| 已有测试文件，补 `Test*` / `test_*` | [[intention-skills/策略-补场景用例/SKILL.md]] |
-| Swagger / 口述接口清单 → 骨架 | [[intention-skills/策略-迁移存量接口/SKILL.md]] |
+| 新 API 域，尚无 `test_NN_*.py` | [[test-skills/写pytest集成测试/intention-skills/策略-新建模块测试文件/SKILL.md]] |
+| 已有测试文件，补 `Test*` / `test_*` | [[test-skills/写pytest集成测试/intention-skills/策略-补场景用例/SKILL.md]] |
+| Swagger / 口述接口清单 → 骨架 | [[test-skills/写pytest集成测试/intention-skills/策略-迁移存量接口/SKILL.md]] |
 
 意图选定后，按 `scenarioType` 选 feature（可组合，但一次主 feature）：
 
 | scenarioType | feature |
 |--------------|---------|
-| 基建缺失 | [[feature-skills/撰写-conftest与fixtures/SKILL.md]] |
-| 缺断言工具 | [[feature-skills/撰写-utils断言助手/SKILL.md]] |
-| CRUD | [[feature-skills/撰写-CRUD类用例/SKILL.md]] |
-| 权限 / 租户隔离 | [[feature-skills/撰写-权限隔离类用例/SKILL.md]] |
-| 多步流程（如密码重置） | [[feature-skills/撰写-多步E2E流程/SKILL.md]] |
+| 基建缺失 | [[test-skills/写pytest集成测试/feature-skills/撰写-conftest与fixtures/SKILL.md]] |
+| 缺断言工具 | [[test-skills/写pytest集成测试/feature-skills/撰写-utils断言助手/SKILL.md]] |
+| CRUD | [[test-skills/写pytest集成测试/feature-skills/撰写-CRUD类用例/SKILL.md]] |
+| 权限 / 租户隔离 | [[test-skills/写pytest集成测试/feature-skills/撰写-权限隔离类用例/SKILL.md]] |
+| 多步流程（如密码重置） | [[test-skills/写pytest集成测试/feature-skills/撰写-多步E2E流程/SKILL.md]] |
 
 ### REFACTOR（强制门禁）
 
-1. 代码产出后 → [[feature-skills/质量-集成测试自检/SKILL.md]]
-2. `qualityReport.passed=true` 后 → [[evals/evaluate-only-baseline.md]]
+1. 代码产出后 → [[test-skills/写pytest集成测试/feature-skills/质量-集成测试自检/SKILL.md]]
+2. `qualityReport.passed=true` 后 → [[test-skills/写pytest集成测试/evals/evaluate-only-baseline.md]]
 
 **🔴 CHECKPOINT · 交付前**：`qualityReport.passed=false` 时 **STOP**，只输出 violations，不得标记任务完成。
 
@@ -143,21 +143,21 @@ nextIterationAction: ...
 
 ## 与 terminology-agent TDD 边界
 
-见 [[references/test-type-taxonomy.md]] §对比表。
+见 [[test-skills/写pytest集成测试/references/test-type-taxonomy.md]] §对比表。
 
 ## 资源速查（dim6）
 
 | 路径 | 用途 |
 |------|------|
-| [[references/test-type-taxonomy.md]] | 单元 / 集成 / E2E 判定 |
-| [[references/seccenter-anatomy.md]] | 文件头、类、注释规范 |
-| [[references/pytest-layout-conventions.md]] | 扁平编号 vs 共置目录 |
-| [[references/env-prerequisites.md]] | Gateway / DB / Redis |
-| [[assets/few-shot-example/租户CRUD最小样本/SKILL.md]] | 最小 CRUD 环 |
-| [[assets/few-shot-example/API权限策略文档头/SKILL.md]] | 策略型文件头 |
-| [[template/新模块骨架/after/SKILL.md]] | 空 tests/ 目标态 |
-| [[evals/test-prompts.json]] | Darwin 试跑 prompt |
-| [[README.md]] | 自然语言触发模板 |
+| [[test-skills/写pytest集成测试/references/test-type-taxonomy.md]] | 单元 / 集成 / E2E 判定 |
+| [[test-skills/写pytest集成测试/references/seccenter-anatomy.md]] | 文件头、类、注释规范 |
+| [[test-skills/写pytest集成测试/references/pytest-layout-conventions.md]] | 扁平编号 vs 共置目录 |
+| [[test-skills/写pytest集成测试/references/env-prerequisites.md]] | Gateway / DB / Redis |
+| [[test-skills/写pytest集成测试/assets/few-shot-example/租户CRUD最小样本/SKILL.md]] | 最小 CRUD 环 |
+| [[test-skills/写pytest集成测试/assets/few-shot-example/API权限策略文档头/SKILL.md]] | 策略型文件头 |
+| [[test-skills/写pytest集成测试/template/新模块骨架/after/SKILL.md]] | 空 tests/ 目标态 |
+| [[test-skills/写pytest集成测试/evals/test-prompts.json]] | Darwin 试跑 prompt |
+| [[test-skills/写pytest集成测试/README.md]] | 自然语言触发模板 |
 
 ## 使用示例
 

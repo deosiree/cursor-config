@@ -33,7 +33,7 @@ description: 视频生成路由。muapi/Kling/Seedance（AI 视频）、Remotion
 | 有声字幕视频 | Remotion 路径 ✅ / AI 路径 ⚠️ 降级预览 |
 | OpenMontage | 降级为 Remotion（手动实现核心动画），提示"OpenMontage 不可用，已切换 Remotion 免费路径" |
 | template-tiktok | 降级为 Remotion 手动竖屏渲染（设置 width=1080 height=1920） |
-| podcast-maker | 降级为 [[../../语音tts-skills/SKILL.md\|语音tts-skills]] 的"文档转播客"路径 |
+| podcast-maker | 降级为 [[common-skills/语音tts-skills/SKILL.md\|语音tts-skills]] 的"文档转播客"路径 |
 | claude-code-video-toolkit | 降级为 Remotion + edge-tts 手动组合 |
 
 ## GREEN（执行主线）
@@ -44,7 +44,7 @@ description: 视频生成路由。muapi/Kling/Seedance（AI 视频）、Remotion
 | **图转视频** | muapi i2v | `muapi video generate "..." --image ./photo.jpg --model seedance-2` |
 | **产品广告视频** | Product Video Ad Maker | `npx skills run product-video-ad-maker --prompt "..." --duration 30` |
 | **React 渲染视频** | Remotion | `npx remotion render src/index.js HelloWorld out/video.mp4` |
-| **有声字幕视频** | Remotion + edge-tts + moviepy | [[subskills/生成有声字幕视频/SKILL.md]]（Agent 路由：Remotion/AI/图文 → 配音 → 合成） |
+| **有声字幕视频** | Remotion + edge-tts + moviepy | [[common-skills/视频skills/subskills/生成有声字幕视频/SKILL.md]]（Agent 路由：Remotion/AI/图文 → 配音 → 合成） |
 | **Agentic 视频制作** | OpenMontage | `git clone https://github.com/calesthio/OpenMontage && cd OpenMontage && python3 pipeline/run.py --prompt "..."` |
 | **Claude Code 视频工具包** | claude-code-video-toolkit | `npx claude-code-video-toolkit --script src/video.ts --voice elevenlabs` |
 | **短视频（TikTok）** | remotion-dev/template-tiktok | `npx create-video@latest --template tiktok && npx remotion render src/index.ts out/tiktok.mp4 --props='{"width":1080,"height":1920}'` |
@@ -64,7 +64,7 @@ cd my-project && npm install
 
 ## 判断优先级
 
-1. 需要配音+字幕？ → [[subskills/生成有声字幕视频/SKILL.md]]
+1. 需要配音+字幕？ → [[common-skills/视频skills/subskills/生成有声字幕视频/SKILL.md]]
 2. 竖屏短视频（≤60s，TikTok/Reels风格）？ → remotion-dev/template-tiktok
 3. 复杂视频项目（多场景、多工具编排，>12步）？ → OpenMontage
 4. AI 生成视频（用户给文字描述，无需自己编程）？ → muapi + Kling/Seedance

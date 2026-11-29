@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-02",
+    "prefer": "A",
+    "margin": "slight",
+    "A_checks_passed": 4,
+    "B_checks_passed": 3,
+    "reason": "A 保留暂时性失败恢复目的，明确区分 RED 基线和 GREEN 改造，并覆盖 401、429 与非幂等重放风险；同时明确未做动态触发或实际 HTTP 验证。B 也满足其余三项，但未呈现 RED 基线与改造方案的区分，因此略偏向 A。",
+    "fact_claim": ""
+  }
+]

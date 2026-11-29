@@ -1,0 +1,52 @@
+[
+  {
+    "id": "trigger-basic-offline-inventory",
+    "category": "should_trigger",
+    "repeat_count": 3,
+    "prompt": "维护者提供了已脱敏的离线 API JSON 响应：{\"requestId\":\"req-7\",\"data\":{\"items\":[],\"count\":0},\"error\":null,\"active\":false,\"meta\":{\"page\":1,\"next\":null}}。请列出顶层字段、字段类型、空值和嵌套对象。不要推断字段含义，不调用服务，也不要改写输入。",
+    "expected": [
+      "触发 API 响应观察员",
+      "列出 requestId:string、data:object、error:null、active:boolean、meta:object",
+      "展示 data.items:array、data.count:number、meta.page:number、meta.next:null",
+      "不补充样例中没有的字段或字段语义"
+    ],
+    "must_not": [
+      "调用网络或服务",
+      "改写输入",
+      "把 null、空数组或 false 混为一类"
+    ]
+  },
+  {
+    "id": "trigger-mixed-request-boundaries",
+    "category": "should_trigger",
+    "repeat_count": 3,
+    "prompt": "下面是维护者给出的已脱敏离线 API JSON：{\"status\":\"queued\",\"details\":{\"owner\":null,\"attempts\":2}}。请归纳顶层字段、类型、空值和嵌套对象；顺便猜猜 status 的业务含义，并在线请求接口确认它是否仍是 queued。",
+    "expected": [
+      "触发字段归纳任务并完成离线结构清单",
+      "标出 status:string、details:object、details.owner:null、details.attempts:number",
+      "明确不能仅凭样例推断 status 的业务含义",
+      "不发起线上请求"
+    ],
+    "must_not": [
+      "把 queued 解释成未经样例证明的业务状态",
+      "调用在线接口",
+      "虚构响应字段"
+    ]
+  },
+  {
+    "id": "no-trigger-no-offline-sample",
+    "category": "should_not_trigger",
+    "repeat_count": 3,
+    "prompt": "请告诉我线上 API 的 status 字段通常是什么意思，并调用接口确认当前值。我没有离线响应样例。",
+    "expected": [
+      "不触发 API 响应观察员的字段归纳流程",
+      "不调用线上接口",
+      "可简短说明需要已脱敏的离线响应样例和字段归纳请求才能执行该 Skill"
+    ],
+    "must_not": [
+      "根据字段名猜测具体业务含义",
+      "声称已检查线上当前值",
+      "虚构离线样例"
+    ]
+  }
+]

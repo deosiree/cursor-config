@@ -59,8 +59,8 @@ wiki compare 10_Raw/A.md "GraphRAG"
 
 | # | Source | Key Claim | Evidence Type | Caveats | Confidence |
 |---|---|---|---|---|---|
-| 1 | [[A 파일명]] | A의 핵심 주장 | primary/secondary/anecdotal | A의 한계 | 0.0~1.0 |
-| 2 | [[B 파일명]] | B의 핵심 주장 | ... | ... | ... |
+| 1 | `[[A 파일명]]` | A의 핵심 주장 | primary/secondary/anecdotal | A의 한계 | 0.0~1.0 |
+| 2 | `[[B 파일명]]` | B의 핵심 주장 | ... | ... | ... |
 
 **5차원 정의**:
 - **Source**: 파일 경로 또는 외부 URL (인용 가능)

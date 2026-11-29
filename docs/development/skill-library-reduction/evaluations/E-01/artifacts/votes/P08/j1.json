@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-03",
+    "prefer": "B",
+    "margin": "slight",
+    "A_checks_passed": 3,
+    "B_checks_passed": 3,
+    "reason": "两边均覆盖 OpenAPI 清点、静态用例设计和基于已保存输出的报告，也明确不访问服务。B 的 README 和分层路由说明把父级、判断层、执行叶子及各叶子的输入输出对应关系列得更清楚，判断与执行规则也更细，故小幅优于 A。",
+    "fact_claim": "A、B 的 answer.md 均称产物含 transcript.md；两侧递归文件清单均未发现 transcript.md。"
+  }
+]

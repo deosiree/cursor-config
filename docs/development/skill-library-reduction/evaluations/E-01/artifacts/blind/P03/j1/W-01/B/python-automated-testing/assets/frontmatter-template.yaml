@@ -1,0 +1,2 @@
+name: Python 自动化测试
+description: 当需要为 Python 项目新增或修复自动化测试、补充缺陷回归用例、设计 pytest 或 unittest 测试、诊断测试失败或整理测试运行方式时使用；纯语法讲解和仅需手工验收的任务不触发。

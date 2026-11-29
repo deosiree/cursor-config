@@ -19,8 +19,8 @@ description: "当用户提出新需求设计、项目优化、源码学习，显
 
 | 请求类型 | 默认路径与停止点 |
 | --- | --- |
-| 新需求设计或既有项目优化 | 在 HITL-1 前路由到 [[feature-skills/公理设计需求分析/SKILL.md]]；将 FR、DP、设计矩阵、耦合判断和可量化的信息量分析纳入方案。获批后才按外环授权创建/更新 Issue、实现、推送和开 PR。 |
-| 单独学习项目源码 | 路由到 [[feature-skills/公理设计需求分析/SKILL.md]] 的源码学习模式；只读输出现状证据、FR 候选、DP 和矩阵，不创建/更新 Issue，不改源码、不推送或开 PR。 |
+| 新需求设计或既有项目优化 | 在 HITL-1 前路由到 [[git-skills/issue-pr-loop/feature-skills/公理设计需求分析/SKILL.md]]；将 FR、DP、设计矩阵、耦合判断和可量化的信息量分析纳入方案。获批后才按外环授权创建/更新 Issue、实现、推送和开 PR。 |
+| 单独学习项目源码 | 路由到 [[git-skills/issue-pr-loop/feature-skills/公理设计需求分析/SKILL.md]] 的源码学习模式；只读输出现状证据、FR 候选、DP 和矩阵，不创建/更新 Issue，不改源码、不推送或开 PR。 |
 | 显式调用并要求修复/实现，包括单点问题 | 先核实证据、重复 Issue、范围、非目标、验收和验证；输出 HITL-1 确认包。用户确认包内列明的动作后，按授权创建或复用 Issue、实现、验证并开 PR；停在 HITL-2，绝不自动合并。 |
 | 只规划、只起草或只排期 | 交付对应草稿/建议并等待确认；不得推断用户授权了实现或远端写入。 |
 | 只要求发布已评审 Issue | 仅在本次明确授权后创建/更新并读回核对；完成后停止，不实现、不提 PR。 |
@@ -46,12 +46,12 @@ description: "当用户提出新需求设计、项目优化、源码学习，显
 
 | 阶段 | 职责 | 路由 |
 | --- | --- | --- |
-| `design-analysis` | 新需求设计、项目优化或源码学习的 FR/DP 关系分析 | [[feature-skills/公理设计需求分析/SKILL.md]] |
-| `plan` | 建立项目 Goal 与多 Issue 依赖图 | [[intention-skills/项目规划与Issue图谱/SKILL.md]] |
-| `intake` | 登记反馈、核实证据/重复并整理候选 | [[intention-skills/需求收敛与Backlog排程/SKILL.md]] |
-| `publish` | 发布已确认 Issue 并读回 | [[intention-skills/项目规划与Issue图谱/SKILL.md]] |
-| `issue` | 单 Issue 实现、验证和 PR 审查 | [[feature-skills/单Issue开发与PR闭环/SKILL.md]] |
-| `finalize` | 已合并项目的终验与文档收敛 | [[feature-skills/项目验收与文档收敛/SKILL.md]] |
+| `design-analysis` | 新需求设计、项目优化或源码学习的 FR/DP 关系分析 | [[git-skills/issue-pr-loop/feature-skills/公理设计需求分析/SKILL.md]] |
+| `plan` | 建立项目 Goal 与多 Issue 依赖图 | [[git-skills/issue-pr-loop/intention-skills/项目规划与Issue图谱/SKILL.md]] |
+| `intake` | 登记反馈、核实证据/重复并整理候选 | [[git-skills/issue-pr-loop/intention-skills/需求收敛与Backlog排程/SKILL.md]] |
+| `publish` | 发布已确认 Issue 并读回 | [[git-skills/issue-pr-loop/intention-skills/项目规划与Issue图谱/SKILL.md]] |
+| `issue` | 单 Issue 实现、验证和 PR 审查 | [[git-skills/issue-pr-loop/feature-skills/单Issue开发与PR闭环/SKILL.md]] |
+| `finalize` | 已合并项目的终验与文档收敛 | [[git-skills/issue-pr-loop/feature-skills/项目验收与文档收敛/SKILL.md]] |
 
 只说“继续”时，核对 Goal、依赖图、当前 `develop.md`、Issue/PR 实时状态与 Git 状态，再选择唯一安全下一步；冲突、阻塞或未确认事项先报告。
 
@@ -66,13 +66,13 @@ description: "当用户提出新需求设计、项目优化、源码学习，显
 - 仅当本次流程需要写入 Spec Kit 项目产物时，才检查 `.specify` 初始化状态；需求分析与源码学习不要求预先初始化，也不自动全局安装 CLI。
 - 单阶段只激活一个协作 Skill（不禁用同阶段内部独立工作区并行），进入阶段前披露 5 要素（拟调用 Skill/原因/阶段/预期产物/HITL 门禁）。
 - `$issue-pr-loop` 独占 GitHub Issue/分支/PR 与 HITL-1/2 外环；协作 Skill 不可用/失败时立即 STOP 报证据走 Human Loop。
-- 完整协议与正反例见 [[references/跨Skill协作协议.md]]。
+- 完整协议与正反例见 [[git-skills/issue-pr-loop/references/跨Skill协作协议.md]]。
 
 ## DAG 拆解与 Swarm 调度
 
 - Issue 与 Stage/Task 共用 `deps`/`writes`/`mode` 同构节点协议；仅共享入口/汇总文件重叠时默认剥离为后置单写者 Fan-in 节点解锁并发，紧耦合冲突退回串行。
 - 主动扇出吃满 `K_eff = max(1, min(K_dag, K_user, K_slots))`，Worker 完结即回收槽位（Slot Hygiene），遇槽紧或 429 保持独立上下文弹性推进绝不空等；跨 Skill 透传阶段内并发但禁子 Worker 写 GitHub。
-- 详规、Schema 与正反例见 [[references/DAG与Swarm调度协议.md]]。
+- 详规、Schema 与正反例见 [[git-skills/issue-pr-loop/references/DAG与Swarm调度协议.md]]。
 
 ## Issue 与项目约束
 
@@ -108,12 +108,12 @@ description: "当用户提出新需求设计、项目优化、源码学习，显
 
 ## 资源
 
-- 项目规划：[[intention-skills/项目规划与Issue图谱/SKILL.md]]
-- 反馈受理：[[intention-skills/需求收敛与Backlog排程/SKILL.md]]
-- 公理设计分析：[[feature-skills/公理设计需求分析/SKILL.md]]
-- 单 Issue：[[feature-skills/单Issue开发与PR闭环/SKILL.md]]
-- 项目验收：[[feature-skills/项目验收与文档收敛/SKILL.md]]
-- 模板、阶段清单、设计取舍、协作与调度协议：[[template/mvp/README.md]]、[[template/snapshot/README.md]]、[[assets/阶段交接检查清单.md]]、[[references/调研与设计取舍.md]]、[[references/跨Skill协作协议.md]]、[[references/DAG与Swarm调度协议.md]]
-- 上游参考：[[references/upstream/plan-to-issues-converter/README.md]]、[[references/upstream/mattpocock-triage/README.md]]
-- 评估资产：[[trigger-tests.json]]、[[evals/evals.json]]、[[test-prompts.json]]、[[evals/results.tsv]]
-- Issue/PR 样例：[[assets/few-shot-example/README.md]]
+- 项目规划：[[git-skills/issue-pr-loop/intention-skills/项目规划与Issue图谱/SKILL.md]]
+- 反馈受理：[[git-skills/issue-pr-loop/intention-skills/需求收敛与Backlog排程/SKILL.md]]
+- 公理设计分析：[[git-skills/issue-pr-loop/feature-skills/公理设计需求分析/SKILL.md]]
+- 单 Issue：[[git-skills/issue-pr-loop/feature-skills/单Issue开发与PR闭环/SKILL.md]]
+- 项目验收：[[git-skills/issue-pr-loop/feature-skills/项目验收与文档收敛/SKILL.md]]
+- 模板、阶段清单、设计取舍、协作与调度协议：[[git-skills/issue-pr-loop/template/mvp/README.md]]、[[git-skills/issue-pr-loop/template/snapshot/README.md]]、[[git-skills/issue-pr-loop/assets/阶段交接检查清单.md]]、[[git-skills/issue-pr-loop/references/调研与设计取舍.md]]、[[git-skills/issue-pr-loop/references/跨Skill协作协议.md]]、[[git-skills/issue-pr-loop/references/DAG与Swarm调度协议.md]]
+- 上游参考：[[git-skills/issue-pr-loop/references/upstream/plan-to-issues-converter/README.md]]、[[git-skills/issue-pr-loop/references/upstream/mattpocock-triage/README.md]]
+- 评估资产：[[git-skills/issue-pr-loop/trigger-tests.json]]、[[git-skills/issue-pr-loop/evals/evals.json]]、[[git-skills/issue-pr-loop/test-prompts.json]]、[[git-skills/issue-pr-loop/evals/results.tsv]]
+- Issue/PR 样例：[[git-skills/issue-pr-loop/assets/few-shot-example/README.md]]

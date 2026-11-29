@@ -19,7 +19,7 @@ description: 试跑 test-prompts、mock 产物评分、keep/revert；桥接 darw
 
 1. 从 [[../../evals/test-prompts.json]] 取 prompt
 2. 按 [[../../SKILL.md]] RED → intention → feature 执行
-3. 跑 [[质量-手工自测门禁/SKILL.md]]
+3. 跑 [[test-skills/设计mock服务进行异常测试/feature-skills/质量-手工自测门禁/SKILL.md]]
 4. 按 [[../../evals/evaluate-only-baseline.md]] 评分
 5. 写入 `evals/results/{id}-{date}.md`
 6. keep/revert

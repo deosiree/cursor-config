@@ -1,8 +1,8 @@
 # DeviceTransfer（transfer_v2）
 
-设备多列穿梭框：在 v1 [`Transfer`](../transfer.vue) 之上提供统一外壳、表头/行渲染与布局样式。
+设备多列穿梭框：在 v1 [`Transfer`](../../../../../../mvp/src/components/transfer/src/transfer.vue) 之上提供统一外壳、表头/行渲染与布局样式。
 
-v1 组件与 [`README.md`](../../README.md) **保持不变**；设备多列场景请使用本目录。
+v1 组件与 [`README.md`](../../../../../../mvp/src/components/transfer/README.md) **保持不变**；设备多列场景请使用本目录。
 
 ## 引入
 

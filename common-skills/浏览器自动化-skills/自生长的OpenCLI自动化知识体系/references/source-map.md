@@ -6,14 +6,14 @@
 
 | 被引用的 skill | 相对路径 | 角色 | 场景文件 |
 |---|---|---|---|
-| opencli-ux-role-tab-validation | `opencli-ux-role-tab-validation/` | 自动化测试：角色弹窗 Tab 校验断言模式 + lib/common.sh 封装 | [[references/场景-自动化测试.md]] |
-| opencli-ux-tenant | `opencli-ux-tenant/` | 自动化测试：租户 CRUD 全流程 + config/profile 加载 | [[references/场景-自动化测试.md]] |
-| opencli-ux-user-perm | `opencli-ux-user-perm/` | 自动化测试：用户管理 E2E + 操作列权限 + isOwner/Header 诊断 | [[references/场景-自动化测试.md]]、[[references/场景-权限与登录态诊断.md]] |
-| opencli-ux-menu | `opencli-ux-menu/` | 自动化测试：菜单路由路径按项目判重 + Element Plus 弹窗表单 | [[references/场景-自动化测试.md]] |
-| opencli-ux-api-whitelist | `opencli-ux-api-whitelist/` | 自动化测试：菜单 API 白名单弹窗表格 E2E + 真实插种 + 滚动断言 | [[references/场景-自动化测试.md]] |
-| opencli-ux-menu-import | `opencli-ux-menu-import/` | 菜单权限合并 YAML 预览导入 + HTTP dry_run + SSH ERRO 三联 | [[references/场景-菜单导入与SSH联调.md]] |
-| ssh-skills | `common-skills/ssh-skills/` | jump + kubectl 查 seccenter 后端日志（与 OpenCLI 互补） | [[references/场景-菜单导入与SSH联调.md]] |
-| OpenCLI-下载飞书文档 | `common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/` | 爬虫：SPA 滚动抓取 + 去重合并 + 结构化输出 | [[references/场景-爬虫与数据提取.md]] |
+| opencli-ux-role-tab-validation | `opencli-ux-role-tab-validation/` | 自动化测试：角色弹窗 Tab 校验断言模式 + lib/common.sh 封装 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-自动化测试.md]] |
+| opencli-ux-tenant | `opencli-ux-tenant/` | 自动化测试：租户 CRUD 全流程 + config/profile 加载 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-自动化测试.md]] |
+| opencli-ux-user-perm | `opencli-ux-user-perm/` | 自动化测试：用户管理 E2E + 操作列权限 + isOwner/Header 诊断 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-自动化测试.md]]、[[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-权限与登录态诊断.md]] |
+| opencli-ux-menu | `opencli-ux-menu/` | 自动化测试：菜单路由路径按项目判重 + Element Plus 弹窗表单 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-自动化测试.md]] |
+| opencli-ux-api-whitelist | `opencli-ux-api-whitelist/` | 自动化测试：菜单 API 白名单弹窗表格 E2E + 真实插种 + 滚动断言 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-自动化测试.md]] |
+| opencli-ux-menu-import | `opencli-ux-menu-import/` | 菜单权限合并 YAML 预览导入 + HTTP dry_run + SSH ERRO 三联 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-菜单导入与SSH联调.md]] |
+| ssh-skills | `common-skills/ssh-skills/` | jump + kubectl 查 seccenter 后端日志（与 OpenCLI 互补） | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-菜单导入与SSH联调.md]] |
+| OpenCLI-下载飞书文档 | `common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/` | 爬虫：SPA 滚动抓取 + 去重合并 + 结构化输出 | [[common-skills/浏览器自动化-skills/自生长的OpenCLI自动化知识体系/references/场景-爬虫与数据提取.md]] |
 | hermes-session-harvest | `agent-skills/hermes-session-harvest/` | 会话沉淀引擎：四步 audit + 废弃清理（对 OpenCLI 自生长系统提供自动触发能力） | 全部场景 |
 
 ## 每个 skill 的核心贡献

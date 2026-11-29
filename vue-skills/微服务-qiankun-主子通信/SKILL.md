@@ -48,7 +48,7 @@ description: qiankun 微前端主子应用 globalState 通信：notifyMainApp、
   → patch store 或 CustomEvent
 ```
 
-协议详情：[[references/qiankun-globalState-notification协议]]
+协议详情：[[vue-skills/微服务-qiankun-主子通信/references/qiankun-globalState-notification协议]]
 
 ## 反模式黑名单
 
@@ -96,12 +96,12 @@ description: qiankun 微前端主子应用 globalState 通信：notifyMainApp、
 - [[实现-主应用sideEffect]]
 - [[实现-主应用下发子应用]]
 - [[映射-跨应用字段对齐]]
-- [[沉淀-历史样本为few-shot]]
+- [沉淀-历史样本为few-shot](feature-skills/沉淀-历史样本为few-shot/SKILL.md)
 
 **few-shot**
 
-- [[assets/few-shot-example/子应用通知主应用-用户信息同步]]
-- [[assets/few-shot-example/子应用通知主应用-电站切换]]
+- [[vue-skills/微服务-qiankun-主子通信/assets/few-shot-example/子应用通知主应用-用户信息同步]]
+- [[vue-skills/微服务-qiankun-主子通信/assets/few-shot-example/子应用通知主应用-电站切换]]
 
 ## 🔴 CHECKPOINT · 写码前确认
 

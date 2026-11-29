@@ -1,6 +1,6 @@
 # OpenCLI 角色 Tab 校验跳转自动化测试
 
-基于 [OpenCLI](https://github.com/jackwener/OpenCLI) `browser` 子命令，验证 [`useTabValidation`](../../../apex_dev/src/composables/useTabValidation.ts) 在角色新增弹窗中的 Tab 跳转行为。
+基于 [OpenCLI](https://github.com/jackwener/OpenCLI) `browser` 子命令，验证 `apex_dev/src/composables/useTabValidation.ts` 在角色新增弹窗中的 Tab 跳转行为。
 
 ## 前置条件
 

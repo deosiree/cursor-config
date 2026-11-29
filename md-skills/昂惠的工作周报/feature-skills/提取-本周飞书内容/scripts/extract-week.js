@@ -8,7 +8,7 @@
  *
  * 输出：JSON 数组 [{text, day}, ...] 到 stdout
  *
- * 依赖：飞书文档全文已通过 OpenCLI 下载并存为本地缓存文件
+ * 依赖：飞书文档全文已通过当前可用的读取方式获取并存为本地缓存文件
  *       （默认路径：../template/snapshot/飞书文档-全文缓存.md）
  */
 
@@ -284,7 +284,7 @@ function main() {
     console.error(JSON.stringify({
       error: 'CACHE_NOT_FOUND',
       message: `本地缓存文件不存在: ${CACHE_PATH}`,
-      hint: '请先运行 OpenCLI 下载飞书文档',
+      hint: '请按提取 Skill 的读取顺序先获取飞书文档全文缓存',
     }));
     process.exit(1);
   }

@@ -1,6 +1,6 @@
 # {{WorkflowName}} — {{中文工作域名}} LangGraph 工作域
 
-← 图级索引：[`../README.md`](../README.md) · 节点规范：[`nodes/README.md`](nodes/README.md)
+← 图级索引：`../README.md` · 节点规范：`nodes/README.md`
 
 ## 1. 这个 Agent 做什么
 

@@ -1,6 +1,6 @@
 # CSV 异常 UI Mock（本地）
 
-> 完整自测流程：[`../hytests/docs/workflow.md`](../hytests/docs/workflow.md)
+> 完整自测流程：`../hytests/docs/workflow.md`
 
 ## 环境
 

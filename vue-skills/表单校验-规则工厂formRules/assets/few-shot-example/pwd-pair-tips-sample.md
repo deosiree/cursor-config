@@ -27,7 +27,7 @@ export function pwdPlcyTip(plcy?: PwdPolicy): string {
 
 ## apex_dev — label 旁 icon tooltip
 
-组件：[`components/form/PwdPolicyTip.vue`](../../../../apex_dev/src/components/form/PwdPolicyTip.vue)
+组件：`apex_dev/src/components/form/PwdPolicyTip.vue`
 
 ```vue
 <el-form-item prop="password">
@@ -65,9 +65,9 @@ onMounted(() => {
 
 ## microfb — 标题下副标题
 
-组件：[`components/auth/PwdPolicyTip.vue`](../../../../microfb/src/components/auth/PwdPolicyTip.vue)（`variant="subtitle"` 默认）
+组件：`microfb/src/components/auth/PwdPolicyTip.vue`（`variant="subtitle"` 默认）
 
-壳层：[`ForgotStepPanel.vue`](../../../../microfb/src/views/login/components/ForgotStepPanel.vue) 在标题下渲染 `<PwdPolicyTip :policy="passwordPolicy" />`。
+壳层：`microfb/src/views/login/components/ForgotStepPanel.vue` 在标题下渲染 `<PwdPolicyTip :policy="passwordPolicy" />`。
 
 ```vue
 <ForgotResetStep

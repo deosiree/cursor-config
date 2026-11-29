@@ -43,7 +43,7 @@ for each wave:
 | `priority` | model.priority |
 | `callBatch` | 对应供应商的 API 批量调用函数 |
 
-构建示例见 `[[../../translate/translateCsv.js]]` 中 `buildTranslateWorkerPool()`。
+构建示例见 `[[../../../translate/translateCsv.js]]` 中 `buildTranslateWorkerPool()`。
 
 ## 代码引用
 

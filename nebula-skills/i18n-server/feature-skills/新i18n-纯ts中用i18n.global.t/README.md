@@ -15,7 +15,7 @@
 
 - 纯 TS 文件、`request.ts`、`util.ts`、`helper.ts` 等无 `setup()` 上下文的地方，需要直接 `import i18n` 并消费翻译文案。
 - `formRules.ts` 之类纯 TS 工厂里已经通过 `i18n.global.t(...)` 把 message 生成为普通字符串，组件 `computed rules` 需要显式订阅 `locale` 才能在切语言后重建。
-	- 详见 [[解释void i18n.global.locale.value;]]
+	- 详见 [解释 `void i18n.global.locale.value`](<references/解释void i18n.global.locale.value;.md>)
 
 ## 边界
 

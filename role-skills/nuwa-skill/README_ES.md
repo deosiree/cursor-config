@@ -140,7 +140,7 @@ nuwa-skill/
 │   └── skill-template.md       # Plantilla para generar skills
 └── examples/
     ├── naval-perspective/       # Ejemplo completo de Naval + datos de investigación
-    └── elon-musk-perspective/   # Ejemplo completo de Musk + datos de investigación
+    └── elon-musk-perspective/   # Solo datos de investigación
 ```
 
 Toda la investigación es completamente transparente. Los ejemplos incluyen archivos de investigación completos: puedes ver cómo se recopiló, filtró y convirtió la información en modelos mentales.

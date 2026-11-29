@@ -1,6 +1,6 @@
 # OpenCLI 菜单管理 — 路由路径按项目判重
 
-基于 [OpenCLI](https://github.com/jackwener/OpenCLI) `browser` 子命令，验证 [`MenuFormDialog`](../../../apex_dev/src/views/system/menu/components/MenuFormDialog.vue) 中**同项目内**路由路径唯一性校验。
+基于 [OpenCLI](https://github.com/jackwener/OpenCLI) `browser` 子命令，验证 `apex_dev/src/views/system/menu/components/MenuFormDialog.vue` 中**同项目内**路由路径唯一性校验。
 
 ## 前置条件
 

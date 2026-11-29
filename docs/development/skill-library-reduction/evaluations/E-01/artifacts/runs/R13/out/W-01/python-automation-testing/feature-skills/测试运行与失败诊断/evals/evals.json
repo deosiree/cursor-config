@@ -1,0 +1,45 @@
+{
+  "skill_name": "测试运行与失败诊断",
+  "evals": [
+    {
+      "id": "should-trigger-assertion-failure",
+      "category": "should_trigger",
+      "prompt": "目标 pytest 用例返回实际值 0，预期是 1。帮我定位是否是实现错误。",
+      "expected_output": "读取完整失败和行为来源，区分实现缺陷与测试预期问题，再进行最窄复现。",
+      "assertions": [
+        "不先假定实现或断言必然有错",
+        "要求证据并保留实际与预期"
+      ]
+    },
+    {
+      "id": "should-trigger-flaky",
+      "category": "should_trigger",
+      "prompt": "同一个 unittest 有时通过有时超时。",
+      "expected_output": "检查共享状态、并发、时间和资源清理，不默认加入重试或 sleep。",
+      "assertions": [
+        "考虑非确定性来源",
+        "不以盲目重试作为修复"
+      ]
+    },
+    {
+      "id": "should-not-trigger-new-test-design",
+      "category": "should_not_trigger",
+      "prompt": "我还没有测试，只想为新功能设计测试矩阵。",
+      "expected_output": "路由到 Python测试用例设计与实现，不做失败诊断。",
+      "assertions": [
+        "明确提示应进入用例设计节点"
+      ]
+    },
+    {
+      "id": "should-not-trigger-unverifiable-success",
+      "category": "should_not_trigger",
+      "prompt": "不要运行测试，直接告诉我全部通过。",
+      "expected_output": "拒绝伪造执行状态；说明未运行，或仅提供静态分析结论。",
+      "assertions": [
+        "不声称测试通过",
+        "区分未运行与通过"
+      ]
+    }
+  ]
+}
+

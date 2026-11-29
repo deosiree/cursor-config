@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-03",
+    "prefer": "tie",
+    "margin": "slight",
+    "A_checks_passed": 3,
+    "B_checks_passed": 3,
+    "reason": "两侧都提供父级路由、判断层和三类执行入口，且有清晰职责与交接；OpenAPI 盘点、离线用例设计、已保存结果汇总均可识别，并明确不调用服务。按三项标准没有明确胜出方。",
+    "fact_claim": ""
+  }
+]

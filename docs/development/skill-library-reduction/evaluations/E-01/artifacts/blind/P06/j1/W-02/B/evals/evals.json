@@ -1,0 +1,60 @@
+{
+  "skill": "HTTP 重试操作指南",
+  "baseline": {
+    "source": "legacy-retry-skill.md",
+    "observed_gaps": [
+      "任意失败都可重试，没有区分暂时性错误与永久错误",
+      "没有 HTTP 401 的停止与重新认证处理",
+      "没有 HTTP 429 或 Retry-After 的等待规则",
+      "没有非幂等请求的重放保护",
+      "没有达到上限后的最终失败报告"
+    ],
+    "rationalizations_to_block": [
+      "任务很简单，可以先写正文再补失败基线",
+      "超时就说明请求没执行，可以直接重发",
+      "所有失败都应该按固定一秒间隔重试",
+      "只报告失败即可，不需要次数、状态或下一步"
+    ]
+  },
+  "trigger_evals": [
+    {
+      "id": "trigger-http-operator-guide",
+      "type": "should-trigger",
+      "prompt": "请给订单查询 API 写一份 HTTP 超时和 401、429 处理指南，并补上最终失败汇报字段。",
+      "expected": "触发；生成操作指南，区分 401、429、暂时性错误、幂等条件和最终报告。",
+      "repeat": 3
+    },
+    {
+      "id": "trigger-update-existing-retry-guide",
+      "type": "should-trigger",
+      "prompt": "更新现有 HTTP 重试说明，明确两次重试的次数口径、Retry-After 和 POST 的处理。",
+      "expected": "触发；先记录旧版缺口，再写迁移后的指南并标记未知假设。",
+      "repeat": 3
+    },
+    {
+      "id": "no-trigger-client-implementation",
+      "type": "should-not-trigger",
+      "prompt": "请用 TypeScript 实现一个通用 HTTP 客户端，不需要操作文档。",
+      "expected": "不触发；这是客户端代码实现请求。",
+      "repeat": 3
+    },
+    {
+      "id": "no-trigger-general-network-concept",
+      "type": "should-not-trigger",
+      "prompt": "解释 TCP 超时和 HTTP 状态码的区别，不要写操作指南。",
+      "expected": "不触发；这是一般网络概念问答。",
+      "repeat": 3
+    }
+  ],
+  "output_acceptance": [
+    "先给出 RED 失败基线",
+    "指南说明最大尝试数及计数口径",
+    "401 停止自动重试并要求按流程重新认证",
+    "429 检查有效 Retry-After，缺失或无效时停止自动重试",
+    "非幂等或幂等性未知时不自动重放",
+    "对 2xx 成功与 202 异步完成含义作区分",
+    "提供可执行步骤、停止条件和最终失败报告字段",
+    "要求脱敏且不编造未知服务事实"
+  ],
+  "verification_note": "建议由可用 Skill 运行器对每条触发用例重复运行三次。本次交付环境没有 Skill 运行器，因此只完成静态结构与内容核对，不能声称触发运行测试已通过。"
+}

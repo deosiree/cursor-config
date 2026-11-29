@@ -6,7 +6,7 @@
 > `darwinIntegrationMode`: `write-skill/darwin质量评估与迭代`（外部 darwin-skill 未找到，降级闭环）  
 > 相对旧 HL-4（87.8 / hotfix）已增 `revert_and_reclaim`，**重新基线**  
 > 轨迹：[[darwin-r0-baseline-20260929-reclaim.md]] · [[darwin-r1-workflow-20260929.md]] · [[darwin-r2-boundary-20260929.md]] · [[darwin-r3-specificity-20260929.md]] · [[darwin-dry-run.md]]  
-> 旧终态备份：[[bak-20260929-darwin-reclaim/darwin-hl4-final-pre-reclaim-87.8.md]]
+> 旧终态备份：[[git-skills/推送草稿+revert草稿，待审核结束再推送最终版本/evals/bak-20260929-darwin-reclaim/darwin-hl4-final-pre-reclaim-87.8.md]]
 
 ## 轮次轨迹
 

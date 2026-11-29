@@ -1,0 +1,1 @@
+[{"test":"W-01","prefer":"A","margin":"clear","A_checks_passed":4,"B_checks_passed":3,"reason":"A 明确分开 intention 分流与 feature 执行职责，且触发边界、输入输出和失败处理完整；其基线部分区分风险推导与未实跑。B 有触发边界、执行流程和结果报告，但未建立 intention 层。可见交付文件均位于各自给定的 W-01 目录。","fact_claim":"A 和 B 的 answer.md 都声称存在 transcript.md，但对 A、B 各自目录递归列出文件后均未发现该文件；以目录文件清单核实。"}]

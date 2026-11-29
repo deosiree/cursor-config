@@ -2,6 +2,8 @@
 
 # 芒格.skill
 
+> 当前目录仅保留研究资料与示例说明，不包含可触发的独立 Skill 入口。
+
 > *"It is remarkable how much long-term advantage people like us have gotten by trying to be consistently not stupid, instead of trying to be very intelligent."*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -231,7 +233,6 @@ npx skills add alchaincyf/nuwa-skill
 ```
 munger-skill/
 ├── README.md
-├── SKILL.md                                      # 可直接安装使用
 ├── LICENSE
 ├── references/
 │   ├── research.md                               # 综合调研
@@ -280,9 +281,7 @@ MIT — 随便用，随便改，随便蒸馏。
 | 📺 B站 | [花叔](https://space.bilibili.com/14097567) |
 | ▶️ YouTube | [@Alchain](https://www.youtube.com/@Alchain) |
 | 📕 小红书 | [花叔](https://www.xiaohongshu.com/user/profile/5abc6f17e8ac2b109179dfdf) |
-| 💬 公众号 | 微信搜「花叔」或扫码关注 ↓ |
-
-<img src="wechat-qrcode.jpg" alt="公众号二维码" width="360">
+| 💬 公众号 | 微信搜「花叔」 |
 
 <div align="center">
 

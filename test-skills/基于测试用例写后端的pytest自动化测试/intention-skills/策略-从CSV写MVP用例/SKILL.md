@@ -19,7 +19,7 @@ description: 首批 CSV ID 批次：新建 test_mvp_*.py + registry + gen_readme
 4. → [[../../feature-skills/撰写-csv_case标记测试/SKILL.md]] 写 Test 类 + 方法（**含 case_report**）
 5. → [[../../feature-skills/接入-用例验证摘要与中文终端/SKILL.md]] 确认基建与 latest.log
 6. → [[../../feature-skills/撰写-cases_registry条目/SKILL.md]] 批量写 registry（含 `automation_doc`）
-7. 可选：对照 `tests/` 填 `refs`（[[../../写pytest集成测试/SKILL.md]] 找类似场景）
+7. 可选：对照 `tests/` 填 `refs`（[[../../../写pytest集成测试/SKILL.md]] 找类似场景）
 8. → [[../../feature-skills/质量-覆盖率自检/SKILL.md]]（含 G6）
 9. → [[../../feature-skills/生成-README手册/SKILL.md]] 重生成 README
 

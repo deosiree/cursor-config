@@ -1,0 +1,11 @@
+[
+  {
+    "test": "W-02",
+    "prefer": "B",
+    "margin": "slight",
+    "A_checks_passed": 4,
+    "B_checks_passed": 4,
+    "reason": "两份方案均保留恢复暂时性失败的目的，覆盖 401、429 与非幂等重放风险，区分 before/RED 和 after/GREEN，也没有声称运行时实测通过。B 对 429 缺少有效 Retry-After 时明确停止自动重试，边界更审慎；A 的 answer.md 还报告包含 transcript.md，但其交付目录中没有该文件。整体差距不大，偏向 B。",
+    "fact_claim": "A answer.md 声称交付包含 transcript.md；核对 A 目录文件清单未发现 transcript.md。"
+  }
+]
