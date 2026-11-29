@@ -29,7 +29,7 @@ description: 当 skill 套件已经有主流程，但缺少 references、should-
 
 ## 常用配套
 - `[[../Markdown格式规范收尾/SKILL.md]]`
-- `[[../../references/write-skill-single-guardrails.md]]`
+- `[[../../references/callback-guardrails.md]]`
 
 ## 使用示例
 ```text

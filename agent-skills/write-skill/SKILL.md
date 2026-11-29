@@ -39,7 +39,7 @@ metadata:
 - 缺“是否允许引入 Darwin”，但请求又涉及评分、试跑或优化
 
 ## callback 约束
-single 的通用规范已内化为本套件的最低约束。
+本套件的最低规范如下：
 
 最低要求：
 - 保留 `RED`、`GREEN`、`REFACTOR`
@@ -49,7 +49,7 @@ single 的通用规范已内化为本套件的最低约束。
 - 每个需要人工停点的条件都写明触发条件、待人工提供的信息或决定、交接方式，以及恢复自动流程的条件；只写“停止”而不说明如何交接不算完整
 - 保留用户规定的停点范围；全流程停点不能缩小为只暂停受影响项
 
-细则见：`[[references/write-skill-single-guardrails.md]]`
+细则见：`[[references/callback-guardrails.md]]`
 
 ## RED
 1. 先识别失败基线，不要跳过现状判断。

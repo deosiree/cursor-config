@@ -82,4 +82,4 @@ description: <Use when 中文触发条件>
 1. 复制目录骨架到目标路径
 2. 填写 SKILL.md frontmatter + 路由
 3. 为每个子节点创建最小套件（README + SKILL + template + assets + evals）
-4. 对照 `write-skill-single-guardrails.md` 做空心化验收
+4. 对照 `callback-guardrails.md` 做空心化验收

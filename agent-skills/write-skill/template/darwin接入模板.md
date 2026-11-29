@@ -7,7 +7,7 @@
 - [ ] 结构已补齐（README + SKILL + template + assets + references + evals）
 - [ ] 内容已补齐（template 有真实样本，evals 有测试用例）
 - [ ] Markdown 收尾已完成
-- [ ] `write-skill-single-guardrails.md` 空心化验收通过
+- [ ] `callback-guardrails.md` 空心化验收通过
 
 ## 桥接期（推荐）
 

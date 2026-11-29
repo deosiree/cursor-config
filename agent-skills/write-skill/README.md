@@ -1,7 +1,7 @@
 # 写skill
 
 ## 定位
-`写skill` 已从“单体 meta-skill”升级为“父级 agent + 意图层 + 功能层 + Darwin 质量闭环”的中文套件。
+`写skill` 是“父级 agent + 意图层 + 功能层 + Darwin 质量闭环”的中文套件。
 
 它吸收了三类已验证经验：
 - `gen-README`：主 skill 应 agent 化，细节下沉到同级子skill。
@@ -47,10 +47,10 @@ write-skill/
 当前 README 主要保留长期背景、结构职责和演化边界，不再承接完整执行手册。
 
 ## callback 约束基线
-原 single 规范已内化到当前分层版 `write-skill`，不再作为独立触发入口。
+套件必须满足以下最低要求：
 
 约束来源：
-- `[[references/write-skill-single-guardrails.md]]`
+- `[[references/callback-guardrails.md]]`
 
 这份基线要求至少满足：
 - 主 `SKILL.md` 保留 `RED`、`GREEN`、`REFACTOR`
@@ -69,7 +69,7 @@ write-skill/
 
 对应规则入口：
 - `[[references/write-skill-operating-guide.md]]`
-- `[[references/write-skill-single-guardrails.md]]`
+- `[[references/callback-guardrails.md]]`
 - `[[references/writing-skills-core.md]]`
 
 ## Darwin 与执行流
