@@ -1,0 +1,26 @@
+name: PR 文件脱敏与去冗余提示
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-hygiene:
+    name: PR Hygiene（提示模式）
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR and base history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run hygiene tests
+        run: node --test scripts/pr-hygiene-check.test.mjs
+      - name: Scan PR changes (non-blocking)
+        run: node scripts/pr-hygiene-check.mjs --base "origin/${{ github.base_ref }}" --mode=warn

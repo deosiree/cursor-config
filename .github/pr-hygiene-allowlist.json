@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "description": "PR 脱敏与去冗余检查白名单。人工确认信息不敏感后，按检测提示添加精确路径或命中 SHA-256 指纹。",
+  "paths": [],
+  "patterns": [],
+  "largeFiles": [],
+  "findings": []
+}
