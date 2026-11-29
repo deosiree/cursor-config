@@ -1,6 +1,6 @@
 # muti-agents
 
-面向研发阶段的多 Agent 角色协作与委派 Skill。它负责识别当前宿主、确认能力、选择已登记方案、在人工授权后派发任务并核对结果。
+面向研发阶段的多 Agent 角色协作与委派 Skill。它负责核验当前会话的路由能力，让用户选择 Orchestrator、Swarm、经核验的组合及参与 Agent/角色，并在授权后核对结果。
 
 ## 跨机器安装
 
@@ -10,20 +10,23 @@
 
 ## 支持状态
 
-以 [Agent 注册表](assets/agents-registry.json) 和当前会话的实时能力为准。首版登记 t3-code，平台为 Windows、macOS、Linux；适配器提供原生 MCP 与 ACP MCP 调用通道。机器上有脚本不代表当前会话能执行这些工具。
+以当前会话实际暴露的能力为准。原生路由和组合能力不依赖 Agent 适配器注册；T3 专用 delegate 才读取 [Agent 注册表](assets/agents-registry.json) 并核对实时传输。机器上有脚本不代表当前会话能执行这些工具。
 
-| 方案 | 阶段 | 状态 |
+| 路由 | 可选条件 | 选择方式 |
 |---|---|---|
-| S-01：Plan（Gemini 4 Neon）→ Exec（GPT-6 Luna）→ 验收（Gemini 4 Neon） | 研究与计划 → 实现 → 主线程审查 | 已登记，支持宿主见注册表 |
-| S-02：Plan（当前模型，当前 level）→ Exec（Codex, GPT-6 Luna, max）→ 验收（当前模型，当前 level） | 当前上下文计划 → 独立实现委派 → 当前上下文审查 | 已登记，默认方案 |
+| 单 Agent | 当前会话可完成任务 | 每次由用户选择 |
+| 原生 Orchestrator | 当前会话证明该能力可用 | 用户选择参与 Agent 和角色 |
+| 原生 Swarm | 当前会话证明该能力可用 | 用户选择参与 Agent 和角色；Swarm 自行拆分及调度 |
+| Orchestrator + Swarm | 当前会话证明组合交接可用 | 用户选择参与 Agent 和角色 |
+| T3 专用方案 S-01 / S-02 | T3 adapter 与对应传输经当前会话核验 | 用户明确选择完整 scheme ID；不设默认方案 |
 
-S-02 在 Gemini 额度耗尽、用户手动将当前线程切换为 Codex Luna 时无需更换方案；Plan/验收继承当前模型与 level。`sameModelPolicy: always-delegate` 要求 Exec 始终以 `delegate_task` 创建独立子线程，即使当前线程已是 Codex GPT-6 Luna max；目标不可用时停止，禁止静默降级。方案详细参数见 [协作方案注册表](assets/schemes-registry.json)。新增宿主或方案时先读对应规范并经过人类门禁。
+路由策略默认只作用于当前请求。用户可以选择将策略逐项写入 Agent 配置；目标默认空集，必须展示精确配置入口和差异后才写入。详细路由要求与 T3 方案参数见 [协作方案注册表](assets/schemes-registry.json)。新增 T3 方案时先读对应规范并经过人类门禁。
 
 ## 使用示例
 
-请求：“按 S-02 实现已确认的菜单修复计划；只允许修改 src/menu/，完成后运行 npm test -- src/menu。”
+请求：“这次用 Swarm 实现已确认的菜单修复计划；只允许修改 src/menu/，完成后运行 npm test -- src/menu。”
 
-Agent 应先运行环境探测、展示当前宿主与能力，再让用户确认方案及任务简报。明确授权后才委派。验收报告应列出改动文件、测试命令与结果；若委派只启动但尚无完成通知，报告等待状态。
+Agent 应核验当前会话实际 Swarm 能力，列出参与 Agent/角色供用户选择，并把计划、依赖、写集和安全约束交给 Swarm 自行拆分和调度。策略只作用于本次请求，除非用户逐项选择了 Agent 配置持久化目标。明确授权后才执行；验收报告列出改动文件、测试命令与结果。
 
 ## 目录
 
@@ -46,10 +49,10 @@ node --test agent-skills/muti-agents/scripts/delegate-t3-task.test.mjs
 git diff --check
 ~~~
 
-Skill 结构评估由 Darwin check 完成；测试集和触发用例见 test-prompts.json、trigger-tests.json 与 evals/evals.json。回归时确认测试用例有客观检查项，触发测试同时覆盖相邻批处理 Skill 的边界。
+Skill 结构评估由 Darwin check 完成；测试集和触发用例见 test-prompts.json、trigger-tests.json 与 evals/evals.json。回归时确认覆盖能力证据、用户选择、配置持久化默认关闭、Swarm 自主调度和相邻批处理 Skill 边界。
 
 ## 扩展
 
 - 新 Agent：按 [适配器规范](references/agent-adapter-spec.md) 探测宿主能力，先展示提案并等待确认，再实现最小适配与烟雾验证。
-- 新方案：按 [方案编写指南](references/scheme-authoring-guide.md) 明确阶段、默认参数、门禁和验收；修改注册表前先让用户确认。
+- 新 T3 方案：按 [方案编写指南](references/scheme-authoring-guide.md) 明确阶段、门禁和验收；每次需用户明确选择，不设默认方案。
 - 调整流程：保留可核对证据并更新对应测试；不要将未知能力写成已支持。

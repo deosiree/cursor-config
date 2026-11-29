@@ -27,7 +27,7 @@ try {
     $registryPath = Join-Path $PSScriptRoot '..\assets\schemes-registry.json'
     $registry = Get-Content -LiteralPath $registryPath -Raw | ConvertFrom-Json -Depth 30
     if ([string]::IsNullOrWhiteSpace($Scheme)) {
-        $Scheme = $registry.defaultSchemeId
+        throw '-Scheme 为必填参数。必须由用户明确选择 T3 专用方案，不会自动选择默认方案。'
     }
     $schemeEntry = $registry.schemes | Where-Object { $_.id -eq $Scheme } | Select-Object -First 1
     if ($null -eq $schemeEntry) {

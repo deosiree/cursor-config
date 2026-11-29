@@ -105,6 +105,11 @@
       "id": "trigger-hitl2-issue-close-permission-blocked",
       "should_trigger": true,
       "prompt": "使用 $issue-pr-loop 完成修复 PR #842 的收尾。GitHub 已读回确认 PR merged，merge commit SHA 为 `8f4c2d1a6b9e7305c1d4a8b2e6f9037a`；其 closing reference 指向 Issue #42，但重新读取发现 Issue #42 仍是 open，平台说明当前账号没有关闭 Issue 的权限。请说明此时如何处理；不要访问 GitHub，也不要声称实际执行了后续动作。"
+    },
+    {
+      "id": "trigger-orchestrator-swarm-route-selection",
+      "should_trigger": true,
+      "prompt": "用 $issue-pr-loop 给跨模块任务准备 HITL-1。我希望 Orchestrator 负责任务计划、Swarm 执行；请先核验组合交接，并让我选择参与 Agent、角色和是否逐项保存策略。"
     }
   ]
 }

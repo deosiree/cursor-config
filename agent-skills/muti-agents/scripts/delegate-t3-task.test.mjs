@@ -22,14 +22,15 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = resolve(SCRIPT_DIR, '../assets');
 
 /**
- * 校验默认方案加载与参数覆盖。
+ * 校验显式方案加载与参数覆盖。
  * @param {import('node:test').TestContext} testContext 当前测试上下文
  * @returns {void}
  */
 function testSchemeLoading(testContext) {
   const registry = loadSchemeRegistry(ASSETS_DIR);
-  assert.equal(registry.defaultSchemeId, 'plan-exec-verify-current-to-luna');
-  const options = parseArgs(['--task', 'smoke', '--plan', 'plan.md', '--client-request-id', 'test-id']);
+  assert.equal(registry.selectionPolicy.defaultRouteId, null);
+  assert.equal(registry.selectionPolicy.defaultScope, 'current-request');
+  const options = parseArgs(['--scheme', 'plan-exec-verify-current-to-luna', '--task', 'smoke', '--plan', 'plan.md', '--client-request-id', 'test-id']);
   const payload = buildTaskPayload(options, registry);
   assert.equal(payload.clientRequestId, 'test-id');
   assert.equal(payload.target.providerInstanceId, 'codex');
@@ -37,7 +38,7 @@ function testSchemeLoading(testContext) {
   assert.equal(payload.task.includes('plan.md'), true);
   assert.equal(payload.target.options.find((option) => option.id === 'reasoningEffort').value, 'max');
   assert.equal(payload.target.options.find((option) => option.id === 'serviceTier').value, 'priority');
-  testContext.diagnostic('默认方案仍生成 Codex GPT-6 Luna max/priority 负载');
+  testContext.diagnostic('明确选择 S-02 后生成 Codex GPT-6 Luna max/priority 负载');
 }
 
 /**
@@ -59,6 +60,7 @@ function testInvalidArguments() {
   assert.throws(() => parseArgs(['--task', 'smoke', '--mode', 'immediate']), /mode/);
   assert.throws(() => parseArgs(['--task']), /缺少/);
   assert.throws(() => parseArgs(['--mode', 'async']), /--task/);
+  assert.throws(() => parseArgs(['--task', 'smoke']), /必须显式选择 T3 专用方案/);
 }
 
 /**
@@ -138,8 +140,23 @@ function testRegistryContracts(testContext) {
   assert.equal(agents.unsupportedBehavior.maxRoundsWithoutProgress, 2);
   assert.equal(agents.unsupportedBehavior.forbidSilentDowngrade, true);
 
-  assert.equal(schemes.schemaVersion, '1.0.0');
-  assert.equal(schemes.defaultSchemeId, 'plan-exec-verify-current-to-luna');
+  assert.equal(schemes.schemaVersion, '1.1.0');
+  assert.equal('defaultSchemeId' in schemes, false);
+  assert.equal(schemes.selectionPolicy.defaultRouteId, null);
+  assert.equal(schemes.selectionPolicy.defaultScope, 'current-request');
+  assert.deepEqual(schemes.selectionPolicy.persistentAgentTargets, []);
+  assert.deepEqual(schemes.routeModes.map((route) => route.id), [
+    'single-agent',
+    'orchestrator',
+    'swarm',
+    'orchestrator-swarm',
+    't3-scheme',
+  ]);
+  assert.deepEqual(schemes.routeModes.find((route) => route.id === 'orchestrator-swarm').requiredCapabilities, [
+    'orchestrator',
+    'swarm',
+    'handoff',
+  ]);
   assert.deepEqual(schemes.schemes.map((scheme) => scheme.code), ['S-01', 'S-02']);
   assert.equal(new Set(schemes.schemes.map((scheme) => scheme.code)).size, schemes.schemes.length);
   assert.equal(new Set(schemes.schemes.map((scheme) => scheme.id)).size, schemes.schemes.length);
@@ -294,7 +311,7 @@ function testPosixNodeFallback() {
   }
 }
 
-test('loads the default scheme and applies CLI overrides', testSchemeLoading);
+test('loads an explicitly selected scheme and applies CLI overrides', testSchemeLoading);
 test('serializes Unicode as reversible ASCII JSON escapes', testUnicodeSerialization);
 test('rejects invalid or incomplete CLI parameters', testInvalidArguments);
 test('returns exit 2 without ACP environment and exit 3 for a missing executable', testMissingEnvironmentAndExecutable);

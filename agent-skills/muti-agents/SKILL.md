@@ -1,13 +1,13 @@
 ---
 name: muti-agents
-description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复用分模型流程时使用。muti-agents、multi-agent、多Agent协作、分模型委派、Plan/Exec 分工；识别宿主、确认适配能力、选择协作方案并在授权后派发与验收。用于研发任务的角色协作，不用于批处理 HTTP API 路权并发。
+description: 当需要多个 Agent 或运行时编排器按角色协作、执行原生 Orchestrator/Swarm 或使用经验证的分模型方案时使用。muti-agents、multi-agent、多Agent协作、Swarm、Orchestrator、Plan/Exec 分工；先核对当前会话能力，再由用户选择路由、参与 Agent 与角色。用于研发角色协作，不用于批处理 HTTP API 路权并发。
 ---
 
 # muti-agents
 
 ## 目标
 
-把研发任务按研究、实现、审查等角色交给合适的 Agent，并保留人类对宿主、方案和外部委派的控制。先识别当前宿主，再读取登记能力和方案，不因工具缺失而静默换路。
+按用户本次选择的协作路由和角色完成研发协作，保留用户对参与 Agent、配置持久化及外部写入的控制。原生 Orchestrator、原生 Swarm 与 T3 专用 delegate 方案分别核验；不设固定路由默认值，不把某个模型或脚本作为 Swarm 回退。
 
 ## 何时使用
 
@@ -29,12 +29,15 @@ description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复
 | 字段 | 必需 | 说明 |
 |---|---|---|
 | task | 是 | 可独立验收的研发任务与完成定义 |
-| currentAgent | 是 | 探测结果和用户确认的宿主名称 |
-| targetAgent/model | 视方案 | 目标 Agent、模型及角色；不可推测能力 |
+| currentAgent | 是 | 当前会话所在宿主及能力证据；运行时模式不要求预先登记为适配器 |
+| route | 多 Agent 时 | 本次选择的原生 Orchestrator、Swarm、已核验组合或明确的 T3 专用方案 |
+| participants/roles | 多 Agent 时 | 用户选择的参与 Agent 与角色；按当前运行时实际配置读取 |
+| targetAgent/model | 视已选路由 | 目标 Agent、模型及角色；不可推测能力 |
 | plan | 视方案 | 已确认计划文件或明确范围 |
 | constraints | 是 | 文件所有权、禁止操作、环境和凭据边界 |
 | acceptance | 是 | 测试、静态检查和需要回报的证据 |
-| approval | 是 | 是否授权本次外部委派及其具体范围 |
+| approval | 是 | 是否授权本次外部协作及其具体范围 |
+| persistenceTargets | 否 | 若用户选择持久化，逐 Agent 列出已核实的配置目标；默认空集，只对当前请求生效 |
 
 不要把密钥、令牌、个人路径或不相关对话放进委派简报。探测结果只能包含信号是否存在，不得输出环境变量原值。
 
@@ -43,8 +46,8 @@ description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复
 | 失败信号 | 风险 | 安全处置 |
 |---|---|---|
 | 当前宿主未确认或探测结果为 unknown | 方案可能在错误宿主执行 | 停在宿主确认状态，不构造委派请求 |
-| 注册表没有该宿主或适配能力未证实 | 子任务无法启动或选错传输 | 路由到 [新 Agent 适配 Loop](feature-skills/扩展-新Agent适配Loop/SKILL.md)，不登记猜测能力 |
-| 缺少委派工具、CLI 或必要环境变量 | 任务会被错误地当作已派发 | 说明缺项并停止；不静默改成本地执行或其他通道 |
+| 用户选择的原生模式或 adapter 能力未证实 | 可能启动错误路由或把能力推断成事实 | 标记 unknown/blocked；提供证据并让用户选择已核实的独立路由 |
+| 已选择的路由在当前会话不可调用 | 任务会被错误地当作已派发 | 说明缺项并停止；不静默改为单 Agent、固定模型、T3 脚本或其他通道 |
 | 计划、所有权或验收条件缺失 | 子 Agent 可能改错范围或无法验收 | 补齐简报后重新过人工门禁 |
 | 异步委派尚无完成通知 | 把启动误报成完成 | 等待宿主完成事件，不轮询 task_status；未完成时如实报告等待状态 |
 | 子任务结果没有可核对证据 | 无法确认完成质量 | 主 Agent 对照差异、测试输出与验收项；未验证项单列 |
@@ -59,9 +62,9 @@ description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复
 | 失败点 | 返回状态 | 可继续的条件 |
 |---|---|---|
 | 宿主探测不一致 | identify | 用户确认名称并有可核对的环境证据 |
-| Agent 未登记 | capability → adapter | 完成适配提案并通过修改门禁 |
-| 注册方案不存在或不支持当前宿主 | choose | 用户选择适配方案或当前 Agent 单独处理 |
-| 当前会话没有所需委派工具 | capability | 恢复工具，或完成适配与烟雾验证 |
+| 用户选了未登记的 adapter Agent | capability → adapter | 完成适配提案并通过修改门禁；原生运行时模式依实际工具核验，不要求写入适配器注册表 |
+| 已选的注册方案不支持当前宿主 | choose | 展示能力证据并请用户改选可用路由 |
+| 当前会话没有已选路由所需能力 | capability → blocked | 恢复该路由能力或请用户选择已核实的独立路由 |
 | ACP 进程报错或返回非零码 | dispatch → failed | 根因解决且用户重新确认同一范围 |
 | 异步任务没有完成通知 | dispatch → waiting | 宿主发出完成或失败事件 |
 | 改动超过文件所有权 | review → blocked | 用户审阅偏差并重新授权范围 |
@@ -71,10 +74,10 @@ description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复
 
 ## 任务拆分与交接
 
-只把能独立完成并检查的工作单元交给一个执行 Agent。拆分前先画清楚依赖与文件所有权：
+按已选路由确定 Planner、Executor、Verifier 与 Worker 的参与 Agent 及角色。选择原生 Swarm 时，Planner/Coordinator 提供目标、验收、依赖、写集、环境限制和运行时已知容量，由 Swarm 自行拆分任务并决定串行/并行、Worker 数量与分配；Planner 不预排固定波次或要求占满槽位。选择已核验的组合路由时，Orchestrator Planner/Executor 整理计划和约束并交给 Swarm，Swarm 调度 Worker 实际执行，Verifier 核对返回产物。
 
-- 前置调研、接口定义和测试夹具等有依赖关系的步骤按顺序交接。
-- 文件集合互不重叠且结果可单独验收时才考虑并行；共享文件的写入任务串行。
+- 把依赖、共享文件和互斥资源作为 Swarm 的安全约束输入；并发写入不得同时修改同一文件，消费者须等依赖产物通过验收后再运行。
+- 若用户选择单 Agent 或 Orchestrator 而没有选择 Swarm，不声称 Swarm 已拆分或调度任务。
 - 需要独立复核时，审查者只读被测差异，不兼任实现者。
 - 每个简报都写唯一责任人、写入路径、禁止动作、阻塞时如何回报。
 - 不把整个对话转发给子 Agent；仅附完成任务所需的上下文和必要证据。
@@ -110,25 +113,35 @@ description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复
 
 运行 `node scripts/detect-agent-env.mjs` 并读取 `assets/agents-registry.json`；若用户已明确报告远端/当前环境缺少全部委派通道，可直接停在阻塞状态，无需再做冲突的本机探测。报告宿主、平台、建议传输和信号布尔值，请用户确认“当前 Agent 是什么”，探测不到时不猜测。
 
-### 2. 判定支持与能力
+### 2. 核验当前会话的路由能力
 
-在注册表中精确匹配 `id` 和 `status: supported`。再检查当前会话实际可用的委派工具、CLI/MCP 通道、参数选项和异步完成机制。以已登记的 `t3-code` 适配器为例，先查 `orchestrator_capabilities`；原生 `delegate_task` 可用则直连，原生工具不可见但 ACP 通道可用则走封装脚本。未登记或通道不可用时停在 `blocked`，由用户选择恢复通道、进入 [新 Agent 适配 Loop](feature-skills/扩展-新Agent适配Loop/SKILL.md)，或显式放弃委派改为单 Agent 执行。
+先读取 `assets/schemes-registry.json` 的路由要求，再检查当前会话实际暴露的原生 Orchestrator、Swarm、Verifier 和参与 Agent；分别记录 `supported`、`unsupported` 或 `unknown` 与证据。原生能力以当前会话实际暴露的工具或运行时说明为准，不要求先写入 T3 Agent 适配器注册表。Orchestrator + Swarm 只有在当前运行时存在明确交接能力时才标记为 supported，不能从两个模式分别存在推断组合可用。
 
-### 3. 展示并选择方案
+仅当用户选择 T3 专用 delegate 方案时，才按 Agent 注册表核验 `t3-code`、`orchestrator_capabilities`、delegate_task 或 ACP 参数；原生运行时路由不要求写入该 adapter registry。
 
-读取 `assets/schemes-registry.json`，按 `code`、`id`、阶段模型与 level、隔离和异步策略展示全部有效方案：`S-01`（`plan-exec-verify-neon-luna`）由 Gemini 4 Neon 负责 Plan/验收，Exec 委派 Codex GPT-6 Luna；`S-02`（`plan-exec-verify-current-to-luna`）由当前模型和 level 负责 Plan/验收，Exec 固定委派 Codex GPT-6 Luna max。若 Gemini 额度耗尽，用户手动将当前线程切为 Codex Luna 后无需更换 S-02。`sameModelPolicy: always-delegate` 表示 Exec 始终通过 `delegate_task` 创建独立子线程，即使当前线程与 Exec 目标模型相同；目标模型不可用时仍停止，不得静默降级。询问用户选择一个方案、显式单 Agent 处理，或进入 [新协作方案沉淀](feature-skills/沉淀-新协作方案/SKILL.md)；不得替用户选模型。
+### 3. 展示并选择路由与参与 Agent
 
-### 4. 确认、委派与验收
+先展示当前已核实可用的原生路由：单 Agent、Orchestrator、Swarm，以及仅在交接证据通过后显示的 Orchestrator + Swarm。若能力为 `unknown` 或 `unsupported`，不得列为可选路由；用户已经点名该路由时，报告 `blocked/not-run` 并请用户从已核验路由中选择。让用户逐项选择本次路由、参与 Agent 与角色；不得固定 Planner/Executor 的 provider/model，也不从列表顺序推断默认值。
 
-展示最终简报：任务、目标角色与模型、计划、写入范围、禁止事项、传输、隔离、执行模式、验收命令和风险。🔴 CHECKPOINT 等待对本次委派的明确授权。获批后按已验证通道派发：原生 MCP 调用 `delegate_task`，ACP 脚本调用 `node scripts/delegate-t3-task.mjs --scheme <schemeId> --plan "<planPath>" --task "<task>" [--dry-run]`（`--scheme` 必须传完整方案 `id`，如 `plan-exec-verify-current-to-luna`，不能传 `S-02`）。收到完成通知后由主 Agent 核对文件清单、差异、测试和静态检查并按证据汇报；标准流程无需重复通读所有子 Skill，按需下钻 [T3 Code 分模型委派](feature-skills/执行-T3Code分模型委派/SKILL.md)。
+只有用户明确选择 T3 专用 delegate 时才展示 `schemes-registry.json` 中的 S-01/S-02 及其固定 provider/model 参数。它们是显式 T3 方案，不是默认路由或 Swarm 回退；必须传入明确选择的 scheme ID，不能从注册表或脚本推导默认方案。
+
+路由策略默认只作用于本次请求。HITL-1 另列可持久化的 Agent 配置目标，每个目标显示 Agent、角色、配置文件/设置入口、当前值和拟写入差异；用户可逐项选择零个或多个目标，默认全部关闭。无法核实配置目标或写入方式时标记 `unsupported`，不得猜路径、顺带修改用户级配置或把当前请求选择自动保存。
+
+### 4. 按所选路由确认、执行与验收
+
+展示最终简报：所选路由、逐 Agent 参与角色、能力证据、计划、写入范围、禁止事项、验收标准，以及逐项选择的配置持久化目标（未选择时明确写 `当前请求`）与风险。🔴 CHECKPOINT 等待对本次外部协作及所选配置写入的明确授权。
+
+选择原生 Orchestrator 时遵循会话已配置并由用户选择的 Planner/Executor/Verifier，不转换为 Codex delegate_task。选择 Swarm 时提交任务目标、依赖、写集、环境约束和用户并发上限，让运行时决定 Worker 拆分和执行拓扑。组合模式按“Orchestrator 计划与约束 → Swarm Worker 执行 → Orchestrator Verifier 核验”交接，且只使用已验证的内置连接。只有用户显式选了 T3 专用方案时，才调用对应 delegate_task 或已核验 ACP 适配路径。只有明确选择并授权的配置目标可以持久写入。
+
+收到完成通知后由 Coordinator 核对文件清单、差异、测试和静态检查并按证据汇报；标准流程无需重复通读所有子 Skill，T3 专用委派按需下钻 [T3 Code 分模型委派](feature-skills/执行-T3Code分模型委派/SKILL.md)。
 
 ### 状态转移摘要
 
 | 状态 | 成功条件 | 下一状态 | 停止或回流 |
 |---|---|---|---|
 | identify | 探测结果已展示且人类确认宿主 | capability | 信息未知时留在本状态 |
-| capability | 注册与当前会话工具均支持 | choose | 不支持时转适配 Loop |
-| choose | 用户选择已登记方案 | checkpoint | 新方案需求转方案沉淀 |
+| capability | 所需原生路由和参与 Agent 有当前会话能力证据 | choose | 未知或不支持时阻塞并给出能力证据；仅 T3 adapter 缺失时转适配 Loop |
+| choose | 用户选择路由、参与 Agent/角色及可选配置目标 | checkpoint | 新 T3 方案需求转方案沉淀；未选持久目标即只作用于本次请求 |
 | checkpoint | 授权范围覆盖当前委派 | dispatch-and-review | 无授权则停止，不发送请求 |
 
 ## 🔴 CHECKPOINT · 人工门禁
@@ -145,6 +158,9 @@ description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复
 ## 反例黑名单
 
 - 不把“注册表里有宿主”当成当前会话已具备执行工具。
+- 不预设 Orchestrator 与 Swarm 组合可用；逐次核验交接能力。
+- 不由 Planner 固定 Swarm 的任务拆分、串并行拓扑或 Worker 数。
+- 不把请求路由或角色写入未被用户逐项选中的 Agent 配置。
 - 不把子任务已创建、进入等待或收到文本回复当成代码已验收。
 - 不用同模型、低能力模型或本地执行冒充目标 Agent。
 - 不在不支持的宿主上静默降级，也不泄漏环境变量值。
@@ -163,7 +179,11 @@ description: 当需要多 Agent 角色分工与研发阶段委派、跨机器复
 
 ~~~text
 host: 已确认宿主 / 平台 / 已验证传输
-scheme: 方案 ID / 角色与模型
+route: 路由 ID / capability evidence
+participants: Agent ID / role / model (only when runtime exposes it)
+scheme: 明确选择的 T3 专用方案 ID，或 none
+policyScope: current-request | selected-agent-configs
+persistenceTargets: 用户逐项选择的 Agent 配置目标或 []
 approval: 已确认的动作和范围
 handoff: 委派请求 ID 或明确的未派发原因
 changes: 文件清单与摘要
@@ -175,9 +195,9 @@ status: complete | waiting | blocked | failed
 
 ## 使用示例
 
-用户说：“请按 S-02 将当前修复拆给实现 Agent，计划文件已确认，允许只改 src/menu/ 并运行指定单测。”
+用户说：“请按 S-02 将当前修复交给实现 Agent，计划文件已确认，允许只改 src/menu/ 并运行指定单测。”
 
-正确响应先运行探测并展示宿主；核实宿主和本会话有可用委派通道后，展示 S-02 的 Plan/Exec/Verify 角色、模型与 level、src/menu/ 所有权和单测命令。若用户已手动切换当前线程模型，不要求改选方案；得到本次授权后仍通过 `delegate_task` 独立派发 Exec。完成后报告真实文件差异及单测输出；如果异步通知尚未到达，则报告 waiting，不声称完成。
+正确响应核验 T3 专用路由和当前委派能力，展示 S-02 的 Plan/Exec/Verify 角色、模型与 level、src/menu/ 所有权和单测命令；S-02 只因用户明确选中才可用，且执行命令需显式传入其完整 scheme ID。得到本次授权后按方案派发 Exec。完成后报告真实文件差异及单测输出；如果异步通知尚未到达，则报告 waiting，不声称完成。若用户希望把策略保存给 Agent，先逐项展示可写配置目标，默认不写入。
 
 ## 子 Skill 与资源索引
 

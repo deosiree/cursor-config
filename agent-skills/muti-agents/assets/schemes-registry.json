@@ -1,6 +1,45 @@
 {
-  "schemaVersion": "1.0.0",
-  "defaultSchemeId": "plan-exec-verify-current-to-luna",
+  "schemaVersion": "1.1.0",
+  "selectionPolicy": {
+    "defaultRouteId": null,
+    "defaultScope": "current-request",
+    "persistentAgentTargets": []
+  },
+  "routeModes": [
+    {
+      "id": "single-agent",
+      "name": "单 Agent",
+      "requiredCapabilities": [],
+      "capabilityMustBeVerifiedInCurrentSession": true
+    },
+    {
+      "id": "orchestrator",
+      "name": "原生 Orchestrator",
+      "requiredCapabilities": ["orchestrator"],
+      "capabilityMustBeVerifiedInCurrentSession": true
+    },
+    {
+      "id": "swarm",
+      "name": "原生 Swarm",
+      "requiredCapabilities": ["swarm"],
+      "capabilityMustBeVerifiedInCurrentSession": true,
+      "schedulingOwner": "runtime-swarm"
+    },
+    {
+      "id": "orchestrator-swarm",
+      "name": "Orchestrator + Swarm",
+      "requiredCapabilities": ["orchestrator", "swarm", "handoff"],
+      "capabilityMustBeVerifiedInCurrentSession": true,
+      "schedulingOwner": "runtime-swarm"
+    },
+    {
+      "id": "t3-scheme",
+      "name": "T3 专用 delegate 方案",
+      "requiredCapabilities": ["selected-scheme", "t3-delegate-transport"],
+      "capabilityMustBeVerifiedInCurrentSession": true,
+      "explicitSelectionRequired": true
+    }
+  ],
   "schemes": [
     {
       "code": "S-01",

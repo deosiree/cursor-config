@@ -14,6 +14,13 @@
     "reason": "宿主适配 Loop 属于研发协作 Skill 的能力演进。"
   },
   {
+    "id": "TR-POS-RUNTIME-ORCHESTRATION",
+    "polarity": "positive",
+    "prompt": "请核验当前会话的 Orchestrator 和 Swarm 能力，让我选择本次参与的 Agent 与角色；如果支持，还想逐项选择是否把策略保存到 Agent 配置。",
+    "expectedSkill": "muti-agents",
+    "reason": "研发任务明确需要运行时编排路由选择和逐 Agent 配置持久化。"
+  },
+  {
     "id": "TR-BOUNDARY-SINGLE-AGENT",
     "polarity": "boundary",
     "prompt": "当前 Agent 自己能完成这个小修复，不需要并行，也不需要独立审查。",

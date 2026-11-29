@@ -88,6 +88,9 @@ export function parseArgs(args) {
   if (!options.help && !options.listSchemes && !options.task) {
     throw new Error('--task 为必填参数');
   }
+  if (!options.help && !options.listSchemes && !options.scheme) {
+    throw new Error('必须显式选择 T3 专用方案并传入 --scheme <scheme-id>；不会自动选择默认方案');
+  }
   return options;
 }
 
@@ -122,7 +125,10 @@ function upsertOption(options, id, value) {
  * @returns {object} 委派请求负载
  */
 export function buildTaskPayload(options, registry = loadSchemeRegistry()) {
-  const schemeId = options.scheme || registry.defaultSchemeId;
+  if (!options.scheme) {
+    throw new Error('必须显式选择 T3 专用方案并传入 --scheme <scheme-id>；不会自动选择默认方案');
+  }
+  const schemeId = options.scheme;
   const scheme = registry.schemes.find((item) => item.id === schemeId);
   if (!scheme) throw new Error(`未找到委派方案: ${schemeId}`);
   const defaults = scheme.delegation;
@@ -265,8 +271,8 @@ export function dispatchRequest(payload, {
  */
 function helpText() {
   return [
-    '用法: node delegate-t3-task.mjs --task <文本> [选项]',
-    '选项: --plan --scheme --title --provider --model --reasoning-effort --service-tier',
+    '用法: node delegate-t3-task.mjs --scheme <scheme-id> --task <文本> [选项]',
+    '选项: --plan --title --provider --model --reasoning-effort --service-tier',
     '      --isolation --mode --role --interaction-mode --runtime-mode --client-request-id',
     '      --dry-run --list-schemes --help',
   ].join('\n');
