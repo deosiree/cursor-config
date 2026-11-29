@@ -4,7 +4,10 @@
     "prepare": "husky",
     "formrules:install-hook": "node vue-skills/表单校验-规则工厂formRules/scripts/install-cursor-pre-commit.js",
     "formrules:sync-samples": "node vue-skills/表单校验-规则工厂formRules/scripts/sync-samples.js",
-    "formrules:sync-from-repos": "node vue-skills/表单校验-规则工厂formRules/scripts/sync-from-repos.js"
+    "formrules:sync-from-repos": "node vue-skills/表单校验-规则工厂formRules/scripts/sync-from-repos.js",
+    "hygiene:check": "node scripts/pr-hygiene-check.mjs --base main --mode=strict",
+    "hygiene:warn": "node scripts/pr-hygiene-check.mjs --base main --mode=warn",
+    "test:hygiene": "node --test scripts/pr-hygiene-check.test.mjs"
   },
   "devDependencies": {
     "husky": "^9.1.7"
