@@ -1,0 +1,26 @@
+name: Axiomatic Design Full Scan
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  axiomatic-design-full-scan:
+    name: Axiomatic Design Full Scan Report (non-blocking findings)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run full-scan report
+        run: npm run axiomatic:report
