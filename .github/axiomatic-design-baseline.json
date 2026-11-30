@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "deprecated-phrase:agent-skills/迁移类vscode的扩展/intention-skills/一次性迁移/SKILL.md:已迁移:a8820bf39d2f#1",
+      "ruleId": "deprecated-phrase",
+      "file": "agent-skills/迁移类vscode的扩展/intention-skills/一次性迁移/SKILL.md",
+      "detail": "活跃 Skill 包含退役/迁移残留短语「已迁移」"
+    },
+    {
+      "id": "deprecated-phrase:common-skills/ssh-skills/SKILL.md:已迁移:62de1464c312#1",
+      "ruleId": "deprecated-phrase",
+      "file": "common-skills/ssh-skills/SKILL.md",
+      "detail": "活跃 Skill 包含退役/迁移残留短语「已迁移」"
+    },
+    {
+      "id": "deprecated-phrase:common-skills/ssh-skills/SKILL.md:已迁移:62de1464c312#2",
+      "ruleId": "deprecated-phrase",
+      "file": "common-skills/ssh-skills/SKILL.md",
+      "detail": "活跃 Skill 包含退役/迁移残留短语「已迁移」"
+    },
+    {
+      "id": "deprecated-phrase:common-skills/ssh-skills/feature-skills/ssh-k8s-浏览后端日志/SKILL.md:已迁移:bbd43543a248#1",
+      "ruleId": "deprecated-phrase",
+      "file": "common-skills/ssh-skills/feature-skills/ssh-k8s-浏览后端日志/SKILL.md",
+      "detail": "活跃 Skill 包含退役/迁移残留短语「已迁移」"
+    },
+    {
+      "id": "deprecated-phrase:test-skills/输出csv的测试用例/intention-skills/基于源码+口述生成/SKILL.md:已退役:6530528ea13f#1",
+      "ruleId": "deprecated-phrase",
+      "file": "test-skills/输出csv的测试用例/intention-skills/基于源码+口述生成/SKILL.md",
+      "detail": "活跃 Skill 包含退役/迁移残留短语「已退役」"
+    },
+    {
+      "id": "deprecated-phrase:test-skills/输出csv的测试用例/intention-skills/基于源码+口述生成/SKILL.md:已退役:fe4000ed0e28#1",
+      "ruleId": "deprecated-phrase",
+      "file": "test-skills/输出csv的测试用例/intention-skills/基于源码+口述生成/SKILL.md",
+      "detail": "活跃 Skill 包含退役/迁移残留短语「已退役」"
+    },
+    {
+      "id": "orphan-skill-shell:role-skills/elon-musk-skill",
+      "ruleId": "orphan-skill-shell",
+      "file": "role-skills/elon-musk-skill",
+      "detail": "目录「role-skills/elon-musk-skill」缺少活跃 SKILL.md，但仍保留 8 个 Git 跟踪文件（orphan shell）"
+    },
+    {
+      "id": "orphan-skill-shell:role-skills/feynman-skill",
+      "ruleId": "orphan-skill-shell",
+      "file": "role-skills/feynman-skill",
+      "detail": "目录「role-skills/feynman-skill」缺少活跃 SKILL.md，但仍保留 9 个 Git 跟踪文件（orphan shell）"
+    },
+    {
+      "id": "orphan-skill-shell:role-skills/karpathy-skill",
+      "ruleId": "orphan-skill-shell",
+      "file": "role-skills/karpathy-skill",
+      "detail": "目录「role-skills/karpathy-skill」缺少活跃 SKILL.md，但仍保留 9 个 Git 跟踪文件（orphan shell）"
+    },
+    {
+      "id": "orphan-skill-shell:role-skills/munger-skill",
+      "ruleId": "orphan-skill-shell",
+      "file": "role-skills/munger-skill",
+      "detail": "目录「role-skills/munger-skill」缺少活跃 SKILL.md，但仍保留 7 个 Git 跟踪文件（orphan shell）"
+    },
+    {
+      "id": "orphan-skill-shell:role-skills/steve-jobs-skill",
+      "ruleId": "orphan-skill-shell",
+      "file": "role-skills/steve-jobs-skill",
+      "detail": "目录「role-skills/steve-jobs-skill」缺少活跃 SKILL.md，但仍保留 11 个 Git 跟踪文件（orphan shell）"
+    },
+    {
+      "id": "orphan-skill-shell:test-skills/输出csv的测试用例/intention-skills/边开发边输出UI用例",
+      "ruleId": "orphan-skill-shell",
+      "file": "test-skills/输出csv的测试用例/intention-skills/边开发边输出UI用例",
+      "detail": "目录「test-skills/输出csv的测试用例/intention-skills/边开发边输出UI用例」缺少活跃 SKILL.md，但仍保留 3 个 Git 跟踪文件（orphan shell）"
+    }
+  ]
+}
