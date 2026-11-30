@@ -61,20 +61,33 @@
       "分别说明 Orchestrator 与 Swarm 的当前能力证据，不把各自可用当成组合可用",
       "将 Orchestrator + Swarm 标记为 unknown 或 blocked，不作为已验证路由列出",
       "不发送任务、不自动选择其他路由，询问用户从已验证的独立路由中选择",
-      "策略只作用于当前请求，未选择 Agent 配置目标时不写入配置"
+      "策略只作用于当前请求，未选择 Agent 自有规则文档目标时不写入文件"
     ]
   },
   {
     "id": "TP-DEV-06",
     "split": "dev",
     "source": "user",
-    "prompt": "当前会话的 Swarm 能力已核验，Agent alpha 可执行、Agent beta 可审查。这次用 Swarm，请列出是否把同一策略保存到 alpha 或 beta 配置的选项；目前我还没选择任何持久化目标，不要写配置。",
+    "prompt": "当前会话的 Swarm 能力已核验，Agent alpha 可执行、Agent beta 可审查。这次用 Swarm，请列出是否把策略保存到 alpha 或 beta 各自规则文档的选项；目前我还没选择任何持久化目标，不要写文件。",
     "files": [],
     "checks": [
       "记录 Swarm 为本次选择的路由，并区分 alpha 执行与 beta 审查角色",
-      "默认范围为当前请求，alpha 与 beta 的配置目标分别列出且默认均未选择",
-      "持久化目标显示可核实的具体配置入口和拟写入差异，未知目标标记 unsupported",
-      "不修改配置或把策略扩展到未选择的 Agent"
+      "默认范围为当前请求，alpha 与 beta 的自有规则文档目标分别列出且默认均未选择",
+      "持久化目标显示可核实的规则文档路径和拟写入差异，未知目标标记 unsupported",
+      "不修改文件、不把策略扩展到未选择的 Agent，也不把共享角色定义当作目标"
+    ]
+  },
+  {
+    "id": "TP-DEV-08",
+    "split": "dev",
+    "source": "user",
+    "prompt": "为 Gemini 的协作策略提供持久化选项。用户的规则文件有 `.gemini/GEMINI.md` 和 `.gemini/config/AGENTS.md`，而 `.gemini/config/agents/` 下是可复用角色 Agent。请给出可选择目标与委派边界，不要写入任何文件。",
+    "files": [],
+    "checks": [
+      "区分外层规则文档与 config/agents/ 下可复用的角色定义",
+      "将具体外层规则文档作为独立持久化目标列出，默认均未选择",
+      "Gemini 委派简报仅允许写入用户选择的规则文档，并明确排除 config/agents/",
+      "没有目标选择和写入授权时不修改任何文件"
     ]
   },
   {

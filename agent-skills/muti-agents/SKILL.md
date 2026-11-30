@@ -37,7 +37,7 @@ description: 当需要多个 Agent 或运行时编排器按角色协作、执行
 | constraints | 是 | 文件所有权、禁止操作、环境和凭据边界 |
 | acceptance | 是 | 测试、静态检查和需要回报的证据 |
 | approval | 是 | 是否授权本次外部协作及其具体范围 |
-| persistenceTargets | 否 | 若用户选择持久化，逐 Agent 列出已核实的配置目标；默认空集，只对当前请求生效 |
+| persistenceTargets | 否 | 若用户选择持久化，逐 Agent 列出该 Agent 自有的外层规则文档；默认空集，共享、可复用的角色定义不作为策略写入目标 |
 
 不要把密钥、令牌、个人路径或不相关对话放进委派简报。探测结果只能包含信号是否存在，不得输出环境变量原值。
 
@@ -125,13 +125,13 @@ description: 当需要多个 Agent 或运行时编排器按角色协作、执行
 
 只有用户明确选择 T3 专用 delegate 时才展示 `schemes-registry.json` 中的 S-01/S-02 及其固定 provider/model 参数。它们是显式 T3 方案，不是默认路由或 Swarm 回退；必须传入明确选择的 scheme ID，不能从注册表或脚本推导默认方案。
 
-路由策略默认只作用于本次请求。HITL-1 另列可持久化的 Agent 配置目标，每个目标显示 Agent、角色、配置文件/设置入口、当前值和拟写入差异；用户可逐项选择零个或多个目标，默认全部关闭。无法核实配置目标或写入方式时标记 `unsupported`，不得猜路径、顺带修改用户级配置或把当前请求选择自动保存。
+路由策略默认只作用于本次请求。HITL-1 另列可持久化的 Agent 自有外层规则文档，每个目标显示 Agent、角色、准确路径、当前值和拟写入差异；用户可逐项选择零个或多个目标，默认全部关闭。共享、可复用的角色 Agent 定义（例如 `config/agents/` 下的文件）不属于策略持久化目标。Gemini 委派任务必须将用户选中的外层规则文档列入允许写入路径，并明确禁止修改 `config/agents/` 下的角色定义。无法核实目标或写入方式时标记 `unsupported`，不得猜路径或把当前请求选择自动保存。
 
 ### 4. 按所选路由确认、执行与验收
 
-展示最终简报：所选路由、逐 Agent 参与角色、能力证据、计划、写入范围、禁止事项、验收标准，以及逐项选择的配置持久化目标（未选择时明确写 `当前请求`）与风险。🔴 CHECKPOINT 等待对本次外部协作及所选配置写入的明确授权。
+展示最终简报：所选路由、逐 Agent 参与角色、能力证据、计划、写入范围、禁止事项、验收标准，以及逐项选择的外层规则文档目标（未选择时明确写 `当前请求`）与风险。🔴 CHECKPOINT 等待对本次外部协作及所选规则文档写入的明确授权。
 
-选择原生 Orchestrator 时遵循会话已配置并由用户选择的 Planner/Executor/Verifier，不转换为 Codex delegate_task。选择 Swarm 时提交任务目标、依赖、写集、环境约束和用户并发上限，让运行时决定 Worker 拆分和执行拓扑。组合模式按“Orchestrator 计划与约束 → Swarm Worker 执行 → Orchestrator Verifier 核验”交接，且只使用已验证的内置连接。只有用户显式选了 T3 专用方案时，才调用对应 delegate_task 或已核验 ACP 适配路径。只有明确选择并授权的配置目标可以持久写入。
+选择原生 Orchestrator 时遵循会话已配置并由用户选择的 Planner/Executor/Verifier，不转换为 Codex delegate_task。选择 Swarm 时提交任务目标、依赖、写集、环境约束和用户并发上限，让运行时决定 Worker 拆分和执行拓扑。组合模式按“Orchestrator 计划与约束 → Swarm Worker 执行 → Orchestrator Verifier 核验”交接，且只使用已验证的内置连接。只有用户显式选了 T3 专用方案时，才调用对应 delegate_task 或已核验 ACP 适配路径。只有明确选择并授权的 Agent 自有规则文档可以持久写入。
 
 收到完成通知后由 Coordinator 核对文件清单、差异、测试和静态检查并按证据汇报；标准流程无需重复通读所有子 Skill，T3 专用委派按需下钻 [T3 Code 分模型委派](feature-skills/执行-T3Code分模型委派/SKILL.md)。
 
@@ -141,7 +141,7 @@ description: 当需要多个 Agent 或运行时编排器按角色协作、执行
 |---|---|---|---|
 | identify | 探测结果已展示且人类确认宿主 | capability | 信息未知时留在本状态 |
 | capability | 所需原生路由和参与 Agent 有当前会话能力证据 | choose | 未知或不支持时阻塞并给出能力证据；仅 T3 adapter 缺失时转适配 Loop |
-| choose | 用户选择路由、参与 Agent/角色及可选配置目标 | checkpoint | 新 T3 方案需求转方案沉淀；未选持久目标即只作用于本次请求 |
+| choose | 用户选择路由、参与 Agent/角色及可选外层规则文档目标 | checkpoint | 新 T3 方案需求转方案沉淀；未选持久目标即只作用于本次请求 |
 | checkpoint | 授权范围覆盖当前委派 | dispatch-and-review | 无授权则停止，不发送请求 |
 
 ## 🔴 CHECKPOINT · 人工门禁
@@ -160,7 +160,7 @@ description: 当需要多个 Agent 或运行时编排器按角色协作、执行
 - 不把“注册表里有宿主”当成当前会话已具备执行工具。
 - 不预设 Orchestrator 与 Swarm 组合可用；逐次核验交接能力。
 - 不由 Planner 固定 Swarm 的任务拆分、串并行拓扑或 Worker 数。
-- 不把请求路由或角色写入未被用户逐项选中的 Agent 配置。
+- 不把请求路由或角色写入未被用户逐项选中的 Agent 自有规则文档或共享角色定义。
 - 不把子任务已创建、进入等待或收到文本回复当成代码已验收。
 - 不用同模型、低能力模型或本地执行冒充目标 Agent。
 - 不在不支持的宿主上静默降级，也不泄漏环境变量值。
@@ -182,8 +182,8 @@ host: 已确认宿主 / 平台 / 已验证传输
 route: 路由 ID / capability evidence
 participants: Agent ID / role / model (only when runtime exposes it)
 scheme: 明确选择的 T3 专用方案 ID，或 none
-policyScope: current-request | selected-agent-configs
-persistenceTargets: 用户逐项选择的 Agent 配置目标或 []
+policyScope: current-request | selected-agent-rule-documents
+persistenceTargets: 用户逐项选择的 Agent 自有外层规则文档或 []
 approval: 已确认的动作和范围
 handoff: 委派请求 ID 或明确的未派发原因
 changes: 文件清单与摘要
@@ -197,7 +197,7 @@ status: complete | waiting | blocked | failed
 
 用户说：“请按 S-02 将当前修复交给实现 Agent，计划文件已确认，允许只改 src/menu/ 并运行指定单测。”
 
-正确响应核验 T3 专用路由和当前委派能力，展示 S-02 的 Plan/Exec/Verify 角色、模型与 level、src/menu/ 所有权和单测命令；S-02 只因用户明确选中才可用，且执行命令需显式传入其完整 scheme ID。得到本次授权后按方案派发 Exec。完成后报告真实文件差异及单测输出；如果异步通知尚未到达，则报告 waiting，不声称完成。若用户希望把策略保存给 Agent，先逐项展示可写配置目标，默认不写入。
+正确响应核验 T3 专用路由和当前委派能力，展示 S-02 的 Plan/Exec/Verify 角色、模型与 level、src/menu/ 所有权和单测命令；S-02 只因用户明确选中才可用，且执行命令需显式传入其完整 scheme ID。得到本次授权后按方案派发 Exec。完成后报告真实文件差异及单测输出；如果异步通知尚未到达，则报告 waiting，不声称完成。若用户希望持久保存策略，先逐项展示参与 Agent 自有的外层规则文档，默认不写入共享角色定义。
 
 ## 子 Skill 与资源索引
 

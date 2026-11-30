@@ -62,7 +62,7 @@ Coordinator 将以下三条作为依赖、写集和互斥约束提供给 Swarm�
 - Orchestrator 与 Swarm 的组合必须有当前运行时实际交接能力的证据；分别能启动 Orchestrator 和 Swarm 不足以证明二者可以组合。
 - 组合路由选定后，Orchestrator Planner/Executor 将计划、依赖、写集和安全约束交给 Swarm；Swarm 自行决定任务拆分和 Worker 调度并返回产物；已选 Verifier 核对结果。
 - 运行时未提供能力或交接证据时，不推断支持；若用户已经选择该路由，标记 `blocked/not-run` 并请用户选择已核实的独立路由。
-- 策略默认只作用于当前请求。若要写入 Agent 配置，必须在 HITL-1 逐项展示可写目标，由用户逐项选择，默认全部关闭。
+- 策略默认只作用于当前请求。若要持久写入 Agent 规则，必须在 HITL-1 逐项展示参与 Agent 自有的外层规则文档，由用户逐项选择，默认全部关闭；共享、可复用的角色 Agent 定义不作为策略写入目标。
 
 ### 5.2 Swarm 拥有任务拆分和执行拓扑
 

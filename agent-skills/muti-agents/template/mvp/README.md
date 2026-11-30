@@ -18,7 +18,7 @@
 
 ## 示例
 
-`delegation-brief.md` 记录本次选择的 Swarm、每个参与 Agent 的角色、写集和验收；`agent-check-record.md` 记录能力证据、逐 Agent 配置持久化选择（默认关闭），再把两份内容作为本次人工确认预览。
+`delegation-brief.md` 记录本次选择的 Swarm、每个参与 Agent 的角色、写集和验收；`agent-check-record.md` 记录能力证据、逐 Agent 自有外层规则文档持久化选择（默认关闭，不含可复用角色定义），再把两份内容作为本次人工确认预览。
 
 模板：
 
