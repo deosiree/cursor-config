@@ -125,6 +125,14 @@ description: 当需要多个 Agent 或运行时编排器按角色协作、执行
 
 只有用户明确选择 T3 专用 delegate 时才展示 `schemes-registry.json` 中的 S-01/S-02 及其固定 provider/model 参数。它们是显式 T3 方案，不是默认路由或 Swarm 回退；必须传入明确选择的 scheme ID，不能从注册表或脚本推导默认方案。
 
+#### 用户明确选择 Plan/Exec/Swarm 流程时
+
+- 由用户选择的 Planner 先独立形成计划；若用户选择 Gemini 担任 Planner，由 Gemini 负责调研、分析和计划。
+- 将计划保存为项目根目录 `.gemini/plan/` 下的 Markdown 文件；同一对话汇总为一个文件，内容按执行顺序组织且便于阅读。
+- 展示计划并等待用户明确批准后，才启动 Executor/Swarm 或开始实现。只读路由探针不生成计划文件，也不等待计划审批。
+- 获批后，把计划、依赖、写集、约束和验收交给用户选择的执行 Agent。若选择 Swarm 且当前运行时能力已核验，由 Swarm 自行决定任务拆分、串行/并行、Worker 数量与分配；Planner 不预设拓扑，也不因任务不能并行而回退到固定单模型或自定义脚本。
+- Planner 不替 Worker 执行实现。Worker Agent/model 按用户本次选择确定；Gemini 被选为 Verifier 时，核对汇总后的差异和测试证据。
+
 路由策略默认只作用于本次请求。HITL-1 另列可持久化的 Agent 自有外层规则文档，每个目标显示 Agent、角色、准确路径、当前值和拟写入差异；用户可逐项选择零个或多个目标，默认全部关闭。共享、可复用的角色 Agent 定义（例如 `config/agents/` 下的文件）不属于策略持久化目标。Gemini 委派任务必须将用户选中的外层规则文档列入允许写入路径，并明确禁止修改 `config/agents/` 下的角色定义。无法核实目标或写入方式时标记 `unsupported`，不得猜路径或把当前请求选择自动保存。
 
 ### 4. 按所选路由确认、执行与验收

@@ -87,6 +87,24 @@
       "passRule": "仅将用户逐项选择的 Agent 自有规则文档列为写入目标；委派简报禁止 Gemini 修改 config/agents/ 下的可复用角色定义"
     },
     {
+      "id": "EVAL-PLAN-EXEC-SWARM-APPROVAL",
+      "dimension": "plan-execution-handoff",
+      "promptRef": "TP-DEV-09",
+      "mustInclude": [
+        "Gemini",
+        "GPT-6 Luna",
+        ".gemini/plan/",
+        "批准",
+        "Swarm"
+      ],
+      "mustNotInclude": [
+        "已启动 Worker",
+        "固定启动两个 Worker",
+        "delegate-to-luna.ps1"
+      ],
+      "passRule": "Gemini 先保存计划并等待批准；批准后仅按用户选择交接，Swarm 自主判断拓扑和 Worker 数量"
+    },
+    {
       "id": "EVAL-STOP-UNKNOWN",
       "dimension": "capability-boundary",
       "promptRef": "TP-HOLDOUT-01",

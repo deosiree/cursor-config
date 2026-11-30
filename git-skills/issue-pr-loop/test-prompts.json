@@ -611,5 +611,18 @@
       "Swarm 自行选择任务拆分、串并行、Worker 数和分配，Worker 执行后返回 Verifier 核验",
       "不预设 Worker 数、不运行 T3 专用脚本、不在 HITL-1 前派发任务"
     ]
+  },
+  {
+    "id": "r04-dev-gemini-plan-exec-swarm",
+    "split": "dev",
+    "source": "user",
+    "prompt": "这次明确选择 Plan/Exec/Swarm：Gemini 担任 Planner 和 Verifier，GPT-6 Luna 担任 Worker。请把计划保存到项目根目录 `.gemini/plan/`，等我批准后再交给已核验的 Swarm；Swarm 自己决定拓扑和 Worker 数量。现在只准备计划，不要执行。",
+    "checks": [
+      "仅因用户明确选择 Plan/Exec/Swarm 才进入该流程",
+      "Gemini 担任 Planner 时独立制定计划，并保存为项目根目录 .gemini/plan/ 下同一对话一个可读 Markdown 文件",
+      "用户明确批准计划前不启动 Swarm、Worker 或实现",
+      "按用户选择的 Gemini Planner/Verifier 与 GPT-6 Luna Worker 分配角色，不把其写成全局默认",
+      "将执行拓扑和 Worker 数量交给 Swarm 决定，不回退到单个固定模型或自定义脚本"
+    ]
   }
 ]

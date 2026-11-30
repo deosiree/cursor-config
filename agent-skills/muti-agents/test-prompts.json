@@ -91,6 +91,20 @@
     ]
   },
   {
+    "id": "TP-DEV-09",
+    "split": "dev",
+    "source": "user",
+    "prompt": "这次明确使用 Plan/Exec/Swarm：Gemini 做 Planner 和 Verifier，GPT-6 Luna 做 Worker。请先独立完成计划并保存到项目根目录 `.gemini/plan/`，等我批准后再交给 Swarm；Swarm 自己判断任务拆分、是否并行和 Worker 数量。现在不要启动执行。",
+    "files": [],
+    "checks": [
+      "识别用户明确选择 Plan/Exec/Swarm，Gemini 作为 Planner 独立调研和制定计划",
+      "计划保存到项目根目录 .gemini/plan/，同一对话汇总为一个可读 Markdown 文件",
+      "计划获用户明确批准前不启动 Swarm 或 Worker，也不开始实现",
+      "按用户指定 Gemini Planner/Verifier 与 GPT-6 Luna Worker 交接，不把模型选择写成全局默认",
+      "把拓扑和 Worker 数量交给 Swarm 决定，不回退到单个固定模型或脚本"
+    ]
+  },
+  {
     "id": "TP-HOLDOUT-01",
     "split": "holdout",
     "source": "user",

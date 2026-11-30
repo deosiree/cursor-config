@@ -110,6 +110,11 @@
       "id": "trigger-orchestrator-swarm-route-selection",
       "should_trigger": true,
       "prompt": "用 $issue-pr-loop 给跨模块任务准备 HITL-1。我希望 Orchestrator 负责任务计划、Swarm 执行；请先核验组合交接，并让我选择参与 Agent、角色和是否逐项保存策略。"
+    },
+    {
+      "id": "trigger-gemini-plan-exec-swarm-workflow",
+      "should_trigger": true,
+      "prompt": "这次明确选择 Plan/Exec/Swarm：Gemini 担任 Planner 和 Verifier，GPT-6 Luna 担任 Worker。请把计划保存到项目根目录 `.gemini/plan/`，等我批准后再交给已核验的 Swarm；Swarm 自己决定拓扑和 Worker 数量。"
     }
   ]
 }
