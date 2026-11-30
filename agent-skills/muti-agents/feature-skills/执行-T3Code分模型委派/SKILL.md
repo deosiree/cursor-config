@@ -18,7 +18,7 @@ description: 当用户明确选择 T3 Code 专用 scheme ID 并授权当前任�
 
 ## 执行流程
 
-1. 查阅 [T3 委派协议](../../references/t3-code-delegation-protocol.md)，调用当前会话可用的 orchestrator_capabilities 并核实参数选项。
+1. 查阅 [T3 委派协议](../../references/t3-code-delegation-protocol.md) 和 [T3 方案编写指南](../../references/t3-scheme-authoring-guide.md)，调用当前会话可用的 orchestrator_capabilities 并核实参数选项。
 2. 优先使用当前宿主直接提供的 delegate_task；若原生工具不可用，只有在用户明确选择了 T3 专用方案、能力检查确认 ACP 通道且环境满足脚本前提时，才运行 [跨平台委派脚本](../../scripts/delegate-t3-task.mjs) 或 [PowerShell 兼容脚本](../../scripts/delegate-to-luna.ps1)。这些脚本不作为原生 Orchestrator 或 Swarm 的回退。
 3. 将任务、目标 provider/model、role、interactionMode、isolation、mode 和选项与方案一致；调用前核对计划与授权范围。`sameModelPolicy: always-delegate` 要求即使当前线程模型等于 Exec 目标模型，也通过 `delegate_task` 派发独立子线程；目标模型不可用时按 `forbidSilentDowngrade` 停止，不切换其他模型或本地执行。
 4. 若选 mode: async，等待宿主完成通知，不轮询 task_status。记录请求 ID，不将启动成功当成完成。

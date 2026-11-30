@@ -48,4 +48,4 @@ openQuestions: 尚缺字段
 
 ## 路由
 
-- 选择 T3 专用适配路径后：[执行 T3 Code 分模型委派](../../feature-skills/执行-T3Code分模型委派/SKILL.md)
+- 所选路由需要平台适配时，进入该路由对应的适配器流程。

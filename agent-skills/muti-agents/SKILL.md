@@ -175,7 +175,7 @@ description: 当需要多个 Agent 或运行时编排器按角色协作、执行
 
 每次方案运行后，按证据检查输入是否足够、路由是否准确、交接是否完整、验收是否可重复。发现问题时先确定属于描述、能力登记、方案、脚本还是测试资产，再只修改所属层并补一个可客观核对的回归案例。任何新增能力先走人工门禁；不可用“增加更多兜底”掩盖未验证通道。
 
-扩展当前平台路由时遵循该平台的适配规范和适配流程；只有用户选择 T3 适配路径时，才参考 [T3 方案编写指南](references/scheme-authoring-guide.md) 与 [新方案沉淀](feature-skills/沉淀-新协作方案/SKILL.md)。
+扩展当前平台路由时遵循该平台的适配规范和适配流程；新增通用协作方案时参考[方案沉淀流程](feature-skills/沉淀-新协作方案/SKILL.md)。平台专属配置和参数只在对应适配器文档中定义。
 
 ## 输出契约
 
@@ -207,8 +207,8 @@ status: complete | waiting | blocked | failed
 
 - 判断宿主：[识别当前 Agent 与适配决策](intention-skills/识别-当前Agent与适配决策/SKILL.md)
 - 选择方案：[选择多 Agent 协作方案](intention-skills/选择-多Agent协作方案/SKILL.md)
-- 执行与演进：[T3 Code 分模型委派](feature-skills/执行-T3Code分模型委派/SKILL.md)、[扩展新 Agent](feature-skills/扩展-新Agent适配Loop/SKILL.md)、[沉淀新方案](feature-skills/沉淀-新协作方案/SKILL.md)
+- 执行与演进：按当前会话选择的路由调用其可用交接能力；平台专属实现只在对应适配器中维护。[T3 Code 专用委派适配](feature-skills/执行-T3Code分模型委派/SKILL.md)、[扩展新 Agent](feature-skills/扩展-新Agent适配Loop/SKILL.md)、[沉淀新方案](feature-skills/沉淀-新协作方案/SKILL.md)
 - 操作清单：[阶段交接与门禁清单](assets/阶段交接与门禁清单.md)
-- 协议参考：[T3 委派协议](references/t3-code-delegation-protocol.md)、[适配器规范](references/agent-adapter-spec.md)、[方案编写指南](references/scheme-authoring-guide.md)
-- 模板与样本：[MVP 简报](template/mvp/README.md)、[运行样本](template/snapshot/README.md)
+- 协议参考：[适配器规范](references/agent-adapter-spec.md)、[方案沉淀约定](feature-skills/沉淀-新协作方案/SKILL.md)、[T3 委派协议](references/t3-code-delegation-protocol.md)、[T3 方案编写指南](references/t3-scheme-authoring-guide.md)
+- 通用模板：[MVP 简报](template/mvp/README.md)
 - 评估资产：[评估定义](evals/evals.json)、[测试提示](test-prompts.json)、[触发测试](trigger-tests.json)

@@ -14,10 +14,10 @@
 
 ## 边界
 
-T3 专用方案须经批准后写入本机忽略的 `assets/schemes-registry.json`；该缓存不提交到仓库，通用路由选择不读取它。批处理 HTTP API 并发由兄弟 [多模型并发调度](../../../多模型并发调度/SKILL.md) 负责。
+通用方案只定义角色、阶段、依赖和交接契约。平台配置、脚本参数及持久化位置由所选适配器负责；本节点不假设注册表或缓存路径。批处理 HTTP API 并发由兄弟 [多模型并发调度](../../../多模型并发调度/SKILL.md) 负责。
 
 ## 示例
 
 新增模型备用链路时，先定义触发切换和授权边界；若备用模型能力尚未验证，就保留为提案，不列为可用路由。
 
-入口：[SKILL.md](SKILL.md)，字段规则：[方案编写指南](../../references/scheme-authoring-guide.md)。
+入口：[SKILL.md](SKILL.md)，字段规则：[方案编写约定](../../references/scheme-authoring-guide.md)。
