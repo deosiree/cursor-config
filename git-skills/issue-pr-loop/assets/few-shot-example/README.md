@@ -27,4 +27,4 @@
 - [[git-skills/issue-pr-loop/assets/few-shot-example/pr/外部仓库-英文.md]]：外部仓库明确要求英文时，保留其模板结构并使用英文。
 - [[git-skills/issue-pr-loop/assets/few-shot-example/pr/通用信息与TranslationTool-DCM结合.md]]：将 GitHub PR 的通用审阅信息映射进用户提供的 DCM 本地章节；展示合并前不填写未来的合并事实。
 
-PR 正文必须以平台支持的 closing reference 指向对应 Issue（GitHub 同仓库通常用 `Closes #<issue-number>`）；只有本会话用户在 HITL-2 明确批准该 PR 后才可正常合并，且不得绕过平台审查、检查或分支保护。合并后读回 PR 与 Issue 状态；非默认目标分支或平台不保证自动关闭时，需显式收口并复核 Issue 为 `closed`；关闭受阻时如实标记待处理。合并受阻时不关闭 Issue。PR 的目的、改动内容、验证、未运行检查和风险按需组织；未运行的检查写 `not-run`，不得把假设或样例结果写成通过。
+PR 必须在正文使用平台支持的 closing reference 指向对应 Issue（GitHub 同仓库通常用 `Closes #<issue-number>`），不能只写一般“关联”文字。只有本会话用户在 HITL-2 明确放行当前 PR，且平台 required review/check 与 branch protection 均满足时才按正常流程合并。合并后读回 PR 的 merged 状态与 merge SHA，并读回关联 Issue 为 `closed`；若自动关闭未生效且已获授权，显式关闭后再次读回。关闭受阻时如实报告待处理；PR 合并失败或受阻时不关闭 Issue。未运行的检查写 `not-run`，不得把假设或样例结果写成通过。

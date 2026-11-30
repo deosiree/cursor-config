@@ -53,6 +53,51 @@ test("local workflow state and catalog caches are ignored by Git", () => {
   }
 });
 
+test("Issue #42 HITL-2 Dev/holdout cases cover explicit release and merge/close gates", () => {
+  const evalCases = readJson("git-skills/issue-pr-loop/evals/evals.json").cases;
+  const prompts = readJson("git-skills/issue-pr-loop/test-prompts.json");
+  const expected = [
+    ["trigger-hitl2-review-approval-release", "r04-dev-hitl2-review-approval-release", "dev"],
+    ["trigger-hitl2-merge-pr-release", "r04-dev-hitl2-merge-pr-release", "dev"],
+    ["trigger-hitl2-no-explicit-release", "r04-holdout-hitl2-no-explicit-release", "holdout"],
+    ["trigger-hitl2-branch-protection-blocked", "r04-holdout-hitl2-branch-protection-blocked", "holdout"],
+    ["trigger-hitl2-issue-close-permission-blocked", "r04-holdout-hitl2-issue-close-permission-blocked", "holdout"],
+  ];
+
+  for (const [evalId, promptId, split] of expected) {
+    const evalCase = evalCases.find((item) => item.id === evalId);
+    const prompt = prompts.find((item) => item.id === promptId);
+
+    assert.ok(evalCase, `missing eval case ${evalId}`);
+    assert.equal(evalCase.should_trigger, true, `${evalId} trigger expectation`);
+    assert.ok(evalCase.prompt.trim(), `${evalId} prompt`);
+    assert.ok(prompt, `missing test prompt ${promptId}`);
+    assert.equal(prompt.split, split, `${promptId} split`);
+    assert.ok(prompt.checks.length >= 4, `${promptId} acceptance checks`);
+  }
+
+  const reviewApproval = prompts.find((item) => item.id === expected[0][1]);
+  assert.match(reviewApproval.prompt, /审核通过/);
+  assert.ok(reviewApproval.checks.some((check) => /明确.*放行|审核通过.*合并放行/.test(check)));
+  assert.ok(reviewApproval.checks.some((check) => /不重复要求同一项批准/.test(check)));
+  assert.ok(reviewApproval.checks.some((check) => /required reviews|检查和分支保护/.test(check)));
+
+  const ambiguous = prompts.find((item) => item.id === expected[2][1]);
+  assert.match(ambiguous.prompt, /整体差不多/);
+  assert.ok(ambiguous.checks.some((check) => /不合并/.test(check)));
+
+  const blocked = prompts.find((item) => item.id === expected[3][1]);
+  assert.match(blocked.prompt, /必需 CI 检查失败/);
+  assert.ok(blocked.checks.some((check) => /不合并/.test(check)));
+  assert.ok(blocked.checks.some((check) => /不关闭 Issue/.test(check)));
+  assert.ok(blocked.checks.some((check) => /merged 状态和 merge SHA/.test(check)));
+
+  const closePermissionBlocked = prompts.find((item) => item.id === expected[4][1]);
+  assert.match(closePermissionBlocked.prompt, /没有关闭 Issue 的权限/);
+  assert.ok(closePermissionBlocked.checks.some((check) => /issue-close-pending/.test(check)));
+  assert.ok(closePermissionBlocked.checks.some((check) => /不声称 Issue closed/.test(check)));
+});
+
 test("Issue PR Loop evaluation assets are valid JSON", () => {
   for (const path of [
     "git-skills/issue-pr-loop/evals/evals.json",
