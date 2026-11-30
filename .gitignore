@@ -31,3 +31,6 @@ commit-workflow-artifacts/
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 本机 T3 多 Agent 方案运行缓存
+/agent-skills/muti-agents/assets/schemes-registry.json

@@ -20,4 +20,4 @@
 
 按 S-01 委派 src/menu/ 实现任务，复核其差异并复跑 npm test -- src/menu。通过才报告完成；失败或仍等待时如实记录。
 
-入口：[SKILL.md](SKILL.md)，协议：[T3 委派协议](../../references/t3-code-delegation-protocol.md)。
+入口：[SKILL.md](SKILL.md)，协议：[T3 委派协议](../../references/t3-code-delegation-protocol.md)、[T3 方案编写指南](../../references/t3-scheme-authoring-guide.md)，样例：[运行快照](../../template/snapshot/README.md)。

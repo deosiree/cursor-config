@@ -39,7 +39,11 @@ const VALUE_FLAGS = new Map([
  * @returns {object} 方案注册表
  */
 export function loadSchemeRegistry(registryDir = DEFAULT_REGISTRY_DIR) {
-  return JSON.parse(readFileSync(resolve(registryDir, 'schemes-registry.json'), 'utf8'));
+  const registryPath = resolve(registryDir, 'schemes-registry.json');
+  if (!existsSync(registryPath)) {
+    throw new Error('缺少本机 schemes-registry.json 缓存；请先配置 T3 方案，或使用 --registry-dir 指定目录');
+  }
+  return JSON.parse(readFileSync(registryPath, 'utf8'));
 }
 
 /**
@@ -61,7 +65,7 @@ function validateEnum(name, value) {
  * @returns {object} 已解析选项
  */
 export function parseArgs(args) {
-  const options = { dryRun: false, listSchemes: false, help: false };
+  const options = { dryRun: false, listSchemes: false, help: false, registryDir: DEFAULT_REGISTRY_DIR };
   for (let index = 0; index < args.length; index += 1) {
     const arg = args[index];
     if (arg === '--dry-run') {
@@ -76,6 +80,15 @@ export function parseArgs(args) {
       options.help = true;
       continue;
     }
+    if (arg === '--registry-dir') {
+      const value = args[index + 1];
+      if (value === undefined || value.startsWith('--') || value.trim().length === 0) {
+        throw new Error('缺少 --registry-dir 的目录参数');
+      }
+      options.registryDir = resolve(value);
+      index += 1;
+      continue;
+    }
     const property = VALUE_FLAGS.get(arg);
     if (!property) throw new Error(`未知参数: ${arg}`);
     const value = args[index + 1];
@@ -87,6 +100,9 @@ export function parseArgs(args) {
   }
   if (!options.help && !options.listSchemes && !options.task) {
     throw new Error('--task 为必填参数');
+  }
+  if (!options.help && !options.listSchemes && !options.scheme) {
+    throw new Error('此 T3 适配器需要 --scheme <scheme-id>；不会自动选择方案');
   }
   return options;
 }
@@ -122,7 +138,10 @@ function upsertOption(options, id, value) {
  * @returns {object} 委派请求负载
  */
 export function buildTaskPayload(options, registry = loadSchemeRegistry()) {
-  const schemeId = options.scheme || registry.defaultSchemeId;
+  if (!options.scheme) {
+    throw new Error('此 T3 适配器需要 --scheme <scheme-id>；不会自动选择方案');
+  }
+  const schemeId = options.scheme;
   const scheme = registry.schemes.find((item) => item.id === schemeId);
   if (!scheme) throw new Error(`未找到委派方案: ${schemeId}`);
   const defaults = scheme.delegation;
@@ -265,10 +284,10 @@ export function dispatchRequest(payload, {
  */
 function helpText() {
   return [
-    '用法: node delegate-t3-task.mjs --task <文本> [选项]',
-    '选项: --plan --scheme --title --provider --model --reasoning-effort --service-tier',
+    '用法: node delegate-t3-task.mjs --scheme <scheme-id> --task <文本> [选项]',
+    '选项: --plan --title --provider --model --reasoning-effort --service-tier',
     '      --isolation --mode --role --interaction-mode --runtime-mode --client-request-id',
-    '      --dry-run --list-schemes --help',
+    '      --registry-dir --dry-run --list-schemes --help',
   ].join('\n');
 }
 
@@ -284,7 +303,7 @@ export function runCli(args) {
       process.stdout.write(`${helpText()}\n`);
       return 0;
     }
-    const registry = loadSchemeRegistry();
+    const registry = loadSchemeRegistry(options.registryDir);
     if (options.listSchemes) {
       const schemes = registry.schemes.map(({ code, id, name, summary }) => ({ code, id, name, summary }));
       process.stdout.write(`${JSON.stringify(schemes, null, 2)}\n`);

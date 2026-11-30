@@ -22,3 +22,5 @@ jobs:
           node-version: 22
       - name: Run Spec Kit integration and Issue PR Loop metadata tests
         run: node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs
+      - name: Check generic multi-agent routing boundary
+        run: node --test agent-skills/muti-agents/scripts/generic-routing-boundary.test.mjs

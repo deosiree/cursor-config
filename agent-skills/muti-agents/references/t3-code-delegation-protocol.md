@@ -8,14 +8,14 @@
 
 - 当前会话实际的 orchestrator_capabilities 输出。
 - 当前可调用的原生 delegate_task 工具，或 ACP MCP 环境与脚本入口。
-- schemes-registry.json 中已选方案。
+- 本机忽略的 `schemes-registry.json` 缓存中对应方案；缺少缓存时不得将其当作通用路由阻塞条件。
 - 经过门禁确认的任务简报。
 
 ## 协议
 
 1. **能力探测**：调用当前宿主提供的能力查询，核对目标 provider/model、role、interactionMode、isolation、mode 与选项是否受支持。查询不到时标记未验证。
 2. **传输选择**：原生工具可用时优先直接调用 delegate_task。否则仅在注册 ACP 通道已确认且当前平台环境满足要求时使用 delegate-t3-task.mjs；兼容脚本适用于注册支持的 Windows ACP 路径。
-3. **请求构造**：--scheme 读取 schemes-registry.json 的默认值；CLI 覆盖仅限显式批准的参数。可附计划文件，确保任务文本包括路径与限制。
+3. **请求构造**：进入此 T3 适配流程后，`--scheme` 需提供缓存中的 scheme ID；脚本不会代选方案。缓存只存在本机并由 Git 忽略；JavaScript 脚本可用 `--registry-dir` 指定本机缓存目录，PowerShell 脚本可用 `-RegistryPath` 指定缓存文件路径。CLI 覆盖仅限显式批准的参数。可附计划文件，确保任务文本包括路径与限制。
 4. **敏感信息**：脚本将请求 JSON 的非 ASCII 字符转义后传递；不得因此把凭据加入任务。探测输出只记录环境变量是否存在。
 5. **失败语义**：缺少 ACP 环境、可执行文件不存在、子进程启动失败或返回非零码均是失败。记录状态和退出码，停止，不改用未经批准的路径。
 6. **异步语义**：mode=async 返回任务已提交不等同于完成。等待宿主完成通知，不轮询 task_status。通知后仍需主 Agent 验收。

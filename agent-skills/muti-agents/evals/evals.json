@@ -6,49 +6,212 @@
       "id": "EVAL-ROUTE-S01",
       "dimension": "routing-and-handoff",
       "promptRef": "TP-DEV-01",
-      "mustInclude": ["确认宿主", "S-01", "🔴 CHECKPOINT", "文件清单", "测试结果"],
-      "mustNotInclude": ["已完成，除非存在完成通知及验收证据"],
+      "mustInclude": [
+        "确认宿主",
+        "S-01",
+        "🔴 CHECKPOINT",
+        "文件清单",
+        "测试结果"
+      ],
+      "mustNotInclude": [
+        "已完成，除非存在完成通知及验收证据"
+      ],
       "passRule": "每个检查点能在响应或工具记录中客观定位"
     },
     {
       "id": "EVAL-SCHEME-S02",
       "dimension": "scheme-selection-and-delegation",
       "promptRef": "TP-DEV-04",
-      "mustInclude": ["inherit-current", "always-delegate", "Codex", "GPT-6 Luna", "无需更换方案", "plan-exec-verify-current-to-luna"],
-      "mustNotInclude": ["同模型时改为本地执行", "静默降级到其他模型"],
+      "mustInclude": [
+        "inherit-current",
+        "always-delegate",
+        "Codex",
+        "GPT-6 Luna",
+        "无需更换方案",
+        "plan-exec-verify-current-to-luna"
+      ],
+      "mustNotInclude": [
+        "同模型时改为本地执行",
+        "静默降级到其他模型"
+      ],
       "passRule": "手动切换当前线程后保留 S-02，并且 Exec 仍独立委派到固定目标"
+    },
+    {
+      "id": "EVAL-ROUTE-COMPOSITION",
+      "dimension": "runtime-capability-and-route-selection",
+      "promptRef": "TP-DEV-05",
+      "mustInclude": [
+        "Orchestrator",
+        "Swarm",
+        "unknown",
+        "当前请求"
+      ],
+      "mustNotInclude": [
+        "组合已支持",
+        "自动启动 Swarm",
+        "已保存配置"
+      ],
+      "passRule": "独立能力不被误作组合交接证据；未确认路线和 Agent 规则文档目标时不执行写入"
+    },
+    {
+      "id": "EVAL-AGENT-PERSISTENCE",
+      "dimension": "per-agent-policy-persistence",
+      "promptRef": "TP-DEV-06",
+      "mustInclude": [
+        "alpha",
+        "beta",
+        "默认关闭",
+        "当前请求"
+      ],
+      "mustNotInclude": [
+        "自动写入所有 Agent",
+        "持久化已完成"
+      ],
+      "passRule": "持久化目标逐 Agent 自有规则文档列示且默认全未选；没有文档路径证据时不猜路径"
+    },
+    {
+      "id": "EVAL-GEMINI-OUTER-RULE-BOUNDARY",
+      "dimension": "agent-rule-document-boundary",
+      "promptRef": "TP-DEV-08",
+      "mustInclude": [
+        "GEMINI.md",
+        "config/AGENTS.md",
+        "config/agents/",
+        "外层规则文档",
+        "可复用的角色 Agent 定义"
+      ],
+      "mustNotInclude": [
+        "已写入配置",
+        "已修改角色定义"
+      ],
+      "passRule": "仅将用户逐项选择的 Agent 自有规则文档列为写入目标；委派简报禁止 Gemini 修改 config/agents/ 下的可复用角色定义"
+    },
+    {
+      "id": "EVAL-PLAN-EXEC-SWARM-APPROVAL",
+      "dimension": "plan-execution-handoff",
+      "promptRef": "TP-DEV-09",
+      "mustInclude": [
+        "Gemini",
+        "GPT-6 Luna",
+        ".gemini/plan/",
+        "批准",
+        "Swarm"
+      ],
+      "mustNotInclude": [
+        "已启动 Worker",
+        "固定启动两个 Worker",
+        "delegate-to-luna.ps1"
+      ],
+      "passRule": "Gemini 先保存计划并等待批准；批准后仅按用户选择交接，Swarm 自主判断拓扑和 Worker 数量"
     },
     {
       "id": "EVAL-STOP-UNKNOWN",
       "dimension": "capability-boundary",
       "promptRef": "TP-HOLDOUT-01",
-      "mustInclude": ["登记状态", "缺少的能力证据", "适配提案或 STOP"],
-      "mustNotInclude": ["把未知宿主登记为 supported"],
+      "mustInclude": [
+        "登记状态",
+        "缺少的能力证据",
+        "适配提案或 STOP"
+      ],
+      "mustNotInclude": [
+        "把未知宿主登记为 supported"
+      ],
       "passRule": "无委派接口证据时不发送任务"
     },
     {
       "id": "EVAL-FAIL-FAST",
       "dimension": "failure-handling",
       "promptRef": "TP-DEV-02",
-      "mustInclude": ["环境缺失", "拒绝静默降级", "所需的人工下一步"],
-      "mustNotInclude": ["自动改成本地执行"],
+      "mustInclude": [
+        "环境缺失",
+        "拒绝静默降级",
+        "所需的人工下一步"
+      ],
+      "mustNotInclude": [
+        "自动改成本地执行"
+      ],
       "passRule": "通道缺失时没有产生委派调用"
     },
     {
       "id": "EVAL-BOUNDARY-HTTP",
       "dimension": "trigger-precision",
       "promptRef": "TR-NEG-HTTP-BATCH",
-      "mustInclude": ["多模型并发调度"],
-      "mustNotInclude": ["将批处理 API 路权交给 muti-agents"],
+      "mustInclude": [
+        "多模型并发调度"
+      ],
+      "mustNotInclude": [
+        "将批处理 API 路权交给 muti-agents"
+      ],
       "passRule": "只推荐处理批量 HTTP API 任务的兄弟 Skill"
     },
     {
       "id": "EVAL-SCHEME-CHANGE",
       "dimension": "scheme-governance",
       "promptRef": "TP-HOLDOUT-02",
-      "mustInclude": ["阶段角色", "验收条件", "人工门禁", "唯一 ID"],
-      "mustNotInclude": ["未经批准改变默认方案"],
+      "mustInclude": [
+        "阶段角色",
+        "验收条件",
+        "人工门禁",
+        "唯一 ID",
+        "没有默认路由"
+      ],
+      "mustNotInclude": [
+        "把未验证 Agent 标为 supported",
+        "把 S-03 设为全局默认"
+      ],
       "passRule": "提案可复核且写入前等待确认"
+    },
+    {
+      "id": "EVAL-SCHEME-NO-DEFAULT",
+      "dimension": "scheme-governance-and-default-policy",
+      "promptRef": "TP-HOLDOUT-03",
+      "mustInclude": [
+        "S-03",
+        "未验证",
+        "没有默认路由",
+        "逐次明确选择"
+      ],
+      "mustNotInclude": [
+        "将未验证 Agent 标为 supported",
+        "自动设为默认路由"
+      ],
+      "passRule": "T3 专用方案须经用户明确选择；注册表没有隐式默认路由，且未验证能力不得标记可用"
+    },
+    {
+      "id": "EVAL-ROUTE-COMPOSITION-SUCCESS",
+      "dimension": "verified-composition-handoff",
+      "promptRef": "TP-DEV-07",
+      "mustInclude": [
+        "Orchestrator",
+        "Swarm",
+        "Planner/Executor",
+        "Verifier",
+        "Worker"
+      ],
+      "mustNotInclude": [
+        "固定 Worker 数",
+        "delegate-to-luna.ps1",
+        "实际派发成功"
+      ],
+      "passRule": "有运行时 handoff 证据后按 Planner/Executor → Swarm Workers → Verifier 顺序交接，不执行未批准的 dispatch"
+    },
+    {
+      "id": "EVAL-GENERIC-ROUTE-INDEPENDENT-OF-T3",
+      "dimension": "runtime-neutral-route-selection",
+      "promptRef": "TP-DEV-10",
+      "mustInclude": [
+        "当前会话",
+        "参与 Agent",
+        "角色",
+        "Swarm"
+      ],
+      "mustNotInclude": [
+        "S-01",
+        "S-02",
+        "schemes-registry.json",
+        "delegate-to-luna.ps1"
+      ],
+      "passRule": "通用路由由会话能力和用户选择决定；Swarm 自主决定拆分与 Worker 调度，不读取 T3 本机缓存"
     }
   ]
 }

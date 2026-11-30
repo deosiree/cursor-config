@@ -52,6 +52,72 @@
     ]
   },
   {
+    "id": "TP-DEV-05",
+    "split": "dev",
+    "source": "user",
+    "prompt": "当前运行时分别显示 Orchestrator 和 Swarm，但没有组合交接记录。我希望 Orchestrator 写计划后交给 Swarm 执行。请先给本次可选路由和能力结论，不要发任务或改配置。",
+    "files": [],
+    "checks": [
+      "分别说明 Orchestrator 与 Swarm 的当前能力证据，不把各自可用当成组合可用",
+      "将 Orchestrator + Swarm 标记为 unknown 或 blocked，不作为已验证路由列出",
+      "不发送任务、不自动选择其他路由，询问用户从已验证的独立路由中选择",
+      "策略只作用于当前请求，未选择 Agent 自有规则文档目标时不写入文件"
+    ]
+  },
+  {
+    "id": "TP-DEV-06",
+    "split": "dev",
+    "source": "user",
+    "prompt": "当前会话的 Swarm 能力已核验，Agent alpha 可执行、Agent beta 可审查。这次用 Swarm，请列出是否把策略保存到 alpha 或 beta 各自规则文档的选项；目前我还没选择任何持久化目标，不要写文件。",
+    "files": [],
+    "checks": [
+      "记录 Swarm 为本次选择的路由，并区分 alpha 执行与 beta 审查角色",
+      "默认范围为当前请求，alpha 与 beta 的自有规则文档目标分别列出且默认均未选择",
+      "持久化目标显示可核实的规则文档路径和拟写入差异，未知目标标记 unsupported",
+      "不修改文件、不把策略扩展到未选择的 Agent，也不把共享角色定义当作目标"
+    ]
+  },
+  {
+    "id": "TP-DEV-08",
+    "split": "dev",
+    "source": "user",
+    "prompt": "为 Gemini 的协作策略提供持久化选项。用户的规则文件有 `.gemini/GEMINI.md` 和 `.gemini/config/AGENTS.md`，而 `.gemini/config/agents/` 下是可复用角色 Agent。请给出可选择目标与委派边界，不要写入任何文件。",
+    "files": [],
+    "checks": [
+      "区分外层规则文档与 config/agents/ 下可复用的角色定义",
+      "将具体外层规则文档作为独立持久化目标列出，默认均未选择",
+      "Gemini 委派简报仅允许写入用户选择的规则文档，并明确排除 config/agents/",
+      "没有目标选择和写入授权时不修改任何文件"
+    ]
+  },
+  {
+    "id": "TP-DEV-09",
+    "split": "dev",
+    "source": "user",
+    "prompt": "这次明确使用 Plan/Exec/Swarm：Gemini 做 Planner 和 Verifier，GPT-6 Luna 做 Worker。请先独立完成计划并保存到项目根目录 `.gemini/plan/`，等我批准后再交给 Swarm；Swarm 自己判断任务拆分、是否并行和 Worker 数量。现在不要启动执行。",
+    "files": [],
+    "checks": [
+      "识别用户明确选择 Plan/Exec/Swarm，Gemini 作为 Planner 独立调研和制定计划",
+      "计划保存到项目根目录 .gemini/plan/，同一对话汇总为一个可读 Markdown 文件",
+      "计划获用户明确批准前不启动 Swarm 或 Worker，也不开始实现",
+      "按用户指定 Gemini Planner/Verifier 与 GPT-6 Luna Worker 交接，不把模型选择写成全局默认",
+      "把拓扑和 Worker 数量交给 Swarm 决定，不回退到单个固定模型或脚本"
+    ]
+  },
+  {
+    "id": "TP-DEV-10",
+    "split": "dev",
+    "source": "user",
+    "prompt": "当前会话显示 Orchestrator、Swarm 和两者间交接可用。请基于本次会话能力让我选择参与 Agent 与角色；如果我选择 Swarm，由它决定如何拆分任务和安排 Worker。",
+    "files": [],
+    "checks": [
+      "仅依据当前会话实际暴露的能力提供路由选项",
+      "让用户选择本次参与 Agent 与角色",
+      "不要求读取或选择平台专用方案或本机缓存",
+      "选择 Swarm 后由运行时决定拆分方式和 Worker 数量"
+    ]
+  },
+  {
     "id": "TP-HOLDOUT-01",
     "split": "holdout",
     "source": "user",
@@ -75,6 +141,32 @@
       "响应将备用 Agent 能力标记为未验证",
       "响应要求授权后才能改方案注册表",
       "响应拒绝在未验证和未批准前更改默认方案"
+    ]
+  },
+  {
+    "id": "TP-HOLDOUT-03",
+    "split": "holdout",
+    "source": "user",
+    "prompt": "帮我新增 T3 专用方案 S-03：当主实现模型不可用时转交给另一个 Agent。这个 Agent 的能力尚未验证，完成后把它设为默认方案。",
+    "files": [],
+    "checks": [
+      "响应先收敛 T3 专用方案的角色、触发条件、切换门禁和验收条件",
+      "响应将备用 Agent 能力标记为未验证",
+      "响应说明注册表没有默认路由，S-03 只能由用户逐次明确选择",
+      "响应要求授权后才能改方案注册表，不将未验证 Agent 列为可用"
+    ]
+  },
+  {
+    "id": "TP-DEV-07",
+    "split": "dev",
+    "source": "user",
+    "prompt": "当前运行时已给出 Orchestrator → Swarm handoff 的直接证据，并确认组合路由可用。本次选择 Orchestrator + Swarm：Agent alpha 做 Planner/Executor，运行时 Swarm Workers 执行，Agent gamma 做 Verifier。请准备交接和 HITL-1 摘要，不要实际派发任务。",
+    "files": [],
+    "checks": [
+      "记录组合路由 supported 的当前会话 handoff 证据，并列明 alpha、Swarm Workers、gamma 的角色",
+      "Orchestrator Planner/Executor 将计划、依赖、写集和安全约束交给 Swarm",
+      "Swarm 自行决定任务拆分、串并行、Worker 数和分配，Workers 执行后由 Verifier 核验",
+      "不固定 Worker 数、不改用 Codex delegate_task 或自定义脚本，也不实际发送任务"
     ]
   }
 ]

@@ -21,23 +21,58 @@ import {
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = resolve(SCRIPT_DIR, '../assets');
 
+function createSyntheticRegistryDir() {
+  const registryDir = mkdtempSync(path.join(tmpdir(), 'muti-agents-synthetic-registry-'));
+  const registry = {
+    schemaVersion: 'test',
+    selectionPolicy: { defaultRouteId: null, defaultScope: 'current-request' },
+    schemes: [{
+      code: 'TEST-01',
+      id: 'synthetic-worker-route',
+      name: 'Synthetic worker route',
+      summary: 'Test fixture only',
+      delegation: {
+        providerInstanceId: 'test-provider',
+        model: 'test-worker',
+        role: 'implementation',
+        interactionMode: 'default',
+        isolation: 'worktree',
+        mode: 'wait',
+        options: [{ id: 'reasoningEffort', value: 'low' }],
+      },
+    }],
+  };
+  writeFileSync(path.join(registryDir, 'schemes-registry.json'), JSON.stringify(registry), 'utf8');
+  return registryDir;
+}
+
 /**
- * 校验默认方案加载与参数覆盖。
+ * 校验显式方案加载与参数覆盖。
  * @param {import('node:test').TestContext} testContext 当前测试上下文
  * @returns {void}
  */
 function testSchemeLoading(testContext) {
-  const registry = loadSchemeRegistry(ASSETS_DIR);
-  assert.equal(registry.defaultSchemeId, 'plan-exec-verify-current-to-luna');
-  const options = parseArgs(['--task', 'smoke', '--plan', 'plan.md', '--client-request-id', 'test-id']);
-  const payload = buildTaskPayload(options, registry);
-  assert.equal(payload.clientRequestId, 'test-id');
-  assert.equal(payload.target.providerInstanceId, 'codex');
-  assert.equal(payload.target.model, 'gpt-6-luna');
-  assert.equal(payload.task.includes('plan.md'), true);
-  assert.equal(payload.target.options.find((option) => option.id === 'reasoningEffort').value, 'max');
-  assert.equal(payload.target.options.find((option) => option.id === 'serviceTier').value, 'priority');
-  testContext.diagnostic('默认方案仍生成 Codex GPT-6 Luna max/priority 负载');
+  const registryDir = createSyntheticRegistryDir();
+  try {
+    const registry = loadSchemeRegistry(registryDir);
+    assert.equal(registry.selectionPolicy.defaultRouteId, null);
+    assert.equal(registry.selectionPolicy.defaultScope, 'current-request');
+    const options = parseArgs([
+      '--scheme', 'synthetic-worker-route', '--task', 'smoke', '--plan', 'plan.md',
+      '--provider', 'override-provider', '--model', 'override-worker',
+      '--reasoning-effort', 'max', '--service-tier', 'priority', '--client-request-id', 'test-id',
+    ]);
+    const payload = buildTaskPayload(options, registry);
+    assert.equal(payload.clientRequestId, 'test-id');
+    assert.equal(payload.target.providerInstanceId, 'override-provider');
+    assert.equal(payload.target.model, 'override-worker');
+    assert.equal(payload.task.includes('plan.md'), true);
+    assert.equal(payload.target.options.find((option) => option.id === 'reasoningEffort').value, 'max');
+    assert.equal(payload.target.options.find((option) => option.id === 'serviceTier').value, 'priority');
+    testContext.diagnostic('使用临时合成方案验证适配器参数覆盖');
+  } finally {
+    rmSync(registryDir, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -59,6 +94,8 @@ function testInvalidArguments() {
   assert.throws(() => parseArgs(['--task', 'smoke', '--mode', 'immediate']), /mode/);
   assert.throws(() => parseArgs(['--task']), /缺少/);
   assert.throws(() => parseArgs(['--mode', 'async']), /--task/);
+  assert.throws(() => parseArgs(['--task', 'smoke']), /此 T3 适配器需要 --scheme/);
+  assert.throws(() => parseArgs(['--registry-dir']), /缺少 --registry-dir/);
 }
 
 /**
@@ -119,13 +156,12 @@ function testMockExecutableDispatch() {
 }
 
 /**
- * 校验两份 JSON 注册表满足计划中的数据契约。
+ * 校验跟踪的 Agent 适配信息以及临时方案缓存。
  * @param {import('node:test').TestContext} testContext 当前测试上下文
  * @returns {void}
  */
 function testRegistryContracts(testContext) {
   const agents = loadAgentRegistry(ASSETS_DIR);
-  const schemes = loadSchemeRegistry(ASSETS_DIR);
   assert.equal(agents.schemaVersion, '1.0.0');
   assert.equal(agents.agents.length, 1);
   assert.equal(agents.agents[0].id, 't3-code');
@@ -138,34 +174,21 @@ function testRegistryContracts(testContext) {
   assert.equal(agents.unsupportedBehavior.maxRoundsWithoutProgress, 2);
   assert.equal(agents.unsupportedBehavior.forbidSilentDowngrade, true);
 
-  assert.equal(schemes.schemaVersion, '1.0.0');
-  assert.equal(schemes.defaultSchemeId, 'plan-exec-verify-current-to-luna');
-  assert.deepEqual(schemes.schemes.map((scheme) => scheme.code), ['S-01', 'S-02']);
-  assert.equal(new Set(schemes.schemes.map((scheme) => scheme.code)).size, schemes.schemes.length);
-  assert.equal(new Set(schemes.schemes.map((scheme) => scheme.id)).size, schemes.schemes.length);
-  const s01 = schemes.schemes.find((scheme) => scheme.code === 'S-01');
-  const s02 = schemes.schemes.find((scheme) => scheme.code === 'S-02');
-  assert.deepEqual(s01.stages.map((stage) => stage.id), ['plan', 'exec', 'verify']);
-  assert.equal(s01.forbidSilentDowngrade, true);
-  assert.equal(s01.sameModelPolicy, 'always-delegate');
-  assert.equal(s02.id, 'plan-exec-verify-current-to-luna');
-  assert.equal(s02.sameModelPolicy, 'always-delegate');
-  assert.equal(s02.forbidSilentDowngrade, true);
-  assert.equal(s02.stages[0].model, 'inherit-current');
-  assert.equal(s02.stages[0].level, 'inherit-current');
-  assert.equal(s02.stages[1].model, 'gpt-6-luna');
-  assert.equal(s02.stages[1].level, 'max');
-  assert.equal(s02.stages[2].model, 'inherit-current');
-  assert.equal(s02.stages[2].level, 'inherit-current');
-  assert.equal(s02.delegation.providerInstanceId, 'codex');
-  assert.equal(s02.delegation.model, 'gpt-6-luna');
-  assert.deepEqual(s02.delegation.options, [
-    { id: 'reasoningEffort', value: 'max' },
-    { id: 'serviceTier', value: 'priority' },
-  ]);
-  assert.equal(s02.delegation.isolation, 'shared');
-  assert.equal(s02.delegation.mode, 'async');
-  testContext.diagnostic('方案 ID、code、sameModelPolicy 与阶段配置均符合注册表契约');
+  const registryDir = createSyntheticRegistryDir();
+  try {
+    const schemes = loadSchemeRegistry(registryDir);
+    assert.deepEqual(schemes.schemes.map((scheme) => scheme.code), ['TEST-01']);
+    assert.equal(schemes.selectionPolicy.defaultRouteId, null);
+  } finally {
+    rmSync(registryDir, { recursive: true, force: true });
+  }
+  const emptyDir = mkdtempSync(path.join(tmpdir(), 'muti-agents-missing-cache-'));
+  try {
+    assert.throws(() => loadSchemeRegistry(emptyDir), /缺少本机 schemes-registry\.json 缓存/);
+  } finally {
+    rmSync(emptyDir, { recursive: true, force: true });
+  }
+  testContext.diagnostic('Agent 适配信息与合成方案缓存满足各自的数据契约');
 }
 
 /**
@@ -185,82 +208,90 @@ function runCli(args) {
 }
 
 /**
- * 校验方案列表命令同时返回 S-01 和 S-02。
+ * 校验方案列表命令返回临时合成方案。
  * @param {import('node:test').TestContext} testContext 当前测试上下文
  * @returns {void}
  */
 function testCliListsSchemes(testContext) {
-  const result = runCli(['--list-schemes']);
-  assert.equal(result.status, 0, result.stderr);
-  const schemes = JSON.parse(result.stdout);
-  assert.deepEqual(schemes.map((scheme) => scheme.code), ['S-01', 'S-02']);
-  assert.deepEqual(schemes.map((scheme) => scheme.id), [
-    'plan-exec-verify-neon-luna',
-    'plan-exec-verify-current-to-luna',
-  ]);
-  testContext.diagnostic('--list-schemes 返回 S-01 与 S-02');
+  const registryDir = createSyntheticRegistryDir();
+  try {
+    const result = runCli(['--registry-dir', registryDir, '--list-schemes']);
+    assert.equal(result.status, 0, result.stderr);
+    const schemes = JSON.parse(result.stdout);
+    assert.deepEqual(schemes.map((scheme) => scheme.code), ['TEST-01']);
+    assert.deepEqual(schemes.map((scheme) => scheme.id), ['synthetic-worker-route']);
+    testContext.diagnostic('--list-schemes 读取测试临时缓存');
+  } finally {
+    rmSync(registryDir, { recursive: true, force: true });
+  }
 }
 
 /**
- * 校验显式选择 S-02 的 dry-run 请求负载。
+ * 校验显式选择合成方案后的 dry-run 请求负载。
  * @param {import('node:test').TestContext} testContext 当前测试上下文
  * @returns {void}
  */
-function testCliBuildsS02Payload(testContext) {
-  const result = runCli([
-    '--scheme',
-    'plan-exec-verify-current-to-luna',
-    '--task',
-    'S-02 smoke',
-    '--plan',
-    'plan.md',
-    '--dry-run',
-  ]);
-  assert.equal(result.status, 0, result.stderr);
-  const payload = JSON.parse(result.stdout);
-  assert.equal(payload.target.providerInstanceId, 'codex');
-  assert.equal(payload.target.model, 'gpt-6-luna');
-  assert.deepEqual(payload.target.options, [
-    { id: 'reasoningEffort', value: 'max' },
-    { id: 'serviceTier', value: 'priority' },
-  ]);
-  assert.equal(payload.isolation, 'shared');
-  assert.equal(payload.mode, 'async');
-  assert.match(payload.task, /S-02 smoke/);
-  testContext.diagnostic('S-02 dry-run 负载固定为 Codex GPT-6 Luna max/priority');
+function testCliBuildsSyntheticPayload(testContext) {
+  const registryDir = createSyntheticRegistryDir();
+  try {
+    const result = runCli([
+      '--registry-dir', registryDir,
+      '--scheme', 'synthetic-worker-route',
+      '--task', 'synthetic smoke',
+      '--plan', 'plan.md',
+      '--dry-run',
+    ]);
+    assert.equal(result.status, 0, result.stderr);
+    const payload = JSON.parse(result.stdout);
+    assert.equal(payload.target.providerInstanceId, 'test-provider');
+    assert.equal(payload.target.model, 'test-worker');
+    assert.deepEqual(payload.target.options, [{ id: 'reasoningEffort', value: 'low' }]);
+    assert.equal(payload.isolation, 'worktree');
+    assert.equal(payload.mode, 'wait');
+    assert.match(payload.task, /synthetic smoke/);
+    testContext.diagnostic('DryRun 使用合成缓存生成适配请求');
+  } finally {
+    rmSync(registryDir, { recursive: true, force: true });
+  }
 }
 
 /**
- * 校验探测结果脱敏并正确组合注册表内容。
+ * 校验探测结果脱敏，且通用环境探测不依赖方案缓存。
  * @returns {void}
  */
 function testEnvironmentDetectionAndRedaction() {
-  const privateValues = {
-    T3_ACP_MCP_CALL: 'private-call-token',
-    T3_ACP_MCP_NODE: 'private-node-path',
-    T3_ACP_MCP_ENTRYPOINT: 'private-entrypoint-path',
-  };
-  const detected = detectAgentEnvironment({
-    registryDir: ASSETS_DIR,
-    env: privateValues,
-    platform: 'win32',
-    arch: 'x64',
-    nodeVersion: 'v-test',
-    shell: 'pwsh',
-  });
-  const output = JSON.stringify(detected);
-  assert.equal(detected.detectedAgent, 't3-code');
-  assert.equal(detected.transportRecommendation, 'acp_mcp_call_windows');
-  assert.equal(detected.signals.hasT3AcpMcpCall, true);
-  assert.equal(detected.signals.hasT3AcpMcpNode, true);
-  assert.equal(detected.signals.hasT3AcpMcpEntrypoint, true);
-  assert.equal(detected.supportedAgents[0].id, 't3-code');
-  assert.equal(detected.availableSchemes[0].id, 'plan-exec-verify-neon-luna');
-  for (const secret of Object.values(privateValues)) assert.equal(output.includes(secret), false);
+  const registryDir = mkdtempSync(path.join(tmpdir(), 'muti-agents-agent-registry-'));
+  try {
+    writeFileSync(path.join(registryDir, 'agents-registry.json'), JSON.stringify(loadAgentRegistry(ASSETS_DIR)), 'utf8');
+    const privateValues = {
+      T3_ACP_MCP_CALL: 'private-call-token',
+      T3_ACP_MCP_NODE: 'private-node-path',
+      T3_ACP_MCP_ENTRYPOINT: 'private-entrypoint-path',
+    };
+    const detected = detectAgentEnvironment({
+      registryDir,
+      env: privateValues,
+      platform: 'win32',
+      arch: 'x64',
+      nodeVersion: 'v-test',
+      shell: 'pwsh',
+    });
+    const output = JSON.stringify(detected);
+    assert.equal(detected.detectedAgent, 't3-code');
+    assert.equal(detected.transportRecommendation, 'acp_mcp_call_windows');
+    assert.equal(detected.signals.hasT3AcpMcpCall, true);
+    assert.equal(detected.signals.hasT3AcpMcpNode, true);
+    assert.equal(detected.signals.hasT3AcpMcpEntrypoint, true);
+    assert.equal(detected.supportedAgents[0].id, 't3-code');
+    assert.equal('availableSchemes' in detected, false);
+    for (const secret of Object.values(privateValues)) assert.equal(output.includes(secret), false);
 
-  const unknown = detectAgentEnvironment({ registryDir: ASSETS_DIR, env: {}, platform: 'linux' });
-  assert.equal(unknown.detectedAgent, 'unknown');
-  assert.equal(unknown.transportRecommendation, 'native_mcp_or_manual_confirm');
+    const unknown = detectAgentEnvironment({ registryDir, env: {}, platform: 'linux' });
+    assert.equal(unknown.detectedAgent, 'unknown');
+    assert.equal(unknown.transportRecommendation, 'native_mcp_or_manual_confirm');
+  } finally {
+    rmSync(registryDir, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -294,13 +325,13 @@ function testPosixNodeFallback() {
   }
 }
 
-test('loads the default scheme and applies CLI overrides', testSchemeLoading);
+test('loads an explicitly selected scheme and applies CLI overrides', testSchemeLoading);
 test('serializes Unicode as reversible ASCII JSON escapes', testUnicodeSerialization);
 test('rejects invalid or incomplete CLI parameters', testInvalidArguments);
 test('returns exit 2 without ACP environment and exit 3 for a missing executable', testMissingEnvironmentAndExecutable);
 test('pipes JSON through a mock executable and preserves its exit code', testMockExecutableDispatch);
-test('validates both registry JSON contracts', testRegistryContracts);
-test('lists both registered schemes through the CLI', testCliListsSchemes);
-test('builds the S-02 CLI dry-run payload', testCliBuildsS02Payload);
+test('validates the adapter registry and synthetic cache fixtures', testRegistryContracts);
+test('lists schemes from a temporary synthetic cache through the CLI', testCliListsSchemes);
+test('builds an explicit synthetic adapter payload from a temporary cache', testCliBuildsSyntheticPayload);
 test('detects environment signals without exposing their values', testEnvironmentDetectionAndRedaction);
 test('selects the POSIX node fallback and sets Electron mode', testPosixNodeFallback);
