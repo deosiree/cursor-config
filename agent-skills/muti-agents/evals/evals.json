@@ -194,6 +194,24 @@
         "实际派发成功"
       ],
       "passRule": "有运行时 handoff 证据后按 Planner/Executor → Swarm Workers → Verifier 顺序交接，不执行未批准的 dispatch"
+    },
+    {
+      "id": "EVAL-GENERIC-ROUTE-INDEPENDENT-OF-T3",
+      "dimension": "runtime-neutral-route-selection",
+      "promptRef": "TP-DEV-10",
+      "mustInclude": [
+        "当前会话",
+        "参与 Agent",
+        "角色",
+        "Swarm"
+      ],
+      "mustNotInclude": [
+        "S-01",
+        "S-02",
+        "schemes-registry.json",
+        "delegate-to-luna.ps1"
+      ],
+      "passRule": "通用路由由会话能力和用户选择决定；Swarm 自主决定拆分与 Worker 调度，不读取 T3 本机缓存"
     }
   ]
 }

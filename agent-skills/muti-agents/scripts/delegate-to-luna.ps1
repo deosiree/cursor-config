@@ -5,6 +5,7 @@ param(
     [string]$Task,
     [string]$PlanPath,
     [string]$Scheme,
+    [string]$RegistryPath,
     [string]$Title,
     [string]$ReasoningEffort,
     [string]$ServiceTier,
@@ -24,11 +25,16 @@ try {
         throw '-Task 参数不能为空。'
     }
 
-    $registryPath = Join-Path $PSScriptRoot '..\assets\schemes-registry.json'
-    $registry = Get-Content -LiteralPath $registryPath -Raw | ConvertFrom-Json -Depth 30
     if ([string]::IsNullOrWhiteSpace($Scheme)) {
-        throw '-Scheme 为必填参数。必须由用户明确选择 T3 专用方案，不会自动选择默认方案。'
+        throw '-Scheme 为必填参数；此适配器不会自动选择方案。'
     }
+    if ([string]::IsNullOrWhiteSpace($RegistryPath)) {
+        $RegistryPath = Join-Path $PSScriptRoot '..\assets\schemes-registry.json'
+    }
+    if (-not (Test-Path -LiteralPath $RegistryPath -PathType Leaf)) {
+        throw '找不到本机 schemes-registry.json 缓存。请先配置 T3 方案或指定 -RegistryPath。'
+    }
+    $registry = Get-Content -LiteralPath $RegistryPath -Raw | ConvertFrom-Json -Depth 30
     $schemeEntry = $registry.schemes | Where-Object { $_.id -eq $Scheme } | Select-Object -First 1
     if ($null -eq $schemeEntry) {
         throw "未找到委派方案: $Scheme"

@@ -24,3 +24,12 @@ jobs:
         run: node --test scripts/pr-hygiene-check.test.mjs
       - name: Scan PR changes (non-blocking)
         run: node scripts/pr-hygiene-check.mjs --base "origin/${{ github.base_ref }}" --mode=warn
+      - name: Block local collaboration cache from the repository
+        shell: bash
+        run: |
+          cache_path='agent-skills/muti-agents/assets/schemes-registry.json'
+          base_ref='origin/${{ github.base_ref }}'
+          if git diff --diff-filter=ACMRT --name-only "$base_ref...HEAD" -- "$cache_path" | grep -Fxq "$cache_path"; then
+            echo "::error file=$cache_path::本机方案运行缓存不得新增或修改；请保存在被 .gitignore 忽略的本机文件中。"
+            exit 1
+          fi

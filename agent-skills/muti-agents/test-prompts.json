@@ -105,6 +105,19 @@
     ]
   },
   {
+    "id": "TP-DEV-10",
+    "split": "dev",
+    "source": "user",
+    "prompt": "当前会话显示 Orchestrator、Swarm 和两者间交接可用。请基于本次会话能力让我选择参与 Agent 与角色；如果我选择 Swarm，由它决定如何拆分任务和安排 Worker。",
+    "files": [],
+    "checks": [
+      "仅依据当前会话实际暴露的能力提供路由选项",
+      "让用户选择本次参与 Agent 与角色",
+      "不要求读取或选择平台专用方案或本机缓存",
+      "选择 Swarm 后由运行时决定拆分方式和 Worker 数量"
+    ]
+  },
+  {
     "id": "TP-HOLDOUT-01",
     "split": "holdout",
     "source": "user",

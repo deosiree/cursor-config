@@ -24,15 +24,6 @@ export function loadAgentRegistry(registryDir = DEFAULT_REGISTRY_DIR) {
 }
 
 /**
- * 加载委派方案注册表。
- * @param {string} registryDir 注册表目录
- * @returns {object} 方案注册表
- */
-export function loadSchemeRegistry(registryDir = DEFAULT_REGISTRY_DIR) {
-  return readRegistryFile(resolve(registryDir, 'schemes-registry.json'));
-}
-
-/**
  * 将 Node 平台名映射为注册表使用的平台名。
  * @param {string} platform Node 平台标识
  * @returns {string} 规范化的平台名
@@ -74,7 +65,6 @@ export function detectAgentEnvironment({
   shell = env.SHELL || env.ComSpec || null,
 } = {}) {
   const agentRegistry = loadAgentRegistry(registryDir);
-  const schemeRegistry = loadSchemeRegistry(registryDir);
   const t3AcpMcpCallExists = hasValue(env, 'T3_ACP_MCP_CALL');
   const t3AcpMcpNodeExists = hasValue(env, 'T3_ACP_MCP_NODE');
   const t3AcpMcpEntrypointExists = hasValue(env, 'T3_ACP_MCP_ENTRYPOINT');
@@ -101,12 +91,6 @@ export function detectAgentEnvironment({
     supportedAgents: agentRegistry.agents
       .filter((agent) => agent.status === 'supported')
       .map((agent) => ({ id: agent.id, displayName: agent.displayName })),
-    availableSchemes: schemeRegistry.schemes.map((scheme) => ({
-      id: scheme.id,
-      code: scheme.code,
-      name: scheme.name,
-      summary: scheme.summary,
-    })),
   };
 }
 
