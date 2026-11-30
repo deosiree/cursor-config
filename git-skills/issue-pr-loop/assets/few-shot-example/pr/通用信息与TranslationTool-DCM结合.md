@@ -14,7 +14,7 @@
 ```markdown
 ## 关联 Issue
 
-关联 #<issue-number>
+Closes #<issue-number>
 
 ## 原因分析（DCM）
 
@@ -55,5 +55,6 @@
 - GitHub 的通用审阅要素通过“关联 Issue”“问题分析”“修复方案”“验证”“未运行”“风险与回滚”表达。
 - DCM 的三个本地字段名和顺序保留；通用信息作为额外章节补足，不改写本地章节。
 - PR 目标分支在创建 PR 时作为 `base` 选择，创建后读回核对；不能由 GitHub 默认分支推断。
-- `develop` 等非默认目标分支上的 PR，不因正文使用 `Closes #N` 就假设 GitHub 会自动关闭 Issue；确认平台语义后再选择关联方式。
-- `合并版本` 在实际合并前只能标为待记录；合并后再读回真实日期、实际合入分支和 SHA。
+- `合并版本` 在实际合并前只能标为待记录；合并后读回 PR 的真实 merged 状态、日期、实际合入分支和 SHA。
+- 仅在本会话用户明确批准/要求合并后执行正常合并；不得绕过 required reviews、required checks 或 branch protection。合并失败或受阻时不得关闭 Issue。
+- 合并成功后读回关联 Issue 状态；若为非默认 base 或平台不保证自动关闭，且 Issue 未关闭，则显式关闭并再次读回确认 `closed`。若关闭受阻，标记待处理并报告；合并受阻或失败时不关闭 Issue。

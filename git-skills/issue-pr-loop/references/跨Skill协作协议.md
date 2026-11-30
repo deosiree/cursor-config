@@ -6,13 +6,13 @@
 
 - **外环独占主权**：`$issue-pr-loop` 独占交付外环，全权负责 GitHub Issue 登记与同步、开发分支、PR 创建与读回、Goal/依赖图维护以及 `HITL-1` / `HITL-2` 人工门禁。
 - **内环单阶段执行器**：被协作 Skill 仅作为单个阶段的专业执行器运行，完成后将产物（澄清后的规格、任务清单、修改后的 Skill、评测报告等）回流至 `$issue-pr-loop` 外环继续推进。
-- **越权禁止**：任何被协作 Skill 及其子代理均不得自行创建或关闭 GitHub Issue、推送分支、创建或合并 PR，也不得绕过 `HITL-1` / `HITL-2` 改变请求终点与授权范围。
+- **越权禁止**：协作 Skill 及其派生子 Worker 不得自行创建/关闭 GitHub Issue、推送分支或创建 PR；子 Worker 不得合并 PR。所有外部写入由 `$issue-pr-loop` 外环按本会话用户授权执行；外环收到当前 PR 的 HITL-2 明确放行后，可按父级契约和平台规则合并并收口关联 Issue。任何角色均不得绕过 HITL 门禁、平台审核或改变请求终点与授权范围。
 
 ## 纵向 Single Dispatch 与横向 Swarm 正交边界
 
 - **纵向 Single Dispatch（严禁跨阶段嵌套）**：同一阶段内有且仅有一个协作 Skill 处于激活状态；严禁在被调 Skill 完成后未经外环交接直接自动链式触发下一阶段 Skill（例如不得由 `$speckit-clarify` 自动嵌套调用 `$speckit-plan` 或 `$写skill`）。
 - **横向 Swarm 正交并行（详规见 [[DAG与Swarm调度协议.md]]）**：纵向 Single Dispatch 不禁止被调协作 Skill 在其**同阶段内部**使用独立工作区并行或 Swarm 推进（例如 `$speckit-implement` 的 `[P]` 并行任务、`$darwin-skill` 的多题并发盲评）。
-- **并行约束**：同阶段内派生的子 worker 必须隔离各自编辑路径或使用独立工作区，且严禁越权写入 GitHub（Issue/分支/PR/合并）；所有并行产出必须先汇聚回该阶段执行器，再统一回流 `$issue-pr-loop` 外环。
+- **并行约束**：同阶段内派生的子 worker 必须隔离各自编辑路径或使用独立工作区，且不得写入 GitHub（Issue/分支/PR/合并）；所有并行产出必须先汇聚回该阶段执行器，再统一回流 `$issue-pr-loop` 外环，由外环单写者按本会话用户授权和父级 HITL 契约执行 GitHub 动作。
 
 ## 三大协作域与硬触发信号
 
