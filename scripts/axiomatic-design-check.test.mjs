@@ -587,6 +587,70 @@ test('runAxiomaticCheck uses real matrix scanner across active SKILL.md and docs
   }
 });
 
+test('full-scan reports every finding without blocking and includes actionable summary', () => {
+  const repoDir = createTempRepo({ 'docs/matrix.md': '# matrix\n' });
+  const summaryPath = path.join(repoDir, 'summary.md');
+  const out = [];
+  const annotations = [];
+  try {
+    execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
+    execFileSync('git', ['add', 'README.md', 'docs/matrix.md'], { cwd: repoDir, stdio: 'ignore' });
+    const code = runCli(['--root', repoDir, '--full-scan', '--github-annotations', '--summary-file', summaryPath], {
+      stdout: (text) => out.push(text), stderr: () => {}, env: {},
+      matrixScanner: () => [
+        { ruleId: 'design-matrix-invalid-cell', file: 'docs/matrix.md', line: 3, column: 4,
+          detail: '单元格值无效', evidence: '| DP1 | BAD |', suggestion: '将 BAD 改为 X、0 或 ?。' },
+        { ruleId: 'design-matrix-coupling', file: 'docs/matrix.md', line: 8, column: 2,
+          detail: '检测到耦合', evidence: '| DP2 | X | X |', suggestion: '重排 DP/FR 或拆分耦合关系。' },
+      ],
+    });
+    assert.equal(code, 0);
+    const output = out.join('');
+    assert.match(output, /docs\/matrix\.md:3:4/);
+    assert.match(output, /BAD/);
+    assert.match(output, /将 BAD 改为 X、0 或 \?/);
+    assert.match(output, /docs\/matrix\.md:8:2/);
+    assert.equal((output.match(/::error /g) ?? []).length, 2);
+    const summary = fs.readFileSync(summaryPath, 'utf8');
+    assert.match(summary, /全库扫描/);
+    assert.match(summary, /docs\/matrix\.md:3:4/);
+    assert.match(summary, /将 BAD 改为 X、0 或 \?/);
+  } finally { cleanupDir(repoDir); }
+});
+
+test('full-scan explicitly reports zero findings', () => {
+  const repoDir = createTempRepo({ 'docs/matrix.md': '# no matrix\n' });
+  const out = [];
+  try {
+    execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
+    execFileSync('git', ['add', 'README.md', 'docs/matrix.md'], { cwd: repoDir, stdio: 'ignore' });
+    const code = runCli(['--root', repoDir, '--full-scan'], {
+      stdout: (text) => out.push(text), stderr: () => {}, env: {}, matrixScanner: () => [],
+    });
+    assert.equal(code, 0);
+    assert.match(out.join(''), /0.*finding|finding.*0/i);
+    assert.match(out.join(''), /全库扫描/);
+  } finally { cleanupDir(repoDir); }
+});
+
+test('full-scan execution errors fail without reporting a clean scan', () => {
+  const repoDir = createTempRepo({ 'docs/matrix.md': '# matrix\n' });
+  const out = [];
+  const err = [];
+  try {
+    execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
+    execFileSync('git', ['add', 'README.md', 'docs/matrix.md'], { cwd: repoDir, stdio: 'ignore' });
+    const code = runCli(['--root', repoDir, '--full-scan'], {
+      stdout: (text) => out.push(text), stderr: (text) => err.push(text), env: {},
+      matrixScanner: () => { throw new Error('scanner exploded'); },
+    });
+    assert.equal(code, 2);
+    assert.match(err.join(''), /扫描未完成/);
+    assert.match(err.join(''), /scanner exploded/);
+    assert.doesNotMatch(out.join(''), /零发现|0 findings/);
+  } finally { cleanupDir(repoDir); }
+});
+
 test('runCli writes summary file, emits annotations, updates baseline, and returns expected exit codes', () => {
   const repoDir = createTempRepo({
     'git-skills/sample/SKILL.md': '# Sample\n此方案不再定义旧接口。\n',

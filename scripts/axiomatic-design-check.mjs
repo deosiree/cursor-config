@@ -851,16 +851,17 @@ export function evaluateBaseline(findings, baseline) {
  */
 export function runAxiomaticCheck(options = {}) {
   const rootDir = path.resolve(options.rootDir ?? process.cwd());
-  const skillRoots = resolveSkillRoots({
+  const fullScan = options.fullScan === true;
+  const skillRoots = fullScan ? [] : resolveSkillRoots({
     rootDir,
     readmePath: options.readmePath,
     readmeContent: options.readmeContent,
     skillRoots: options.skillRoots,
   });
 
-  const activeFiles = options.activeFiles ?? collectActiveSkillFiles(rootDir, skillRoots, {
+  const activeFiles = fullScan ? [] : (options.activeFiles ?? collectActiveSkillFiles(rootDir, skillRoots, {
     excludeSegments: options.excludeSegments,
-  });
+  }));
 
   const trackedFiles = options.trackedFiles ?? getGitTrackedFiles(rootDir);
   const matrixScanner = options.matrixScanner ?? scanDesignMatrices;
@@ -877,7 +878,9 @@ export function runAxiomaticCheck(options = {}) {
   });
 
   const matrixInputFiles = options.matrixFiles
-    ?? (options.activeFiles ? activeFiles : collectMatrixMarkdownFiles(rootDir, activeFiles, trackedFiles));
+    ?? (fullScan
+      ? collectMatrixMarkdownFiles(rootDir, [], trackedFiles)
+      : (options.activeFiles ? activeFiles : collectMatrixMarkdownFiles(rootDir, activeFiles, trackedFiles)));
 
   const rawMatrixFindings = matrixScanner(
     matrixInputFiles.map(({ file, content }) => ({ file: toPosixPath(file), content })),
@@ -886,7 +889,26 @@ export function runAxiomaticCheck(options = {}) {
     maxEvidenceLength: options.maxEvidenceLength,
   });
 
-  const findings = sortFindings([...phraseFindings, ...orphanFindings, ...matrixFindings]);
+  const findings = sortFindings(options.fullScan
+    ? matrixFindings
+    : [...phraseFindings, ...orphanFindings, ...matrixFindings]);
+
+  if (options.fullScan) {
+    return {
+      passed: true,
+      fullScan: true,
+      skillRoots: [],
+      activeSkillFiles: [],
+      matrixScannedFileCount: matrixInputFiles.length,
+      trackedFileCount: trackedFiles.length,
+      baselinePath: '',
+      baselineExists: false,
+      findings,
+      newFindings: findings,
+      baselinedFindings: [],
+      resolvedBaselineIds: [],
+    };
+  }
 
   const useBaseline = options.useBaseline !== false;
   const baselineRelOrAbs = options.baselinePath ?? DEFAULT_BASELINE_REL_PATH;
@@ -945,6 +967,18 @@ function formatLocation(finding) {
 export function formatCliReport(result) {
   const lines = [];
   const status = result.passed ? 'PASS' : 'FAIL';
+  if (result.fullScan) {
+    lines.push(`公理设计全库扫描: ${status}（发现问题仅报告，不阻断）`);
+    lines.push('范围：仅扫描可机器解析的显式 DP \\ FR Markdown 矩阵；不推断自然语言、图片或未识别格式。');
+    lines.push(`扫描 Markdown 文件: ${result.matrixScannedFileCount}；发现: ${result.findings.length}`);
+    for (const finding of result.findings) {
+      lines.push(`- ${finding.ruleId} ${formatLocation(finding)}: ${finding.detail}`);
+      if (finding.evidence) lines.push(`  证据: ${finding.evidence}`);
+      lines.push(`  建议: ${finding.suggestion}`);
+    }
+    if (result.findings.length === 0) lines.push('全库扫描完成：0 条 finding。');
+    return `${lines.join('\n')}\n`;
+  }
   lines.push(`Axiomatic Design Check: ${status}`);
   lines.push(L1_SCOPE_NOTICE);
   lines.push(
@@ -1014,7 +1048,8 @@ function escapeGithubData(value) {
  * @returns {string[]} 注解行数组
  */
 export function formatGithubAnnotations(result) {
-  return (result.newFindings ?? []).map((finding) => {
+  const findings = result.fullScan ? (result.findings ?? []) : (result.newFindings ?? []);
+  return findings.map((finding) => {
     const props = [`file=${escapeGithubProperty(finding.file)}`];
     if (finding.targetType !== 'directory' && Number.isInteger(finding.line) && finding.line > 0) {
       props.push(`line=${finding.line}`);
@@ -1060,6 +1095,25 @@ function escapeMarkdownCell(value, maxLength = MAX_EVIDENCE_LENGTH) {
 export function formatGithubSummary(result) {
   const lines = [];
   const badge = result.passed ? 'PASS' : 'FAIL';
+  if (result.fullScan) {
+    lines.push(`## 公理设计全库扫描 (${badge})`);
+    lines.push('');
+    lines.push('范围：仓库内可机器解析的显式 DP \\ FR Markdown 矩阵；不推断自然语言、图片或未识别格式。');
+    lines.push(`扫描 Markdown 文件：${result.matrixScannedFileCount}；发现：${result.findings.length}`);
+    lines.push('');
+    if (result.findings.length === 0) {
+      lines.push('全库扫描完成：0 条 finding。');
+    } else {
+      lines.push('### 全部 Findings（仅报告，不阻断）');
+      lines.push('');
+      lines.push('| Rule | 位置 | 问题说明 | 证据 | 修复建议 |');
+      lines.push('| --- | --- | --- | --- | --- |');
+      for (const finding of result.findings) {
+        lines.push(`| \`${escapeMarkdownCell(finding.ruleId, 60)}\` | \`${escapeMarkdownCell(formatLocation(finding), 120)}\` | ${escapeMarkdownCell(finding.detail, 120)} | ${escapeMarkdownCell(finding.evidence, MAX_EVIDENCE_LENGTH)} | ${escapeMarkdownCell(finding.suggestion, 140)} |`);
+      }
+    }
+    return `${lines.join('\n')}\n`;
+  }
   lines.push(`## Axiomatic Design Check (${badge})`);
   lines.push('');
   lines.push(`> ${L1_SCOPE_NOTICE}`);
@@ -1112,6 +1166,7 @@ function parseCliArgs(argv) {
     baselinePath: undefined,
     useBaseline: true,
     updateBaseline: false,
+    fullScan: false,
     format: 'text',
     githubAnnotations: false,
     summaryFile: undefined,
@@ -1151,6 +1206,9 @@ function parseCliArgs(argv) {
       case '--no-baseline':
         opts.useBaseline = false;
         break;
+      case '--full-scan':
+        opts.fullScan = true;
+        break;
       case '--update-baseline':
         opts.updateBaseline = true;
         break;
@@ -1184,6 +1242,7 @@ Options:
   --skill-roots <a,b,c>     Comma-separated skill root directories (overrides README)
   --baseline <path>         Baseline JSON path (default: ${DEFAULT_BASELINE_REL_PATH})
   --no-baseline             Ignore baseline file and fail on any finding
+  --full-scan               Report all matrix findings without blocking
   --update-baseline         Write current findings into baseline JSON file
   --format <text|json>      Output format (default: text)
   --github-annotations      Emit GitHub Actions ::error annotations
@@ -1223,10 +1282,11 @@ export function runCli(argv = process.argv.slice(2), io = {}) {
       skillRoots: cliOpts.skillRoots,
       baselinePath: cliOpts.baselinePath,
       useBaseline: cliOpts.updateBaseline ? false : cliOpts.useBaseline,
+      fullScan: cliOpts.fullScan,
       matrixScanner: io.matrixScanner,
     });
   } catch (error) {
-    stderr(`Error: ${error.message}\n`);
+    stderr(`${cliOpts.fullScan ? '扫描未完成' : 'Error'}: ${error.message}\n`);
     return 2;
   }
 
@@ -1247,7 +1307,7 @@ export function runCli(argv = process.argv.slice(2), io = {}) {
   }
 
   const emitAnnotations = cliOpts.githubAnnotations || env.GITHUB_ACTIONS === 'true';
-  if (emitAnnotations && result.newFindings.length > 0) {
+  if (emitAnnotations && (result.fullScan ? result.findings.length > 0 : result.newFindings.length > 0)) {
     const annotations = formatGithubAnnotations(result);
     stdout(`${annotations.join('\n')}\n`);
   }
