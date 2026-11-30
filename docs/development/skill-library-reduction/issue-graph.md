@@ -6,7 +6,7 @@
 - 仓库：`deosiree/cursor-config`
 - 诊断基线：`main@22cce36`
 - 预期 PR 目标：`main`（用户已授权推送功能分支并创建 PR；禁止合并）
-- 复验状态：#22 已通过复验并关闭；#23 采用用户审核选定的 5×5 矩阵，候选映射修正由关联 PR 交付。#24–#27 的远端状态沿用原审查快照，待满足前置依赖后再读回。
+- 复验状态：#22 已通过复验并关闭；#23 采用用户审核选定的 5×5 矩阵，候选映射修正由 [PR #48](https://github.com/deosiree/cursor-config/pull/48) 交付，PR 当前 open / `awaiting_review`。#24–#27 的远端状态沿用原审查快照，待满足前置依赖后再读回。
 - 原精简 PR [#37](https://github.com/deosiree/cursor-config/pull/37) 已合入 `main`（`fb7f8d8`）；#23 的复验修正独立审查。
 - 原精简交付记录：I-01 的十片覆盖冻结基线 733 条路径，无遗漏、重复或多余；I-02 的 5×5 结构见 `design-matrix.md`；E-01 的 12 次有效执行、12 组单评委盲评和计票已归档，G-04 另有 H05/H06 r03 留出评测；I-03 记录候选选择与 C-13 的单独授权；I-04 至 I-06 当时的实施及终验见 `final-audit.md`，G-05 在记录范围内仍为 `partial`。
 - 依赖事实源：下方 Issue 表；Mermaid 图只作展示
@@ -19,9 +19,9 @@
 ## 节点与依赖
 
 | Local ID | GitHub Issue | 标题/职责 | Goal IDs | Blocked by | Wave | 并行组 | 文件所有权 | 本地执行 | GitHub |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | I-01 | [#22](https://github.com/deosiree/cursor-config/issues/22) | 十个互斥路径分片并行盘点全部跟踪技能文件 | G-01 | — | 1 | A-01..A-10 / 最多 3 个子代理同时运行 | `inventory/part-01.md`..`part-10.md` | `completed` | `closed` |
-| I-02 | [#23](https://github.com/deosiree/cursor-config/issues/23) | 单一协调节点归并证据，提取 FR/DP 并建立基线与候选矩阵 | G-01, G-02 | I-01 | 2 | 协调者汇总，矩阵/比较文档分别单写 | `design-matrix.md`、`candidate-comparisons.md`（候选长名单） | [5×5 复验及交付](issues/I-02/develop.md) | `In review` |
+| I-02 | [#23](https://github.com/deosiree/cursor-config/issues/23) | 单一协调节点归并证据，提取 FR/DP 并建立基线与候选矩阵 | G-01, G-02 | I-01 | 2 | 协调者汇总，矩阵/比较文档分别单写 | `design-matrix.md`、`candidate-comparisons.md`（候选长名单） | [5×5 复验及交付](issues/I-02/develop.md) | Issue：`In review`（open）；PR [#48](https://github.com/deosiree/cursor-config/pull/48)：open / `awaiting_review` |
 | I-03 | [#24](https://github.com/deosiree/cursor-config/issues/24) | 并列比较重叠/弱能力候选、定向评测并提交用户勾选保留项 | G-02, G-03, G-04, G-07 | I-02 | 3 | 独立候选簇，最多 3 个并发评测 | `evaluations/<cluster>/**`、`candidate-comparisons.md`（单写者汇总） | `completed_with_user_choices` | `In review` |
 | I-04 | [#25](https://github.com/deosiree/cursor-config/issues/25) | 仅按用户逐组勾选结果删除冗余/弱技能并调整局部父子路由 | G-03, G-04, G-07 | I-03 + 候选保留决策门 | 4 | 仅对互斥技能目录使用独立工作区 | `*-skills/<user-approved-paths>/**` | `completed` | `In review` |
 | I-05 | [#26](https://github.com/deosiree/cursor-config/issues/26) | 单写者汇总入口、发现说明、共享索引和登记 | G-05, G-06 | I-04 | 5 | Fan-in 单写者 | `agents.md`、`README.md`、`.gitmodules`、共享路由/索引 | `completed_with_G-05_scope_limit` | `In review` |

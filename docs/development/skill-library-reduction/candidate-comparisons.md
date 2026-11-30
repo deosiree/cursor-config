@@ -66,10 +66,10 @@
 
 ## 保留能力基准与候选 FR/DP 直接映射
 
-映射沿用 [[docs/development/skill-library-reduction/design-matrix.md]] 的 5×5 FR1–FR5 / DP1–DP5 定义。下列候选列出其直接承载的 FR 与 DP；通用规则 DP2 对 FR3–FR5 的系统级约束仍按设计矩阵记录，不重复算作每个候选的直接改动。FR1、FR2 是保留能力基准，不虚构对应的删减候选。
+映射沿用 [[docs/development/skill-library-reduction/design-matrix.md]] 的 5×5 FR1–FR5 / DP1–DP5 定义。下列候选列出其直接承载的 FR 与 DP；通用规则 DP2 对 FR3–FR5 的系统级约束仍按设计矩阵记录，不重复算作每个候选的直接改动。FR1、FR2 的直接保留入口作为基准候选能力纳入验收，不虚构对应的删减候选 ID。
 
-- **FR1 / DP1 — 取得并更新助手配置：** 根 `README.md` 的快速开始可克隆仓库（`git clone`），并说明按平台添加单个 Skill 目录；这是当前真实获取/安装入口。
-- **FR2 / DP2 — 遵守当前适用规则：** `agents.md` 提供技能适用判断、优先级、发现顺序和唯一规则源；`CHATGPT.md`、`GEMINI.md`、`CLAUDE.md`、`.cursorrules`、`.codexrules` 承载模型/工具入口适配。此项没有被列为删减组。
+- **FR1 / DP1 — 取得并更新助手配置：** 根 `README.md` 的快速开始提供克隆入口，并说明在本地仓库根目录运行 `git pull --ff-only` 获取更新；添加单个 Skill 时按平台说明同步更新。这是当前可执行的获取/更新入口。
+- **FR2 / DP2 — 遵守当前适用规则：** 保留能力候选基准为 `agents.md` 与 `system-skills/my-skills/SKILL.md`；前者提供技能适用判断、优先级、发现顺序和唯一规则源，后者承载 B 端编码规则。`CHATGPT.md`、`GEMINI.md`、`CLAUDE.md`、`.cursorrules`、`.codexrules` 承载模型/工具入口适配。此项没有被列为删减组，也不新增删减候选 ID。
 - **FR3 / DP3 — 工程或领域实现与验证：** 保留的 `speckit-specify` / `speckit-loop`、`translateTool-skills/translate/SKILL.md`、`nebula-skills/gen-perms-apis/feature-skills/路由鉴权迭代剥离匹配/SKILL.md`、UI v2 流程及 `vue-skills/` 提供可执行任务流程；单个候选结果不替代该 FR 的完整覆盖。
 - **FR4 / DP4 — 配置版本、审查与 PR 交付：** `git-skills/issue-pr-loop/` 保留 Issue/PR 的追溯、审查和交付流程。候选 C-20 的 Git 子流程直接映射到此 FR。
 - **FR5 / DP5 — Skill 生命周期：** `agent-skills/write-skill/SKILL.md` 与 `darwin-skill/` 保留 Skill 创建、升级、评估和改进流程；C-01 至 C-03 涉及生命周期模板或入口，不能仅因目录/入口重叠而认定整个 FR 可删。

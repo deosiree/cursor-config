@@ -3,8 +3,8 @@
 ## 状态与锚点
 
 - 复验基线：`main@35d7794`；交付分支：`docs/issue-23-fr-dp-5x5` → `main`
-- 当前状态：本地文档验收通过，准备创建 PR；PR 远端读回后更新为 `awaiting_review`
-- GitHub：[Issue #23](https://github.com/deosiree/cursor-config/issues/23)；前置 [#22](https://github.com/deosiree/cursor-config/issues/22) 已关闭
+- 当前状态：Issue #23 仍为 open / `In review`；PR [#48](https://github.com/deosiree/cursor-config/pull/48) 保持 open，按独立审查反馈修正并复验后停在 `awaiting_review`。
+- GitHub：[Issue #23](https://github.com/deosiree/cursor-config/issues/23)；PR [#48](https://github.com/deosiree/cursor-config/pull/48)；前置 [#22](https://github.com/deosiree/cursor-config/issues/22) 已关闭
 - Goal：[[../../goal.md]]（baseline `1`）
 - 图谱：[[../../issue-graph.md]]
 - Goal 验收 ID：`G-01, G-02`
@@ -44,6 +44,22 @@
 | `node scripts/check-skill-inventory-coverage.mjs` | 通过；733 条冻结基线路径在十份分片中各出现一次。 |
 | `git diff --check` | 退出码 0。 |
 | 候选映射定向解析 | 28 个唯一候选 ID 与映射行一一对应，FR1–FR5 均有保留能力锚点，9 张 Markdown 表格列数一致，本地链接可解析；矩阵为 5×5、主对角线全 `X`、上三角全 `0`。 |
+
+## 独立审查意见处理与复验
+
+- **FR1 / DP1：** README 快速开始补充本地仓库运行 `git pull --ff-only` 的更新步骤，矩阵与候选映射引用该可执行入口；5×5 定义和矩阵数值不变。
+- **FR2 / DP2：** 候选映射明确将 `agents.md` 与 `system-skills/my-skills/SKILL.md` 作为保留能力基准，不新增删减候选 ID。
+- **Issue 图谱：** 依赖表分隔行补齐 10 列；#23 仍为 open / `In review`，PR #48 为 open / `awaiting_review`。
+
+| 命令 / 检查 | 审查反馈修正后的结果 |
+| --- | --- |
+| `npm run test:axiomatic` | 23 项通过，0 失败。 |
+| `npm run axiomatic:check` | L1 静态检查通过；0 阻塞，12 项为已登记基线。 |
+| `node scripts/check-write-skill-routing-direction.mjs` | 通过；339 份 write-skill Markdown、17 条路由边无环，矩阵为 5×5 下三角。 |
+| `node scripts/check-skill-inventory-coverage.mjs` | 通过；733 条冻结基线路径在十份分片中各出现一次。 |
+| 候选与 Markdown 定向解析 | 28 个唯一候选映射 ID，FR1–FR5 均有保留能力锚点；五份目标文档共 18 张表格列数一致，本地链接有效。 |
+| `node scripts/pr-hygiene-check.mjs --base origin/main --mode=warn` | 通过，未发现告警。 |
+| `git diff --check` | 退出码 0。 |
 
 ## 原精简交付记录
 
