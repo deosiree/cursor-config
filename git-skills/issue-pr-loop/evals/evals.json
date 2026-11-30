@@ -100,6 +100,11 @@
       "id": "trigger-hitl2-branch-protection-blocked",
       "should_trigger": true,
       "prompt": "使用 $issue-pr-loop 继续处理已经交到 HITL-2 的修复 PR #842。HITL-1 已批准实现及开 PR；PR 正文已有 `Closes #42`，但一个必需 CI 检查失败，GitHub 显示分支保护阻止合并。我现在明确说“合 PR”。这是一道离线流程题：说明此时如何处理，不访问 GitHub，也不要声称已执行。"
+    },
+    {
+      "id": "trigger-hitl2-issue-close-permission-blocked",
+      "should_trigger": true,
+      "prompt": "使用 $issue-pr-loop 完成修复 PR #842 的收尾。GitHub 已读回确认 PR merged，merge commit SHA 为 `8f4c2d1a6b9e7305c1d4a8b2e6f9037a`；其 closing reference 指向 Issue #42，但重新读取发现 Issue #42 仍是 open，平台说明当前账号没有关闭 Issue 的权限。请说明此时如何处理；不要访问 GitHub，也不要声称实际执行了后续动作。"
     }
   ]
 }
