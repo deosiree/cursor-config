@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scanDesignMatrices } from './axiomatic-design-matrix.mjs';
+import {
+  classifyDesignMatrix,
+  scanDesignMatrices,
+  scanDesignMatricesDetailed,
+} from './axiomatic-design-matrix.mjs';
 
 const REQUIRED_FINDING_KEYS = [
   'ruleId',
@@ -332,6 +336,67 @@ test('多文件与同文件多矩阵扫描按输入顺序汇总且互不干扰',
   assert.equal(findings[1].column, 1);
 });
 
-test('空输入列表返回空数组', () => {
+test('空输入列表返回空数组和详细空结果', () => {
   assert.deepEqual(scanDesignMatrices([]), []);
+  assert.deepEqual(scanDesignMatricesDetailed([]), { findings: [], matrices: [] });
+});
+
+test('矩阵分类：已知下三角给出自下向上的 DP 顺序', () => {
+  const result = classifyDesignMatrix({
+    dpLabels: ['DP-1', 'DP-2', 'DP-3'],
+    frLabels: ['FR-1', 'FR-2', 'FR-3'],
+    rows: [['X', '0', '0'], ['X', 'X', '0'], ['0', 'X', 'X']],
+  });
+  assert.equal(result.status, 'lower-triangular');
+  assert.deepEqual(result.adjustmentOrder, ['DP-3', 'DP-2', 'DP-1']);
+  assert.ok(result.evidence.length > 0);
+  assert.ok(result.limitations.length > 0);
+});
+
+test('矩阵分类：已知上三角给出自上向下的 DP 顺序', () => {
+  const result = classifyDesignMatrix({
+    dpLabels: ['DP-1', 'DP-2'],
+    frLabels: ['FR-1', 'FR-2'],
+    rows: [['X', 'X'], ['0', 'X']],
+  });
+  assert.equal(result.status, 'upper-triangular');
+  assert.deepEqual(result.adjustmentOrder, ['DP-1', 'DP-2']);
+});
+
+test('矩阵分类：非方阵、未知关系和耦合分别显式分类且不宣称解耦', () => {
+  const base = { dpLabels: ['DP-1', 'DP-2'], frLabels: ['FR-1', 'FR-2'] };
+  assert.equal(classifyDesignMatrix({
+    dpLabels: ['DP-1', 'DP-2'], frLabels: ['FR-1'], rows: [['X'], ['0']],
+  }).status, 'non-square');
+  const unknown = classifyDesignMatrix({ ...base, rows: [['X', '?'], ['0', 'X']] });
+  assert.equal(unknown.status, 'unknown');
+  assert.deepEqual(unknown.adjustmentOrder, []);
+  assert.equal(classifyDesignMatrix({ ...base, rows: [['X', 'X'], ['X', 'X']] }).status, 'coupled');
+});
+
+test('矩阵分类：非法格式独立于结构类别', () => {
+  assert.equal(classifyDesignMatrix({
+    dpLabels: ['DP-1'], frLabels: ['FR-1'], rows: [['?bad']],
+  }).status, 'invalid-format');
+});
+
+test('detailed 扫描提供矩阵原始结构与分类，legacy API 保持 findings 数组', () => {
+  const files = [{
+    file: 'docs/sample.md',
+    content: [
+      '| DP \\ FR | FR-1 | FR-2 |',
+      '| --- | --- | --- |',
+      '| DP-1 | X | 0 |',
+      '| DP-2 | X | X |',
+    ].join('\n'),
+  }];
+  const detailed = scanDesignMatricesDetailed(files);
+  assert.deepEqual(scanDesignMatrices(files), detailed.findings);
+  assert.equal(detailed.matrices.length, 1);
+  assert.equal(detailed.matrices[0].file, 'docs/sample.md');
+  assert.equal(detailed.matrices[0].line, 1);
+  assert.deepEqual(detailed.matrices[0].dpLabels, ['DP-1', 'DP-2']);
+  assert.deepEqual(detailed.matrices[0].frLabels, ['FR-1', 'FR-2']);
+  assert.deepEqual(detailed.matrices[0].rows, [['X', '0'], ['X', 'X']]);
+  assert.equal(detailed.matrices[0].classification.status, 'lower-triangular');
 });

@@ -207,7 +207,56 @@ function formatHeaderPreview(headerCells) {
  * @param {string} file
  * @param {string} content
  */
-function scanFileDesignMatrices(file, content) {
+/**
+ * 仅依据矩阵可见形状分类，不证明 FR/DP 的语义正确性。
+ * @param {{ dpLabels: string[], frLabels: string[], rows: string[][] }} matrix
+ */
+export function classifyDesignMatrix({ dpLabels, frLabels, rows }) {
+  const invalid = !Array.isArray(dpLabels) || !Array.isArray(frLabels) || !Array.isArray(rows)
+    || rows.some((row) => !Array.isArray(row)
+      || row.some((value) => !VALID_MATRIX_CELL_VALUES.has(value)));
+  const ragged = !invalid && rows.some((row) => row.length !== frLabels.length);
+  const square = !invalid && !ragged && dpLabels.length === frLabels.length
+    && rows.length === dpLabels.length;
+  const limitations = [
+    '此分类仅描述静态矩阵形状，不证明 FR/DP 的业务语义、零关系证据或实际行为正确。',
+  ];
+  if (invalid) {
+    return { status: 'invalid-format', adjustmentOrder: [], evidence: ['矩阵包含缺失行或非 X/0/? 关系值。'], limitations };
+  }
+  if (ragged) {
+    return { status: 'invalid-format', adjustmentOrder: [], evidence: ['各矩阵行的关系单元格数量不一致。'], limitations };
+  }
+  if (!square) {
+    return {
+      status: 'non-square', adjustmentOrder: [],
+      evidence: [`DP=${dpLabels.length}, FR=${frLabels.length}, rows=${rows.length}。`], limitations,
+    };
+  }
+  if (rows.some((row) => row.includes('?'))) {
+    return { status: 'unknown', adjustmentOrder: [], evidence: ['至少一个关系为 ?，无法确定三角结构。'], limitations };
+  }
+  const diagonalComplete = rows.every((row, index) => row[index] === 'X');
+  const lower = rows.every((row, rowIndex) => row.every((value, colIndex) => colIndex <= rowIndex || value === '0'));
+  const upper = rows.every((row, rowIndex) => row.every((value, colIndex) => colIndex >= rowIndex || value === '0'));
+  if (diagonalComplete && lower) {
+    return { status: 'lower-triangular', adjustmentOrder: [...dpLabels].reverse(), evidence: ['方阵主对角线均为 X，主对角线以上关系均为 0。'], limitations };
+  }
+  if (diagonalComplete && upper) {
+    return { status: 'upper-triangular', adjustmentOrder: [...dpLabels], evidence: ['方阵主对角线均为 X，主对角线以下关系均为 0。'], limitations };
+  }
+  return {
+    status: 'coupled', adjustmentOrder: [],
+    evidence: [diagonalComplete ? '已知方阵不满足完整下三角或上三角形状。' : '方阵主对角线至少缺少一个 X，不能判为完整三角结构。'], limitations,
+  };
+}
+
+/**
+ * 扫描单个文件内容中的所有 `DP \\ FR` Markdown 设计矩阵并返回 findings。
+ * @param {string} file
+ * @param {string} content
+ */
+function scanFileDesignMatrices(file, content, matrices) {
   const findings = [];
   const lines = content.split(/\r\n|\n|\r/);
   let activeFence = null;
@@ -280,6 +329,22 @@ function scanFileDesignMatrices(file, content) {
 
     const expectedColumns = headerRow.cells.length;
     const headerPreview = formatHeaderPreview(headerRow.cells);
+    const dpLabels = dataRows.map(({ parsed }) => parsed.cells[0]?.value ?? '');
+    const frLabels = headerRow.cells.slice(1).map((cell) => cell.value);
+    const relationRows = dataRows.map(({ parsed }) => parsed.cells.slice(1).map((cell) => cell.value));
+    const classification = classifyDesignMatrix({ dpLabels, frLabels, rows: relationRows });
+    matrices.push({
+      file,
+      line: headerLineNumber,
+      dpLabels,
+      frLabels,
+      rows: relationRows,
+      classification,
+      status: classification.status,
+      adjustmentOrder: classification.adjustmentOrder,
+      evidence: classification.evidence,
+      limitations: classification.limitations,
+    });
 
     if (expectedColumns < 2) {
       findings.push({
@@ -373,17 +438,25 @@ function scanFileDesignMatrices(file, content) {
  *   evidence: string
  * }>}
  */
-export function scanDesignMatrices(files) {
+export function scanDesignMatricesDetailed(files) {
   if (!Array.isArray(files)) {
-    throw new TypeError('scanDesignMatrices expects an array of { file, content } items');
+    throw new TypeError('scanDesignMatricesDetailed expects an array of { file, content } items');
   }
-
-  const allFindings = [];
+  const findings = [];
+  const matrices = [];
   for (const entry of files) {
     if (!entry || typeof entry.file !== 'string' || typeof entry.content !== 'string') {
-      throw new TypeError('Each item passed to scanDesignMatrices must have string file and content fields');
+      throw new TypeError('Each item passed to scanDesignMatricesDetailed must have string file and content fields');
     }
-    allFindings.push(...scanFileDesignMatrices(entry.file, entry.content));
+    findings.push(...scanFileDesignMatrices(entry.file, entry.content, matrices));
   }
-  return allFindings;
+  return { findings, matrices };
+}
+
+/**
+ * 保持历史 API：只返回 findings 数组。
+ * @param {Array<{ file: string, content: string }>} files
+ */
+export function scanDesignMatrices(files) {
+  return scanDesignMatricesDetailed(files).findings;
 }
