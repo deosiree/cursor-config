@@ -5,8 +5,8 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../../..');
 const workflowDir = resolve(root, '.github/workflows');
-const legacyRequiredCheck = 'Issue PR Loop repository contract tests';
-const localizedTransitionCheck = 'Issue PR Loop 合约测试';
+const retiredRequiredCheck = 'Issue PR Loop repository contract tests';
+const requiredCheck = 'Issue PR Loop 合约测试';
 const hasChinese = /\p{Script=Han}/u;
 
 function scalar(value) {
@@ -77,27 +77,22 @@ test('所有 GitHub Actions 工作流标题、任务名与步骤名均为中文'
     }
   }
 
-  const legacyChecks = allJobNames.filter(({ name }) => name === legacyRequiredCheck);
-  if (legacyChecks.length > 0) {
-    assert.equal(legacyChecks.length, 1, '旧必需状态只能在迁移工作流中保留一份');
-    assert.ok(
-      ['issue-pr-loop-validation.yml', 'issue-pr-loop-contract.yml'].includes(legacyChecks[0].file),
-      '旧必需状态只能出现在 Issue PR Loop 合约工作流中',
-    );
-    assert.equal(
-      allJobNames.filter(({ name }) => name === localizedTransitionCheck).length,
-      1,
-      '保留旧必需状态时，必须同时生成中文过渡状态',
-    );
-    const legacyWorkflowText = readFileSync(resolve(workflowDir, legacyChecks[0].file), 'utf8');
-    assert.ok(legacyWorkflowText.includes('needs: validate'), '中文状态必须依赖旧必需状态');
-    assert.ok(legacyWorkflowText.includes('VALIDATION_RESULT: ${{ needs.validate.result }}'));
-    assert.ok(legacyWorkflowText.includes('if [[ "$VALIDATION_RESULT" != "success" ]]'));
-    assert.ok(legacyWorkflowText.includes('exit 1'));
-  }
+  assert.equal(
+    allJobNames.filter(({ name }) => name === retiredRequiredCheck).length,
+    0,
+    '不得再报告旧英文必需状态',
+  );
+  const requiredChecks = allJobNames.filter(({ name }) => name === requiredCheck);
+  assert.equal(requiredChecks.length, 1, '必需检查必须使用唯一的中文合约状态');
+  assert.equal(requiredChecks[0].file, 'issue-pr-loop-validation.yml');
+  const requiredWorkflow = readFileSync(resolve(workflowDir, requiredChecks[0].file), 'utf8');
+  assert.match(
+    requiredWorkflow,
+    /node --test git-skills\/issue-pr-loop\/tests\/specify-integration\.test\.mjs git-skills\/issue-pr-loop\/tests\/ci-workflow-names\.test\.mjs/,
+  );
+  assert.doesNotMatch(requiredWorkflow, /needs: validate|VALIDATION_RESULT|localized-check/);
 
   for (const { file, name } of allJobNames) {
-    if (name === legacyRequiredCheck) continue;
     assertChineseName(name, file + ' 任务名称');
   }
 });

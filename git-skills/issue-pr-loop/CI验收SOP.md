@@ -34,7 +34,7 @@ node --test agent-skills/muti-agents/scripts/generic-routing-boundary.test.mjs
 
 ## 查看结果
 
-在 GitHub 仓库打开 **Actions**，进入 **Issue PR Loop 合约检查**，选择对应的合并请求运行记录，再查看 **Issue PR Loop 合约测试**。迁移期间，旧必需状态 **Issue PR Loop repository contract tests** 仍会与中文状态同时出现，二者都必须成功；切换规则集后将移除旧状态。
+在 GitHub 仓库打开 **Actions**，进入 **Issue PR Loop 合约检查**，选择对应的合并请求运行记录，再查看 **Issue PR Loop 合约测试**。PR 的 **Checks** 区域显示同名状态。
 
 - `success`：本文件列出的六项检查全部通过。
 - `failure`：打开失败的 step 日志，根据断言错误修复配置或资产，再向同一个 PR 推送更新；更新会触发新一轮检查。
@@ -42,6 +42,6 @@ node --test agent-skills/muti-agents/scripts/generic-routing-boundary.test.mjs
 
 ## 合并门禁
 
-仓库 ruleset **Require Issue PR Loop CI on main** 仅作用于 `refs/heads/main`。中文状态在迁移验证期间与当前必需状态使用同一测试结果；完成迁移后，ruleset 要求由 GitHub Actions App（`integration_id: 15368`）报告名为 **Issue PR Loop 合约测试** 的成功状态。检查失败、缺失或 PR 落后于 `main` 时，GitHub 不允许合并；更新分支后必须重新通过检查。
+仓库 ruleset **Require Issue PR Loop CI on main** 仅作用于 `refs/heads/main`，并要求由 GitHub Actions App（`integration_id: 15368`）报告名为 **Issue PR Loop 合约测试** 的成功状态。检查失败、缺失或 PR 落后于 `main` 时，GitHub 不允许合并；更新分支后必须重新通过检查。
 
 此门禁只覆盖上表中的配置回归检查。完整仓库测试、构建、类型检查、Lint、功能集成测试和安全/性能验证仍需按具体 PR 的验收计划执行并单独记录。
