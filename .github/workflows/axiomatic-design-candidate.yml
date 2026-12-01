@@ -1,0 +1,90 @@
+name: Axiomatic Design Candidate Report
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  axiomatic-design-candidate:
+    name: Axiomatic Design Candidate Report (informational)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request merge commit
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run candidate report
+        id: report
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CANDIDATE_SHA: ${{ github.sha }}
+          REPORT_PATH: ${{ runner.temp }}/axiomatic-design-candidate.md
+        run: npm run axiomatic:report -- --base "$BASE_SHA" --head "$CANDIDATE_SHA" --summary-file "$REPORT_PATH"
+      - name: Upload complete candidate report
+        id: upload-report
+        if: ${{ always() && steps.report.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: axiomatic-design-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/axiomatic-design-candidate.md
+          if-no-files-found: error
+      - name: Write bounded job summary
+        if: ${{ always() }}
+        env:
+          REPORT_OUTCOME: ${{ steps.report.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.upload-report.outcome }}
+          REPORT_PATH: ${{ runner.temp }}/axiomatic-design-candidate.md
+          REPORT_URL: ${{ steps.upload-report.outputs.artifact-url }}
+        run: |
+          write_incomplete_summary() {
+            printf '## 公理设计候选评估\n\n**评估未完成**：%s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          if [[ "$REPORT_OUTCOME" != "success" || "$UPLOAD_OUTCOME" != "success" ]]; then
+            write_incomplete_summary "评估或报告归档步骤未成功，请查看本次运行日志。"
+            exit 1
+          fi
+
+          if [[ ! -s "$REPORT_PATH" ]]; then
+            write_incomplete_summary "完整报告文件缺失，请查看本次运行日志。"
+            exit 1
+          fi
+
+          first_line=$(head -n 1 "$REPORT_PATH" || true)
+          if [[ ! "$first_line" =~ ^#[[:space:]]+.+$ ]]; then
+            write_incomplete_summary "报告标题缺失，请查看本次运行日志。"
+            exit 1
+          fi
+
+          status=$(grep '^评估状态：' "$REPORT_PATH" || true)
+          case "$status" in
+            '评估状态：发现关系变化'|'评估状态：未发现关系变化'|'评估状态：未评估') ;;
+            *)
+              write_incomplete_summary "报告评估状态缺失、重复或无法识别，请查看本次运行日志。"
+              exit 1
+              ;;
+          esac
+
+          if [[ ! "$REPORT_URL" =~ ^https://github\.com/[A-Za-z0-9._/-]+(\?[A-Za-z0-9._/?&=%-]+)?$ ]]; then
+            write_incomplete_summary "报告归档链接缺失或无效，请查看本次运行日志。"
+            exit 1
+          fi
+
+          summary=$(printf '## 公理设计候选评估\n\n%s（仅报告，不阻断）。\n\n[下载完整 Markdown 报告](%s)' "$status" "$REPORT_URL")
+          SUMMARY_MAX_BYTES=4096
+          summary_bytes=$(LC_ALL=C printf '%s' "$summary" | wc -c)
+          if (( summary_bytes + 1 > SUMMARY_MAX_BYTES )); then
+            write_incomplete_summary "Summary 超过大小上限，请查看本次运行日志。"
+            exit 1
+          fi
+
+          printf '%s\n' "$summary" >> "$GITHUB_STEP_SUMMARY"

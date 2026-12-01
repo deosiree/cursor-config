@@ -147,3 +147,23 @@ node scripts/axiomatic-design-check.mjs
   1. `npm run test:axiomatic`
   2. `npm run axiomatic:check`
 - **诊断输出**：失败时在终端与 GitHub Actions 中输出可定位的修复建议、Annotation 与 Job Summary，并控制摘录长度，避免泄露超长原文。
+
+## PR 候选矩阵与差异报告（#49）
+
+从 PR 的 **Checks → Axiomatic Design Candidate Report (informational) → Details** 进入本次 Actions，点击 **Summary** 里的「下载完整 Markdown 报告」，或从 **Artifacts** 下载。报告基线是 PR 事件记录的目标分支 SHA，候选是 GitHub 为本次 PR 生成的合并提交；两版 SHA 均写入报告。
+
+```bash
+# 在仓库根目录比较两个已存在的 Git 版本（需包含目标提交）
+npm run axiomatic:report -- --base origin/main --head HEAD --summary-file axiomatic-candidate.md
+npm run test:axiomatic:report
+```
+
+不传 `--summary-file` 时输出到终端。命令读取 Git 提交内容，不使用工作区里未提交的文件。若本地也要复现合入效果，将 `--head` 指向与该基线合并后的提交。
+
+首版覆盖 `写skill` 的根入口、意图层和功能层派发，是[已确认 FR5/DP5](skill-library-reduction/design-matrix.md) 的局部评估。报告用两版职责和路由定义生成矩阵，给出变化单元格、调用文件及行号、回派环和修复建议。`X` 有影响证据，`0` 表示在已覆盖的派发中核对未发现该依赖，`?` 表示证据不足；未建模或不能映射的改动单列为「未评估」。
+
+矩阵按 DP 行、FR 列排列。已知下三角从最下方 DP 向上调整，上三角从最上方开始；有 `?` 时不判定确定性解耦。分层关系和具体调用环分别显示，报告不代表实际执行过 Skill。
+
+首版按行识别派发；将指令与目标拆在不同行时，无法合并为一条调用证据。发生这类未能映射的改动时，查看「证据不足与未评估」。
+
+关系变化与新增耦合只记入候选报告。生成或归档失败会让该检查失败，摘要标记「评估未完成」。既有静态检查仍独立按精确 baseline 判定新增问题。
