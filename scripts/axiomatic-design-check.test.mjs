@@ -560,8 +560,8 @@ test('diagnostics, GitHub annotations, and summary truncate overly long source t
 
   // CLI report
   const cliText = formatCliReport(mockResult);
-  assert.ok(cliText.includes('FAIL'));
-  assert.ok(cliText.includes('L1'));
+  assert.ok(cliText.includes('公理设计：全库静态检查（失败）'));
+  assert.ok(cliText.includes('一级静态结构'));
   assert.ok(cliText.includes('不证明'));
   assert.ok(cliText.includes('git-skills/long/SKILL.md:1:'));
   assert.ok(cliText.includes('common-skills/orphan-dir'));
@@ -580,8 +580,8 @@ test('diagnostics, GitHub annotations, and summary truncate overly long source t
 
   // GitHub summary
   const summary = formatGithubSummary(mockResult);
-  assert.ok(summary.includes('## Axiomatic Design Check'));
-  assert.ok(summary.includes('L1'));
+  assert.match(summary, /^## 公理设计：全库静态检查（失败）/);
+  assert.ok(summary.includes('一级静态结构'));
   assert.ok(summary.includes('不证明'));
   assert.ok(summary.includes('deprecated-phrase'));
   assert.ok(summary.includes('orphan-skill-shell'));

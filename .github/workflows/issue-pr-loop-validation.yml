@@ -1,5 +1,5 @@
-name: Issue PR Loop CI
-run-name: 'Issue PR Loop CI - PR #${{ github.event.pull_request.number }}'
+name: Issue PR Loop 合约检查
+run-name: 'Issue PR Loop 合约检查 · PR #${{ github.event.pull_request.number }}'
 
 on:
   pull_request:
@@ -14,13 +14,28 @@ jobs:
     name: Issue PR Loop repository contract tests
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pull request
+      - name: 检出合并请求
         uses: actions/checkout@v7
-      - name: Set up Node.js 22
+      - name: 配置 Node.js 22
         uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Run Spec Kit integration and Issue PR Loop metadata tests
-        run: node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs
-      - name: Check generic multi-agent routing boundary
+      - name: 运行 Spec Kit 集成与 Issue PR Loop 元数据测试
+        run: node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-names.test.mjs
+      - name: 检查通用多 Agent 路由边界
         run: node --test agent-skills/muti-agents/scripts/generic-routing-boundary.test.mjs
+
+  localized-check:
+    name: Issue PR Loop 合约测试
+    needs: validate
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 校验合约测试结果
+        env:
+          VALIDATION_RESULT: ${{ needs.validate.result }}
+        run: |
+          if [[ "$VALIDATION_RESULT" != "success" ]]; then
+            echo "::error::Issue PR Loop 合约测试未通过，不能报告中文状态。"
+            exit 1
+          fi

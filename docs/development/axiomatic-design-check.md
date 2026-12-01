@@ -150,7 +150,7 @@ node scripts/axiomatic-design-check.mjs
 
 ## PR 候选矩阵与差异报告（#49）
 
-从 PR 的 **Checks → Axiomatic Design Candidate Report (informational) → Details** 进入本次 Actions，点击 **Summary** 里的「下载完整 Markdown 报告」，或从 **Artifacts** 下载。报告基线是 PR 事件记录的目标分支 SHA，候选是 GitHub 为本次 PR 生成的合并提交；两版 SHA 均写入报告。
+从 PR 的 **Checks → 公理设计：本次合并请求差异评估 → Details（详细信息）** 进入本次 Actions，点击运行摘要里的「下载完整 Markdown 报告」，或从 **Artifacts** 下载。报告基线是 PR 事件记录的目标分支 SHA，候选是 GitHub 为本次 PR 生成的合并提交；两版 SHA 均写入报告。
 
 ```bash
 # 在仓库根目录比较两个已存在的 Git 版本（需包含目标提交）

@@ -62,7 +62,7 @@ const MATRIX_EXCLUDE_SEGMENTS = new Set([
   'suite-cases',
 ]);
 
-export const L1_SCOPE_NOTICE = '范围说明：本检查仅执行 L1 静态结构与格式校验，不证明完整 MIT 公理设计语义符合性。';
+export const L1_SCOPE_NOTICE = '范围说明：本检查仅执行一级静态结构与格式校验，不证明符合完整的 MIT 公理设计语义。';
 
 /**
  * 按字典序比较两个字符串。
@@ -944,26 +944,26 @@ function formatLocation(finding) {
  */
 export function formatCliReport(result) {
   const lines = [];
-  const status = result.passed ? 'PASS' : 'FAIL';
-  lines.push(`Axiomatic Design Check: ${status}`);
+  const status = result.passed ? '通过' : '失败';
+  lines.push(`公理设计：全库静态检查（${status}）`);
   lines.push(L1_SCOPE_NOTICE);
   lines.push(
-    `Scanned ${result.activeSkillFiles.length} active SKILL.md files across ${result.skillRoots.length} skill roots (${result.trackedFileCount} tracked files).`,
+    `扫描 ${result.activeSkillFiles.length} 个活跃 Skill 文件，覆盖 ${result.skillRoots.length} 个 Skill 分类目录（${result.trackedFileCount} 个 Git 跟踪文件）。`,
   );
   lines.push(
-    `Findings: total=${result.findings.length}, blocking=${result.newFindings.length}, baselined=${result.baselinedFindings.length}, resolved=${result.resolvedBaselineIds.length}`,
+    `问题总数：${result.findings.length}；新增阻塞问题：${result.newFindings.length}；基线允许的既有问题：${result.baselinedFindings.length}；已解决的基线条目：${result.resolvedBaselineIds.length}。`,
   );
 
   if (!result.baselineExists) {
-    lines.push(`Baseline: not found at ${result.baselinePath} (treated as empty baseline).`);
+    lines.push(`基线文件未找到：${result.baselinePath}（按空基线处理）。`);
   }
 
   if (result.newFindings.length > 0) {
     lines.push('');
-    lines.push('Blocking findings (not in baseline):');
+    lines.push('新增阻塞问题（不在基线中）：');
     for (const finding of result.newFindings) {
       lines.push(`- ${formatLocation(finding)} [${finding.ruleId}]`);
-      lines.push(`  ID: ${finding.id}`);
+      lines.push(`  编号：${finding.id}`);
       lines.push(`  问题: ${finding.detail}`);
       if (finding.evidence) {
         lines.push(`  证据: ${sanitizeEvidence(finding.evidence)}`);
@@ -975,7 +975,7 @@ export function formatCliReport(result) {
   if (result.resolvedBaselineIds.length > 0) {
     lines.push('');
     lines.push(
-      `已解决 ${result.resolvedBaselineIds.length} 条 baseline 历史欠账（自动消除，不影响通过）；可运行 --update-baseline 收紧上限。`,
+      `已解决 ${result.resolvedBaselineIds.length} 条基线记录中的历史问题（自动消除，不影响通过）；可运行 --update-baseline 收紧基线。`,
     );
   }
 
@@ -1059,8 +1059,8 @@ function escapeMarkdownCell(value, maxLength = MAX_EVIDENCE_LENGTH) {
  */
 export function formatGithubSummary(result) {
   const lines = [];
-  const badge = result.passed ? 'PASS' : 'FAIL';
-  lines.push(`## Axiomatic Design Check (${badge})`);
+  const status = result.passed ? '通过' : '失败';
+  lines.push(`## 公理设计：全库静态检查（${status}）`);
   lines.push('');
   lines.push(`> ${L1_SCOPE_NOTICE}`);
   lines.push('');
@@ -1068,16 +1068,16 @@ export function formatGithubSummary(result) {
   lines.push('| --- | --- |');
   lines.push(`| 活跃 Skill 数量 | ${result.activeSkillFiles.length} |`);
   lines.push(`| Git 跟踪文件数量 | ${result.trackedFileCount} |`);
-  lines.push(`| 当前 Findings 总数 | ${result.findings.length} |`);
-  lines.push(`| 新增阻塞 Findings | ${result.newFindings.length} |`);
-  lines.push(`| Baseline 豁免 Findings | ${result.baselinedFindings.length} |`);
-  lines.push(`| 已解决 Baseline 条目 | ${result.resolvedBaselineIds.length} |`);
+  lines.push(`| 当前问题总数 | ${result.findings.length} |`);
+  lines.push(`| 新增阻塞问题 | ${result.newFindings.length} |`);
+  lines.push(`| 基线允许的既有问题 | ${result.baselinedFindings.length} |`);
+  lines.push(`| 已解决的基线条目 | ${result.resolvedBaselineIds.length} |`);
 
   if (result.newFindings.length > 0) {
     lines.push('');
-    lines.push('### 新增阻塞 Findings');
+    lines.push('### 新增阻塞问题');
     lines.push('');
-    lines.push('| Rule | 位置 | 问题说明 | 证据（截断） | 修复建议 |');
+    lines.push('| 规则 | 位置 | 问题说明 | 证据（截断） | 修复建议 |');
     lines.push('| --- | --- | --- | --- | --- |');
     for (const finding of result.newFindings) {
       lines.push(
@@ -1086,13 +1086,13 @@ export function formatGithubSummary(result) {
     }
   } else {
     lines.push('');
-    lines.push('当前无新增阻塞 findings，满足精确 baseline 子集约束。');
+    lines.push('当前无新增阻塞问题；发现的问题均在基线记录中。');
   }
 
   if (result.resolvedBaselineIds.length > 0) {
     lines.push('');
     lines.push(
-      `> 本次已解决 ${result.resolvedBaselineIds.length} 条 baseline 历史欠账，可运行 \`node scripts/axiomatic-design-check.mjs --update-baseline\` 收紧 baseline。`,
+      `> 本次已解决 ${result.resolvedBaselineIds.length} 条基线记录的历史欠账，可运行 \`node scripts/axiomatic-design-check.mjs --update-baseline\` 收紧基线。`,
     );
   }
 
