@@ -32,7 +32,7 @@
 
 - C-13 公开 Git 历史中凭据的后台吊销/轮换状态未核实；用户明确表示该状态可忽略且不阻塞交付。未读取、输出或使用凭据，未访问真实账号。
 - 没有重跑 E-01 或已消费的 holdout；G-04 使用独立的 r03 H05/H06 留出任务。没有调用外部供应商、飞书或生产 API。
-- PR #37 与 PR #48 已合并至 `main`。本次 #27 文档 PR 尚待创建后读回；Issue #27 在本终验记录提交前仍为 `In review`。
+- PR #37 与 PR #48 已合并至 `main`。本次终验 PR [#51](https://github.com/deosiree/cursor-config/pull/51) 已读回：base `main`、head `docs/issue-27-final-audit`、状态 `open` / `awaiting_review`；正文含 `Closes #27`。Issue #27 仍为 `In review`，合并前不关闭。
 
 ## 验证记录
 

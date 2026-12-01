@@ -6,7 +6,7 @@
 - 仓库：`deosiree/cursor-config`
 - 诊断基线：`main@22cce36`
 - 预期 PR 目标：`main`（用户已授权推送功能分支并创建 PR；禁止合并）
-- 远端复验状态（2026-12-01 读回）：#22–#26 均为 closed / `Done`；#23 的 5×5 矩阵修正由 [PR #48](https://github.com/deosiree/cursor-config/pull/48) 合并交付。#27 为当前终验节点，最终记录 PR 创建后停在 HITL-2。
+- 远端复验状态（2026-12-01 读回）：#22–#26 均为 closed / `Done`；#23 的 5×5 矩阵修正由 [PR #48](https://github.com/deosiree/cursor-config/pull/48) 合并交付。#27 最终验收 PR [#51](https://github.com/deosiree/cursor-config/pull/51) 已创建并读回，base `main`，状态 `open` / `awaiting_review`；Issue 保持 `In review`，合并后才关闭。
 - 原精简 PR [#37](https://github.com/deosiree/cursor-config/pull/37) 已合入 `main`（`fb7f8d8`）；#23 的复验修正独立审查。
 - 原精简交付记录：I-01 的十片覆盖冻结基线 733 条路径，无遗漏、重复或多余；I-02 的 5×5 结构见 `design-matrix.md`；E-01 的 12 次有效执行、12 组单评委盲评和计票已归档，G-04 另有 H05/H06 r03 留出评测；I-03 记录候选选择与 C-13 的单独授权；I-04 至 I-06 当时的实施及终验见 `final-audit.md`，G-05 在记录范围内仍为 `partial`。
 - 依赖事实源：下方 Issue 表；Mermaid 图只作展示
@@ -25,7 +25,7 @@
 | I-03 | [#24](https://github.com/deosiree/cursor-config/issues/24) | 并列比较重叠/弱能力候选、定向评测并提交用户勾选保留项 | G-02, G-03, G-04, G-07 | I-02 | 3 | 独立候选簇，最多 3 个并发评测 | `evaluations/<cluster>/**`、`candidate-comparisons.md`（单写者汇总） | `completed_with_user_choices` | closed / `Done` |
 | I-04 | [#25](https://github.com/deosiree/cursor-config/issues/25) | 仅按用户逐组勾选结果删除冗余/弱技能并调整局部父子路由 | G-03, G-04, G-07 | I-03 + 候选保留决策门 | 4 | 仅对互斥技能目录使用独立工作区 | `*-skills/<user-approved-paths>/**` | `completed_with_G-06_exception` | closed / `Done` |
 | I-05 | [#26](https://github.com/deosiree/cursor-config/issues/26) | 单写者汇总入口、发现说明、共享索引和登记 | G-05, G-06 | I-04 | 5 | Fan-in 单写者 | `agents.md`、`README.md`、`.gitmodules`、共享路由/索引 | `completed_with_G-05/G-06_exceptions` | closed / `Done` |
-| I-06 | [#27](https://github.com/deosiree/cursor-config/issues/27) | 复核最终矩阵、能力覆盖、用户选择、资料保留和全库有效引用 | G-01..G-07 | I-05 | 6 | 多只读检查，单一验收汇总 | `final-audit.md`、`design-matrix.md`（如需纠正仅协调者写） | `completed_with_G-05/G-06_exceptions` | open / `In review`；最终 PR 待读回 |
+| I-06 | [#27](https://github.com/deosiree/cursor-config/issues/27) | 复核最终矩阵、能力覆盖、用户选择、资料保留和全库有效引用 | G-01..G-07 | I-05 | 6 | 多只读检查，单一验收汇总 | `final-audit.md`、`design-matrix.md`（如需纠正仅协调者写） | `completed_with_G-05/G-06_exceptions` | Issue open / `In review`；PR [#51](https://github.com/deosiree/cursor-config/pull/51) open / `awaiting_review` |
 
 ### 依赖类型
 
