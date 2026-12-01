@@ -587,67 +587,105 @@ test('runAxiomaticCheck uses real matrix scanner across active SKILL.md and docs
   }
 });
 
-test('full-scan reports every finding without blocking and includes actionable summary', () => {
-  const repoDir = createTempRepo({ 'docs/matrix.md': '# matrix\n' });
-  const summaryPath = path.join(repoDir, 'summary.md');
-  const out = [];
-  const annotations = [];
+test('full-scan summary renders matrix classification, visible cells, and DP adjustment order', () => {
+  const matrix = [
+    '| DP \\ FR | FR-01 | FR-02 |',
+    '| --- | --- | --- |',
+    '| DP-01 | X | 0 |',
+    '| DP-02 | X | X |',
+  ].join('\n');
+  const repoDir = createTempRepo({ 'docs/lower-triangular.md': `${matrix}\n` });
   try {
     execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
-    execFileSync('git', ['add', 'README.md', 'docs/matrix.md'], { cwd: repoDir, stdio: 'ignore' });
-    const code = runCli(['--root', repoDir, '--full-scan', '--github-annotations', '--summary-file', summaryPath], {
-      stdout: (text) => out.push(text), stderr: () => {}, env: {},
-      matrixScanner: () => [
-        { ruleId: 'design-matrix-invalid-cell', file: 'docs/matrix.md', line: 3, column: 4,
-          detail: '单元格值无效', evidence: '| DP1 | BAD |', suggestion: '将 BAD 改为 X、0 或 ?。' },
-        { ruleId: 'design-matrix-coupling', file: 'docs/matrix.md', line: 8, column: 2,
-          detail: '检测到耦合', evidence: '| DP2 | X | X |', suggestion: '重排 DP/FR 或拆分耦合关系。' },
-      ],
-    });
-    assert.equal(code, 0);
-    const output = out.join('');
-    assert.match(output, /docs\/matrix\.md:3:4/);
-    assert.match(output, /BAD/);
-    assert.match(output, /将 BAD 改为 X、0 或 \?/);
-    assert.match(output, /docs\/matrix\.md:8:2/);
-    assert.equal((output.match(/::error /g) ?? []).length, 2);
-    const summary = fs.readFileSync(summaryPath, 'utf8');
-    assert.match(summary, /全库扫描/);
-    assert.match(summary, /docs\/matrix\.md:3:4/);
-    assert.match(summary, /将 BAD 改为 X、0 或 \?/);
-  } finally { cleanupDir(repoDir); }
+    execFileSync('git', ['add', 'README.md', 'docs/lower-triangular.md'], { cwd: repoDir, stdio: 'ignore' });
+    const result = runAxiomaticCheck({ rootDir: repoDir, fullScan: true });
+    const summary = formatGithubSummary(result);
+    assert.match(summary, /下三角/);
+    assert.match(summary, /DP-02.*DP-01/);
+    assert.match(summary, /FR-01.*FR-02/);
+    assert.match(summary, /\| DP-01 \| X \| 0 \|/);
+    assert.match(summary, /不证明 FR\/DP 的业务语义/);
+  } finally {
+    cleanupDir(repoDir);
+  }
 });
 
-test('full-scan explicitly reports zero findings', () => {
-  const repoDir = createTempRepo({ 'docs/matrix.md': '# no matrix\n' });
-  const out = [];
+test('full-scan reports structural issues with evidence and does not change the baseline gate', () => {
+  const repoDir = createTempRepo({
+    'docs/coupled.md': '| DP \\ FR | FR-1 | FR-2 |\n| --- | --- | --- |\n| DP-1 | X | X |\n| DP-2 | X | X |\n',
+    'docs/unknown.md': '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | ? |\n',
+    'docs/non-square.md': '| DP \\ FR | FR-1 | FR-2 |\n| --- | --- | --- |\n| DP-1 | X | 0 |\n',
+    'docs/bad-cell.md': '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | Y |\n',
+    'docs/examples/out-of-scope.md': '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | ? |\n',
+  });
+  const reportPath = path.join(repoDir, 'report.md');
   try {
     execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
-    execFileSync('git', ['add', 'README.md', 'docs/matrix.md'], { cwd: repoDir, stdio: 'ignore' });
-    const code = runCli(['--root', repoDir, '--full-scan'], {
-      stdout: (text) => out.push(text), stderr: () => {}, env: {}, matrixScanner: () => [],
+    execFileSync('git', ['add', 'README.md', 'docs'], { cwd: repoDir, stdio: 'ignore' });
+    const gate = runAxiomaticCheck({ rootDir: repoDir });
+    assert.deepEqual(gate.newFindings.map(({ file }) => file), ['docs/bad-cell.md']);
+    assert.equal(gate.passed, false);
+    const withBaseline = runAxiomaticCheck({ rootDir: repoDir, baseline: { entries: gate.findings } });
+    assert.equal(withBaseline.passed, true);
+
+    const out = [];
+    const code = runCli(['--root', repoDir, '--full-scan', '--summary-file', reportPath], {
+      stdout: (text) => out.push(text), env: { GITHUB_ACTIONS: 'true' },
     });
     assert.equal(code, 0);
-    assert.match(out.join(''), /0.*finding|finding.*0/i);
-    assert.match(out.join(''), /全库扫描/);
-  } finally { cleanupDir(repoDir); }
+    const report = fs.readFileSync(reportPath, 'utf8');
+    assert.match(report, /发现：4/);
+    assert.match(report, /design-matrix-coupled.*docs\/coupled\.md:1.*重新设计/);
+    assert.match(report, /design-matrix-unknown.*docs\/unknown\.md:1.*证据/);
+    assert.match(report, /design-matrix-non-square.*docs\/non-square\.md:1.*DP=1.*补齐/);
+    assert.match(report, /design-matrix-invalid-cell.*docs\/bad-cell\.md:3/);
+    assert.match(report, /排除.*examples/);
+    assert.doesNotMatch(report, /out-of-scope\.md/);
+    assert.match(out.join(''), /::warning file=docs\/bad-cell\.md/);
+    assert.doesNotMatch(out.join(''), /::error/);
+  } finally {
+    cleanupDir(repoDir);
+  }
 });
 
-test('full-scan execution errors fail without reporting a clean scan', () => {
+test('full-scan cannot write its findings into the existing baseline', () => {
+  const repoDir = createTempRepo({ [DEFAULT_BASELINE_REL_PATH]: '{"version":1,"entries":[]}\n' });
+  const err = [];
+  try {
+    const baselinePath = path.join(repoDir, DEFAULT_BASELINE_REL_PATH);
+    const previousBaseline = fs.readFileSync(baselinePath, 'utf8');
+    execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
+    execFileSync('git', ['add', 'README.md', DEFAULT_BASELINE_REL_PATH], { cwd: repoDir, stdio: 'ignore' });
+    const code = runCli(['--root', repoDir, '--full-scan', '--update-baseline'], {
+      stdout() {}, stderr: (text) => err.push(text), env: {},
+    });
+    assert.equal(code, 2);
+    assert.match(err.join(''), /--full-scan.*--update-baseline/);
+    assert.equal(fs.readFileSync(baselinePath, 'utf8'), previousBaseline);
+  } finally {
+    cleanupDir(repoDir);
+  }
+});
+
+test('full-scan execution errors fail without reporting a clean scan', (t) => {
   const repoDir = createTempRepo({ 'docs/matrix.md': '# matrix\n' });
   const out = [];
   const err = [];
   try {
     execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
     execFileSync('git', ['add', 'README.md', 'docs/matrix.md'], { cwd: repoDir, stdio: 'ignore' });
+    const readFile = fs.readFileSync;
+    t.mock.method(fs, 'readFileSync', (file, ...args) => {
+      if (file === path.join(repoDir, 'docs/matrix.md')) throw new Error('无法读取矩阵文件');
+      return readFile(file, ...args);
+    });
     const code = runCli(['--root', repoDir, '--full-scan'], {
       stdout: (text) => out.push(text), stderr: (text) => err.push(text), env: {},
-      matrixScanner: () => { throw new Error('scanner exploded'); },
     });
     assert.equal(code, 2);
     assert.match(err.join(''), /扫描未完成/);
-    assert.match(err.join(''), /scanner exploded/);
-    assert.doesNotMatch(out.join(''), /零发现|0 findings/);
+    assert.match(err.join(''), /docs\/matrix\.md.*无法读取矩阵文件/);
+    assert.equal(out.join(''), '');
   } finally { cleanupDir(repoDir); }
 });
 
