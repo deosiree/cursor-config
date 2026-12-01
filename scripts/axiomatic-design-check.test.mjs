@@ -707,6 +707,28 @@ test('full-scan cannot report completion when its requested report file cannot b
   }
 });
 
+test('full-scan fails when a tracked Markdown file is missing from the working tree', () => {
+  const file = 'docs/matrix.md';
+  const repoDir = createTempRepo({ [file]: '# Matrix\n' });
+  const summaryPath = path.join(repoDir, 'report.md');
+  const out = [];
+  const err = [];
+  try {
+    execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
+    execFileSync('git', ['add', 'README.md', file], { cwd: repoDir, stdio: 'ignore' });
+    fs.unlinkSync(path.join(repoDir, file));
+    const code = runCli(['--root', repoDir, '--full-scan', '--summary-file', summaryPath], {
+      stdout: (text) => out.push(text), stderr: (text) => err.push(text), env: {},
+    });
+    assert.equal(code, 2);
+    assert.match(err.join(''), /扫描未完成：docs\/matrix\.md/);
+    assert.equal(out.join(''), '');
+    assert.equal(fs.existsSync(summaryPath), false);
+  } finally {
+    cleanupDir(repoDir);
+  }
+});
+
 test('runCli writes summary file, emits annotations, updates baseline, and returns expected exit codes', () => {
   const repoDir = createTempRepo({
     'git-skills/sample/SKILL.md': '# Sample\n此方案不再定义旧接口。\n',

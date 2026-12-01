@@ -409,11 +409,13 @@ export function collectMatrixMarkdownFiles(rootDir, activeFiles, trackedFiles, {
     const rel = toPosixPath(relPath);
     if (!isMatrixMarkdownPath(rel) || byFile.has(rel)) continue;
     const absPath = path.join(rootDir, rel);
-    if (!fs.existsSync(absPath)) continue;
+    if (!fullScan && !fs.existsSync(absPath)) continue;
     try {
       const stat = fullScan ? fs.lstatSync(absPath) : fs.statSync(absPath);
       if (stat.isFile()) {
         byFile.set(rel, fs.readFileSync(absPath, 'utf8'));
+      } else if (fullScan && !stat.isSymbolicLink()) {
+        throw new Error('Git 跟踪的 Markdown 路径不是普通文件。');
       }
     } catch (error) {
       if (fullScan) throw new Error(`${rel}: ${error.message}`, { cause: error });
@@ -523,11 +525,12 @@ export function scanForbiddenPhrases(files, options = {}) {
 }
 
 /**
- * 通过 git ls-files 获取仓库当前存在且被 Git 跟踪的文件清单。
+ * 通过 git ls-files 获取索引路径；全库扫描保留缺失路径以检测不完整的工作树。
  * @param {string} rootDir 仓库根目录绝对路径
+ * @param {{ includeMissing?: boolean }} [options]
  * @returns {string[]} 排序后的 POSIX 相对路径列表
  */
-export function getGitTrackedFiles(rootDir) {
+export function getGitTrackedFiles(rootDir, { includeMissing = false } = {}) {
   const output = execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files', '-z'], {
     cwd: rootDir,
     encoding: 'utf8',
@@ -538,7 +541,7 @@ export function getGitTrackedFiles(rootDir) {
     .split('\0')
     .filter(Boolean)
     .map(toPosixPath)
-    .filter((relPath) => fs.existsSync(path.join(rootDir, relPath)))
+    .filter((relPath) => includeMissing || fs.existsSync(path.join(rootDir, relPath)))
     .sort(compareStrings);
 }
 
@@ -875,7 +878,7 @@ export function evaluateBaseline(findings, baseline) {
 export function runAxiomaticCheck(options = {}) {
   const rootDir = path.resolve(options.rootDir ?? process.cwd());
   if (options.fullScan === true) {
-    const trackedFiles = options.trackedFiles ?? getGitTrackedFiles(rootDir);
+    const trackedFiles = options.trackedFiles ?? getGitTrackedFiles(rootDir, { includeMissing: true });
     const matrixInputFiles = options.matrixFiles ?? collectMatrixMarkdownFiles(rootDir, [], trackedFiles, { fullScan: true });
     const detailedMatrixScanner = options.detailedMatrixScanner ?? scanDesignMatricesDetailed;
     const { findings: formatFindings, matrices } = detailedMatrixScanner(
