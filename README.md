@@ -46,6 +46,8 @@
 
 ## 贡献与维护
 
+CI 检查说明见[CI 文档目录](docs/development/ci/README.md)。
+
 欢迎通过 [Issues](https://github.com/deosiree/cursor-config/issues) 反馈问题和建议，并通过 Pull Request 提交修改。提交前请：
 
 - 仓库自行维护的规则、规格和文档使用简体中文；技术标识、命令与代码可保留原文。

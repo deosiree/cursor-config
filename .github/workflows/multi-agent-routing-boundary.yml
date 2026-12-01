@@ -1,0 +1,23 @@
+name: 多 Agent 路由边界检查
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: 多 Agent 路由边界检查
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出 PR
+        uses: actions/checkout@v7
+      - name: 配置 Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: 检查通用多 Agent 路由边界
+        run: node --test agent-skills/muti-agents/scripts/generic-routing-boundary.test.mjs

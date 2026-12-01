@@ -6,7 +6,7 @@
 
 ## 触发与执行
 
-- workflow：`.github/workflows/issue-pr-loop-validation.yml`
+- workflow：`.github/workflows/issue-pr-loop-contract.yml`（`Issue PR Loop 合约检查`）
 - 触发条件：目标分支为 `main` 的每个 PR；PR 新建、更新提交或重新打开时运行。
 - 不设路径过滤：必需检查必须对每个目标为 `main` 的 PR 报告结果，否则 GitHub 无法稳定应用合并门禁。
 - runner：GitHub 托管的 Ubuntu 环境。
@@ -14,7 +14,7 @@
 - 执行命令：
 
 ```bash
-node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs
+node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-contract.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-names.test.mjs
 ```
 
 测试使用 Node.js 内置测试运行器，不需要安装 npm 依赖。
@@ -30,14 +30,16 @@ node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs
 
 ## 查看结果
 
-在 GitHub 仓库打开 **Actions**，进入 **Issue PR Loop CI**，选择标题带有 PR 编号的运行记录，再查看 **Issue PR Loop repository contract tests** job。PR 的 **Checks** 区域也会显示同名状态。
+在 GitHub 仓库打开 **Actions**，进入 **Issue PR Loop 合约检查**，选择标题带有 PR 编号的运行记录，再查看 **Issue PR Loop 合约测试** job。PR 的 **Checks** 区域也会显示同名状态。
 
 - `success`：本文件列出的四项检查全部通过。
 - `failure`：打开失败的 step 日志，根据断言错误修复配置或资产，再向同一个 PR 推送更新；更新会触发新一轮检查。
 - 没有运行记录：确认 PR 的目标分支是 `main`，并检查 workflow 是否被禁用或运行是否等待批准。
 
+通用多 Agent 路由边界检查现由独立的 **多 Agent 路由边界检查** workflow 执行，不属于本 SOP 描述的必需状态；其触发、测试范围和失败定位见[多 Agent 路由边界检查说明](../../docs/development/ci/multi-agent-routing-boundary.md)。
+
 ## 合并门禁
 
-仓库 ruleset **Require Issue PR Loop CI on main** 仅作用于 `refs/heads/main`，并要求由 GitHub Actions App（`integration_id: 15368`）报告名为 **Issue PR Loop repository contract tests** 的成功状态。检查失败、缺失或 PR 落后于 `main` 时，GitHub 不允许合并；更新分支后必须重新通过检查。
+仓库 ruleset **Require Issue PR Loop CI on main** 仅作用于 `refs/heads/main`，并要求由 GitHub Actions App（`integration_id: 15368`）报告名为 **Issue PR Loop 合约测试** 的成功状态。检查失败、缺失或 PR 落后于 `main` 时，GitHub 不允许合并；更新分支后必须重新通过检查。
 
 此门禁只覆盖上表中的配置回归检查。完整仓库测试、构建、类型检查、Lint、功能集成测试和安全/性能验证仍需按具体 PR 的验收计划执行并单独记录。
