@@ -24,6 +24,29 @@ import {
   serializeBaseline,
 } from './axiomatic-design-check.mjs';
 
+test('issue graph dependency table keeps consistent GFM column counts', () => {
+  const issueGraph = fs.readFileSync(
+    new URL('../docs/development/skill-library-reduction/issue-graph.md', import.meta.url),
+    'utf8',
+  );
+  const lines = issueGraph.split(/\r?\n/);
+  const headerIndex = lines.findIndex((line) => line.startsWith('| Local ID | GitHub Issue'));
+
+  assert.notEqual(headerIndex, -1, 'issue graph dependency table header must exist');
+
+  const tableLines = [];
+  for (const line of lines.slice(headerIndex)) {
+    if (!line.trim().startsWith('|')) break;
+    tableLines.push(line);
+  }
+
+  const columnCount = (line) => line.trim().replace(/\\\|/g, '').split('|').length - 2;
+  assert.equal(tableLines.length, 8, 'dependency table must contain a header, separator, and six issue rows');
+  for (const [index, line] of tableLines.entries()) {
+    assert.equal(columnCount(line), 10, `dependency table line ${headerIndex + index + 1} must have 10 columns`);
+  }
+});
+
 const SAMPLE_README = `# 通用 AI Skills 库
 
 ## 目录
@@ -96,7 +119,7 @@ test('parseReadmeSkillRoots throws when README directory inventory is missing', 
 });
 
 test('isActiveSkillPath enforces README inventory and excludes non-active paths and detector tests', () => {
-  const roots = ['agent-skills', 'git-skills', 'test-skills', 'darwin-skill'];
+  const roots = ['agent-skills', 'common-skills', 'git-skills', 'test-skills', 'darwin-skill'];
 
   // Active skill paths
   assert.equal(isActiveSkillPath('darwin-skill/SKILL.md', roots), true);
@@ -142,6 +165,20 @@ test('isActiveSkillPath enforces README inventory and excludes non-active paths 
   );
   assert.equal(
     isActiveSkillPath('agent-skills/foo/node_modules/pkg/SKILL.md', roots),
+    false,
+  );
+  assert.equal(
+    isActiveSkillPath(
+      'common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/node_modules/playwright-core/lib/tools/cli-client/skill/SKILL.md',
+      roots,
+    ),
+    false,
+  );
+  assert.equal(
+    isActiveSkillPath(
+      'common-skills/探索skills/feature-skills/OpenCLI-下载飞书文档/node_modules/playwright-core/lib/tools/trace/skill/SKILL.md',
+      roots,
+    ),
     false,
   );
 });

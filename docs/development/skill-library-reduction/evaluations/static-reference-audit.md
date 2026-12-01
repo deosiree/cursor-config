@@ -82,3 +82,9 @@
 - 结果：失效本地目标、歧义 wikilink、大小写不匹配、缺失锚点、未解析片段及解析错误均为 `0`。另运行 `node scripts/check-skill-inventory-coverage.mjs`，冻结的 733 条路径在十个分片各覆盖一次；`node scripts/check-write-skill-routing-direction.mjs` 检出 17 条 write-skill 路由边且无环。
 - 未验证范围：5 个示例占位 wikilink被跳过；HTTP/HTTPS 和盘符绝对路径目标不作存在性检查；独立 HTML、非 Markdown 文件中的路径字符串、所有 MDX/JSX 形式、普通文字路由、个人运行时配置和仓库外调用不在此证明范围。`c:`/`f:` 形式被解析为 scheme 并跳过；扫描器不据此断言目标在仓库外。
 - 判定：`G-05 = partial`。本次证明限于扫描器识别的 Markdown 本地引用、write-skill 可识别路由和冻结分片路径覆盖；不外推为全库所有形式的有效路由均无断链。
+
+## 后续变更与复验
+
+本报告记录的是 2026-11-29 的扫描快照；报告中“资料保持原路径原样”的范围判断发生在 C-06 最终选择之前。PR #37 后按用户对 C-06 的明确选择删除了旧 `agent-skills/translate/` 全目录，5 个 Excel 样本未保留；57 个其他资料有路径和 Git blob 保留记录。该旧记录不得解释为 G-06 已通过。
+
+2026-12-01 在后续 `origin/main` 快照复跑 Markdown 扫描，枚举 6,287 条仓库路径并扫描 2,883 份 Markdown，发现 203 个企业版说明书副本中的缺失图片目标。该 Skill 的 README 明确图片不随副本打包，故将这项结果记入终验 G-05，不改写只读手册或打包图片。
