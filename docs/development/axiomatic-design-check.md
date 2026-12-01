@@ -121,50 +121,49 @@
 # 1. 运行检查器与矩阵解析器单元测试
 npm run test:axiomatic
 
-# 2. 运行公理设计静态检查（按精确 baseline 校验新增问题）
+# 2. 运行公理设计静态检查（按精确 baseline 校验）
 npm run axiomatic:check
-
-# 3. 全库扫描并保存完整报告（发现本身不阻断）
-npm run axiomatic:report -- --summary-file axiomatic-design-full-scan.md
 ```
-
-`axiomatic:report` 检查 Git 跟踪的 Markdown 中带可识别 `DP \\ FR` 表头的矩阵。可解析的矩阵会分类，可识别但损坏的矩阵会报告格式错误。报告列出排除范围和扫描文件数。发现问题不会导致命令失败，也不会更新或应用 baseline；读取文件或执行扫描失败时，命令以非零状态退出并标记“扫描未完成”。
 
 等价的底层命令如下：
 
 ```bash
-node --test scripts/axiomatic-design-check.test.mjs scripts/axiomatic-design-matrix.test.mjs scripts/axiomatic-design-ci.test.mjs
+node --test scripts/axiomatic-design-check.test.mjs scripts/axiomatic-design-matrix.test.mjs
 node scripts/axiomatic-design-check.mjs
-node scripts/axiomatic-design-check.mjs --full-scan
 ```
 
 ---
 
 ## CI 集成
 
-现有阻断检查 [`axiomatic-design-check.yml`](../../.github/workflows/axiomatic-design-check.yml) 保持原样：它继续执行单元测试和基于 baseline 的新增问题门禁。独立的 [`axiomatic-design-full-scan.yml`](../../.github/workflows/axiomatic-design-full-scan.yml) 则只报告全库矩阵 findings；发现本身不阻止合并，扫描执行失败仍会让该 workflow 失败。全库扫描 workflow 不应配置为 required status check；不要据此修改现有静态检查或 branch protection/ruleset。
+仓库通过 [`.github/workflows/axiomatic-design-check.yml`](../../.github/workflows/axiomatic-design-check.yml) 在 GitHub Actions 中自动执行本检查：
 
-### 在 GitHub 查看报告
+- **触发条件**：
+  - `pull_request`（目标分支：`main`）
+  - `push`（分支：`main`）
+- **权限**：最小权限 `permissions: contents: read`
+- **运行环境**：`ubuntu-latest` + Node.js 22（`actions/checkout@v7`、`actions/setup-node@v7`）
+- **执行步骤**：
+  1. `npm run test:axiomatic`
+  2. `npm run axiomatic:check`
+- **诊断输出**：失败时在终端与 GitHub Actions 中输出可定位的修复建议、Annotation 与 Job Summary，并控制摘录长度，避免泄露超长原文。
 
-1. 在 PR 的 **Checks** 页打开 **Axiomatic Design Full Scan Report (non-blocking findings)** 检查，或从 PR 的 **Checks → Details** 进入该次 GitHub Actions run。
-2. 打开对应 run 的 **Summary**（Job Summary）查看扫描文件数、矩阵数和发现数（零发现会显示 `发现：0`），然后点击 **下载完整 Markdown 报告**。完整报告也可以从该 run 的 **Artifacts** 下载，其中包含扫描范围、矩阵证据与逐条修复建议。若扫描或归档失败，Summary 会标注「扫描未完成」。
-3. 表中“位置”包含文件与行/矩阵位置。点击报告中的文件路径/annotation（若 GitHub 将其渲染为链接）或按 `path:line` 在代码中定位。
-4. 对矩阵 finding，结合分类说明和证据先确认标记及对应单元格，再按照“修复建议”调整 DP/FR 映射或矩阵结构；不要仅为消除报告而把未知关系 `?` 改成 `0`。
+## PR 候选矩阵与差异报告（#49）
 
-### 理解矩阵分类和修复方向
+从 PR 的 **Checks → Axiomatic Design Candidate Report (informational) → Details** 进入本次 Actions，点击 **Summary** 里的「下载完整 Markdown 报告」，或从 **Artifacts** 下载。报告基线是 PR 事件记录的目标分支 SHA，候选是 GitHub 为本次 PR 生成的合并提交；两版 SHA 均写入报告。
 
-矩阵按 **DP 为行、FR 为列**。报告分类描述的是静态形状，不代表已经证明设计语义正确：`X` 表示影响、`0` 表示已确认无影响、`?` 表示未知或证据不足；存在 `?`、非方阵或格式错误时，结论会保留相应限制，不应宣称已确定解耦。
-
-例如下三角矩阵（主对角线上均为 `X`，主对角线上方均为 `0`）：
-
-```markdown
-| DP \\ FR | FR-1 | FR-2 | FR-3 |
-| --- | --- | --- | --- |
-| DP-1 | X | 0 | 0 |
-| DP-2 | X | X | 0 |
-| DP-3 | X | X | X |
+```bash
+# 在仓库根目录比较两个已存在的 Git 版本（需包含目标提交）
+npm run axiomatic:report -- --base origin/main --head HEAD --summary-file axiomatic-candidate.md
+npm run test:axiomatic:report
 ```
 
-若是完整且已知的下三角形状，按约定应从最下方 DP 向上调整；上三角形状则从最上方 DP 向下调整。方向只是基于矩阵结构的顺序提示，需人工确认 DP 顺序确实可执行，并核实每个 `X`/`0` 有事实依据。对耦合、非方阵、缺失对角 `X`、未知关系或格式错误，优先依报告定位补齐/核对关系，重新梳理 DP 与 FR 的映射；分类器不会替维护者推断设计意图。
+不传 `--summary-file` 时输出到终端。命令读取 Git 提交内容，不使用工作区里未提交的文件。若本地也要复现合入效果，将 `--head` 指向与该基线合并后的提交。
 
-自然语言描述、图片、围栏代码示例和未识别格式不自动推断。全库报告与现有阻断门禁用途不同，不得把全库 findings 当成 required merge gate，也不得把扫描未完成误读为零发现。
+首版覆盖 `写skill` 的根入口、意图层和功能层派发，是[已确认 FR5/DP5](skill-library-reduction/design-matrix.md) 的局部评估。报告用两版职责和路由定义生成矩阵，给出变化单元格、调用文件及行号、回派环和修复建议。`X` 有影响证据，`0` 表示在已覆盖的派发中核对未发现该依赖，`?` 表示证据不足；未建模或不能映射的改动单列为「未评估」。
+
+矩阵按 DP 行、FR 列排列。已知下三角从最下方 DP 向上调整，上三角从最上方开始；有 `?` 时不判定确定性解耦。分层关系和具体调用环分别显示，报告不代表实际执行过 Skill。
+
+首版按行识别派发；将指令与目标拆在不同行时，无法合并为一条调用证据。发生这类未能映射的改动时，查看「证据不足与未评估」。
+
+关系变化与新增耦合只记入候选报告。生成或归档失败会让该检查失败，摘要标记「评估未完成」。既有静态检查仍独立按精确 baseline 判定新增问题。

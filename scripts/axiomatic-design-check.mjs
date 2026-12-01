@@ -5,7 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import { scanDesignMatrices, scanDesignMatricesDetailed } from './axiomatic-design-matrix.mjs';
+import { scanDesignMatrices } from './axiomatic-design-matrix.mjs';
 
 export const DEFAULT_BASELINE_REL_PATH = '.github/axiomatic-design-baseline.json';
 export const MAX_EVIDENCE_LENGTH = 120;
@@ -61,26 +61,6 @@ const MATRIX_EXCLUDE_SEGMENTS = new Set([
   'fixtures',
   'suite-cases',
 ]);
-const FULL_SCAN_SCOPE = [
-  '范围：扫描 Git 跟踪的 Markdown 文件，识别显式 DP \\ FR 表头；可识别但损坏的矩阵报告格式错误。',
-  `排除：自然语言、图片、围栏代码示例、符号链接、未识别格式及下列目录：${[...MATRIX_EXCLUDE_SEGMENTS].join('、')}、artifacts/blind、artifacts/snapshots。`,
-];
-const MATRIX_STATUS_LABELS = {
-  diagonal: '对角矩阵',
-  'lower-triangular': '下三角',
-  'upper-triangular': '上三角',
-  'non-square': '非方阵',
-  'incomplete-diagonal': '主对角缺少对应关系',
-  unknown: '含未知关系',
-  'invalid-format': '格式无效',
-  coupled: '耦合',
-};
-const MATRIX_STRUCTURE_SUGGESTIONS = {
-  'non-square': '对照 FR 与 DP 清单，补齐缺少对应 DP 的 FR，或核查多出的 DP 是否冗余；不要为凑方阵补造关系。',
-  'incomplete-diagonal': '逐一核对主对角对应的 DP 和 FR；若确实不匹配，重新梳理 DP 与 FR 的对应关系，并补上验收证据。',
-  unknown: '逐一复核矩阵中的 ? 单元格；附上能证明有无影响的依据，再改为 X 或 0，缺证据则保留 ?。',
-  coupled: '复核对角线两侧的 X，优先在保留 FR 的前提下重新设计有关 DP。无法解除时记录残余耦合与影响。',
-};
 
 export const L1_SCOPE_NOTICE = '范围说明：本检查仅执行 L1 静态结构与格式校验，不证明完整 MIT 公理设计语义符合性。';
 
@@ -395,10 +375,9 @@ export function isMatrixMarkdownPath(relPath) {
  * @param {string} rootDir 仓库根目录绝对路径
  * @param {Array<{ file: string, content: string }>} activeFiles 已读取的活跃 Skill 文件列表
  * @param {string[]} trackedFiles Git 跟踪文件相对路径列表
- * @param {{ fullScan?: boolean }} [options] 全库扫描不跟随符号链接，读取错误会中止扫描
  * @returns {Array<{ file: string, content: string }>} 去重排序后的 Markdown 文件列表
  */
-export function collectMatrixMarkdownFiles(rootDir, activeFiles, trackedFiles, { fullScan = false } = {}) {
+export function collectMatrixMarkdownFiles(rootDir, activeFiles, trackedFiles) {
   const byFile = new Map();
   for (const item of activeFiles) {
     const rel = toPosixPath(item.file);
@@ -409,17 +388,13 @@ export function collectMatrixMarkdownFiles(rootDir, activeFiles, trackedFiles, {
     const rel = toPosixPath(relPath);
     if (!isMatrixMarkdownPath(rel) || byFile.has(rel)) continue;
     const absPath = path.join(rootDir, rel);
-    if (!fullScan && !fs.existsSync(absPath)) continue;
+    if (!fs.existsSync(absPath)) continue;
     try {
-      const stat = fullScan ? fs.lstatSync(absPath) : fs.statSync(absPath);
-      if (stat.isFile()) {
+      if (fs.statSync(absPath).isFile()) {
         byFile.set(rel, fs.readFileSync(absPath, 'utf8'));
-      } else if (fullScan && !stat.isSymbolicLink()) {
-        throw new Error('Git 跟踪的 Markdown 路径不是普通文件。');
       }
-    } catch (error) {
-      if (fullScan) throw new Error(`${rel}: ${error.message}`, { cause: error });
-      // 保持新增问题门禁对瞬态不可读路径的现有处理。
+    } catch {
+      // 忽略瞬态不可读路径
     }
   }
 
@@ -525,12 +500,11 @@ export function scanForbiddenPhrases(files, options = {}) {
 }
 
 /**
- * 通过 git ls-files 获取索引路径；全库扫描保留缺失路径以检测不完整的工作树。
+ * 通过 git ls-files 获取仓库当前存在且被 Git 跟踪的文件清单。
  * @param {string} rootDir 仓库根目录绝对路径
- * @param {{ includeMissing?: boolean }} [options]
  * @returns {string[]} 排序后的 POSIX 相对路径列表
  */
-export function getGitTrackedFiles(rootDir, { includeMissing = false } = {}) {
+export function getGitTrackedFiles(rootDir) {
   const output = execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files', '-z'], {
     cwd: rootDir,
     encoding: 'utf8',
@@ -541,7 +515,7 @@ export function getGitTrackedFiles(rootDir, { includeMissing = false } = {}) {
     .split('\0')
     .filter(Boolean)
     .map(toPosixPath)
-    .filter((relPath) => includeMissing || fs.existsSync(path.join(rootDir, relPath)))
+    .filter((relPath) => fs.existsSync(path.join(rootDir, relPath)))
     .sort(compareStrings);
 }
 
@@ -877,46 +851,6 @@ export function evaluateBaseline(findings, baseline) {
  */
 export function runAxiomaticCheck(options = {}) {
   const rootDir = path.resolve(options.rootDir ?? process.cwd());
-  if (options.fullScan === true) {
-    const trackedFiles = options.trackedFiles ?? getGitTrackedFiles(rootDir, { includeMissing: true });
-    const matrixInputFiles = options.matrixFiles ?? collectMatrixMarkdownFiles(rootDir, [], trackedFiles, { fullScan: true });
-    const detailedMatrixScanner = options.detailedMatrixScanner ?? scanDesignMatricesDetailed;
-    const { findings: formatFindings, matrices } = detailedMatrixScanner(
-      matrixInputFiles.map(({ file, content }) => ({ file: toPosixPath(file), content })),
-    );
-    const structureFindings = [];
-    for (const { status, file, line, evidence } of matrices) {
-      const suggestion = MATRIX_STRUCTURE_SUGGESTIONS[status];
-      if (!suggestion) continue;
-      structureFindings.push({
-        ruleId: `design-matrix-${status}`,
-        file,
-        line,
-        detail: MATRIX_STATUS_LABELS[status],
-        evidence: evidence.join(' '),
-        suggestion,
-      });
-    }
-    const findings = sortFindings(normalizeExternalFindings([...formatFindings, ...structureFindings], {
-      maxEvidenceLength: options.maxEvidenceLength,
-    }));
-    return {
-      passed: true,
-      fullScan: true,
-      skillRoots: [],
-      activeSkillFiles: [],
-      matrixScannedFileCount: matrixInputFiles.length,
-      trackedFileCount: trackedFiles.length,
-      baselinePath: '',
-      baselineExists: false,
-      findings,
-      matrices,
-      newFindings: findings,
-      baselinedFindings: [],
-      resolvedBaselineIds: [],
-    };
-  }
-
   const skillRoots = resolveSkillRoots({
     rootDir,
     readmePath: options.readmePath,
@@ -944,6 +878,7 @@ export function runAxiomaticCheck(options = {}) {
 
   const matrixInputFiles = options.matrixFiles
     ?? (options.activeFiles ? activeFiles : collectMatrixMarkdownFiles(rootDir, activeFiles, trackedFiles));
+
   const rawMatrixFindings = matrixScanner(
     matrixInputFiles.map(({ file, content }) => ({ file: toPosixPath(file), content })),
   );
@@ -1010,35 +945,6 @@ function formatLocation(finding) {
 export function formatCliReport(result) {
   const lines = [];
   const status = result.passed ? 'PASS' : 'FAIL';
-  if (result.fullScan) {
-    lines.push('公理设计全库扫描已完成（发现问题仅报告，不阻断）');
-    lines.push(...FULL_SCAN_SCOPE);
-    lines.push(`扫描 Markdown 文件: ${result.matrixScannedFileCount}；矩阵: ${result.matrices.length}；发现: ${result.findings.length}`);
-    for (const matrix of result.matrices) {
-      const location = `${normalizeWhitespace(matrix.file)}:${matrix.line}`;
-      const label = MATRIX_STATUS_LABELS[matrix.status] ?? matrix.status;
-      lines.push(`- ${location}: ${label}`);
-      if (matrix.dpLabels.length > 0 && matrix.frLabels.length > 0) {
-        lines.push(`  | DP \\ FR | ${matrix.frLabels.join(' | ')} |`);
-        lines.push(`  | --- | ${matrix.frLabels.map(() => '---').join(' | ')} |`);
-        matrix.dpLabels.forEach((dp, index) => {
-          lines.push(`  | ${dp} | ${(matrix.rows[index] ?? []).join(' | ')} |`);
-        });
-      }
-      if (matrix.adjustmentOrder.length > 0) {
-        lines.push(`  DP 调整顺序: ${matrix.adjustmentOrder.join(' → ')}`);
-      }
-      for (const evidence of matrix.evidence) lines.push(`  结构依据: ${evidence}`);
-      for (const limitation of matrix.limitations) lines.push(`  限制: ${limitation}`);
-    }
-    for (const finding of result.findings) {
-      lines.push(`- ${finding.ruleId} ${normalizeWhitespace(formatLocation(finding))}: ${finding.detail}`);
-      if (finding.evidence) lines.push(`  证据: ${finding.evidence}`);
-      lines.push(`  建议: ${finding.suggestion}`);
-    }
-    if (result.findings.length === 0) lines.push('全库扫描完成：0 条 finding。');
-    return `${lines.join('\n')}\n`;
-  }
   lines.push(`Axiomatic Design Check: ${status}`);
   lines.push(L1_SCOPE_NOTICE);
   lines.push(
@@ -1103,13 +1009,12 @@ function escapeGithubData(value) {
 }
 
 /**
- * 阻断门禁生成错误注解，全库扫描生成提示注解。
+ * 为新增阻塞 findings 生成 GitHub Actions `::error` 注解行。
  * @param {Record<string, any>} result 检查结果
  * @returns {string[]} 注解行数组
  */
 export function formatGithubAnnotations(result) {
-  const findings = result.fullScan ? (result.findings ?? []) : (result.newFindings ?? []);
-  return findings.map((finding) => {
+  return (result.newFindings ?? []).map((finding) => {
     const props = [`file=${escapeGithubProperty(finding.file)}`];
     if (finding.targetType !== 'directory' && Number.isInteger(finding.line) && finding.line > 0) {
       props.push(`line=${finding.line}`);
@@ -1133,8 +1038,7 @@ export function formatGithubAnnotations(result) {
       maxLength: MAX_ANNOTATION_MESSAGE_LENGTH,
     });
 
-    const level = result.fullScan ? 'warning' : 'error';
-    return `::${level} ${props.join(',')}::${escapeGithubData(message)}`;
+    return `::error ${props.join(',')}::${escapeGithubData(message)}`;
   });
 }
 
@@ -1156,49 +1060,6 @@ function escapeMarkdownCell(value, maxLength = MAX_EVIDENCE_LENGTH) {
 export function formatGithubSummary(result) {
   const lines = [];
   const badge = result.passed ? 'PASS' : 'FAIL';
-  if (result.fullScan) {
-    lines.push('## 公理设计全库扫描已完成');
-    lines.push('');
-    lines.push(...FULL_SCAN_SCOPE, '');
-    lines.push(`扫描 Markdown 文件：${result.matrixScannedFileCount}；矩阵：${result.matrices.length}；发现：${result.findings.length}`);
-    lines.push('');
-    if (result.matrices.length > 0) {
-      lines.push('### 矩阵结构与调整建议');
-      lines.push('');
-      for (const matrix of result.matrices) {
-        const label = MATRIX_STATUS_LABELS[matrix.status] ?? matrix.status;
-        lines.push(`#### ${escapeMarkdownCell(matrix.file, Infinity)}:${matrix.line} — ${label}`);
-        lines.push('');
-        if (matrix.dpLabels.length > 0 && matrix.frLabels.length > 0) {
-          lines.push(`| DP \\ FR | ${matrix.frLabels.map((fr) => escapeMarkdownCell(fr, 60)).join(' | ')} |`);
-          lines.push(`| --- | ${matrix.frLabels.map(() => '---').join(' | ')} |`);
-          matrix.dpLabels.forEach((dp, index) => {
-            const cells = (matrix.rows[index] ?? []).map((value) => escapeMarkdownCell(value, 20));
-            lines.push(`| ${escapeMarkdownCell(dp, 60)} | ${cells.join(' | ')} |`);
-          });
-          lines.push('');
-        }
-        if (matrix.adjustmentOrder.length > 0) {
-          lines.push(`DP 调整顺序：${matrix.adjustmentOrder.map((dp) => `\`${escapeMarkdownCell(dp, 60)}\``).join(' → ')}`);
-        }
-        for (const evidence of matrix.evidence) lines.push(`- 结构依据：${escapeMarkdownCell(evidence, 200)}`);
-        for (const limitation of matrix.limitations) lines.push(`- 限制：${escapeMarkdownCell(limitation, 240)}`);
-        lines.push('');
-      }
-    }
-    if (result.findings.length === 0) {
-      lines.push('全库扫描完成：0 条 finding。');
-    } else {
-      lines.push('### 全部 Findings（仅报告，不阻断）');
-      lines.push('');
-      lines.push('| Rule | 位置 | 问题说明 | 证据 | 修复建议 |');
-      lines.push('| --- | --- | --- | --- | --- |');
-      for (const finding of result.findings) {
-        lines.push(`| \`${escapeMarkdownCell(finding.ruleId, 60)}\` | \`${escapeMarkdownCell(formatLocation(finding), Infinity)}\` | ${escapeMarkdownCell(finding.detail, 120)} | ${escapeMarkdownCell(finding.evidence, MAX_EVIDENCE_LENGTH)} | ${escapeMarkdownCell(finding.suggestion, 140)} |`);
-      }
-    }
-    return `${lines.join('\n')}\n`;
-  }
   lines.push(`## Axiomatic Design Check (${badge})`);
   lines.push('');
   lines.push(`> ${L1_SCOPE_NOTICE}`);
@@ -1251,7 +1112,6 @@ function parseCliArgs(argv) {
     baselinePath: undefined,
     useBaseline: true,
     updateBaseline: false,
-    fullScan: false,
     format: 'text',
     githubAnnotations: false,
     summaryFile: undefined,
@@ -1291,9 +1151,6 @@ function parseCliArgs(argv) {
       case '--no-baseline':
         opts.useBaseline = false;
         break;
-      case '--full-scan':
-        opts.fullScan = true;
-        break;
       case '--update-baseline':
         opts.updateBaseline = true;
         break;
@@ -1316,9 +1173,6 @@ function parseCliArgs(argv) {
     }
   }
 
-  if (opts.fullScan && opts.updateBaseline) {
-    throw new Error('--full-scan 和 --update-baseline 不能同时使用。');
-  }
   return opts;
 }
 
@@ -1330,7 +1184,6 @@ Options:
   --skill-roots <a,b,c>     Comma-separated skill root directories (overrides README)
   --baseline <path>         Baseline JSON path (default: ${DEFAULT_BASELINE_REL_PATH})
   --no-baseline             Ignore baseline file and fail on any finding
-  --full-scan               Report all matrix findings without blocking
   --update-baseline         Write current findings into baseline JSON file
   --format <text|json>      Output format (default: text)
   --github-annotations      Emit GitHub Actions ::error annotations
@@ -1341,7 +1194,7 @@ Options:
 /**
  * 执行命令行入口，输出报告/注解/摘要并返回退出码（0 通过、1 存在新增阻塞项、2 参数或运行错误）。
  * @param {string[]} [argv] 命令行参数
- * @param {{ stdout?: (text: string) => void, stderr?: (text: string) => void, env?: NodeJS.ProcessEnv, matrixScanner?: Function, detailedMatrixScanner?: Function }} [io] I/O 注入接口
+ * @param {{ stdout?: (text: string) => void, stderr?: (text: string) => void, env?: NodeJS.ProcessEnv, matrixScanner?: Function }} [io] I/O 注入接口
  * @returns {number} 退出码
  */
 export function runCli(argv = process.argv.slice(2), io = {}) {
@@ -1370,12 +1223,10 @@ export function runCli(argv = process.argv.slice(2), io = {}) {
       skillRoots: cliOpts.skillRoots,
       baselinePath: cliOpts.baselinePath,
       useBaseline: cliOpts.updateBaseline ? false : cliOpts.useBaseline,
-      fullScan: cliOpts.fullScan,
       matrixScanner: io.matrixScanner,
-      detailedMatrixScanner: io.detailedMatrixScanner,
     });
   } catch (error) {
-    stderr(cliOpts.fullScan ? `扫描未完成：${normalizeWhitespace(error.message)}\n` : `Error: ${error.message}\n`);
+    stderr(`Error: ${error.message}\n`);
     return 2;
   }
 
@@ -1389,29 +1240,27 @@ export function runCli(argv = process.argv.slice(2), io = {}) {
     return 0;
   }
 
-  try {
-    const report = cliOpts.format === 'json' ? `${JSON.stringify(result, null, 2)}\n` : formatCliReport(result);
-    const summaryTarget = cliOpts.summaryFile || env.GITHUB_STEP_SUMMARY;
-    if (summaryTarget) {
-      const summaryContent = formatGithubSummary(result);
-      fs.mkdirSync(path.dirname(path.resolve(summaryTarget)), { recursive: true });
-      if (cliOpts.summaryFile) {
-        fs.writeFileSync(summaryTarget, summaryContent, 'utf8');
-      } else {
-        fs.appendFileSync(summaryTarget, `${summaryContent}\n`, 'utf8');
-      }
-    }
-    stdout(report);
+  if (cliOpts.format === 'json') {
+    stdout(`${JSON.stringify(result, null, 2)}\n`);
+  } else {
+    stdout(formatCliReport(result));
+  }
 
-    const emitAnnotations = cliOpts.githubAnnotations || env.GITHUB_ACTIONS === 'true';
-    if (emitAnnotations && (result.fullScan ? result.findings.length > 0 : result.newFindings.length > 0)) {
-      const annotations = formatGithubAnnotations(result);
-      stdout(`${annotations.join('\n')}\n`);
+  const emitAnnotations = cliOpts.githubAnnotations || env.GITHUB_ACTIONS === 'true';
+  if (emitAnnotations && result.newFindings.length > 0) {
+    const annotations = formatGithubAnnotations(result);
+    stdout(`${annotations.join('\n')}\n`);
+  }
+
+  const summaryTarget = cliOpts.summaryFile || env.GITHUB_STEP_SUMMARY;
+  if (summaryTarget) {
+    const summaryContent = formatGithubSummary(result);
+    fs.mkdirSync(path.dirname(path.resolve(summaryTarget)), { recursive: true });
+    if (cliOpts.summaryFile) {
+      fs.writeFileSync(summaryTarget, summaryContent, 'utf8');
+    } else {
+      fs.appendFileSync(summaryTarget, `${summaryContent}\n`, 'utf8');
     }
-  } catch (error) {
-    if (!cliOpts.fullScan) throw error;
-    stderr(`扫描未完成：${normalizeWhitespace(error.message)}\n`);
-    return 2;
   }
 
   return result.passed ? 0 : 1;

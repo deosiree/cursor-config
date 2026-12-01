@@ -1,19 +1,19 @@
-# #49 公理设计全库扫描与修复报告
+# #49 公理设计候选矩阵与差异报告
 
-- [GitHub Issue #49](https://github.com/deosiree/cursor-config/issues/49) · [规格与验收标准](spec.md)
-- 诊断基线：`feat/axiomatic-full-scan-report` 的 `31efbcc`；PR 目标：`main`。
-- 用户确认的范围：报告全库矩阵问题，发现不阻塞；执行异常明确失败；保留新增问题门禁。目标分支规则与 baseline 不属于本 Issue 的修改范围。
+- [GitHub Issue #49](https://github.com/deosiree/cursor-config/issues/49) · [规格与验收](spec.md) · [PR #50](https://github.com/deosiree/cursor-config/pull/50)
+- 已授权实现、验证、推送现有分支及更新 PR；交付至 HITL-2，待明确放行后再处理合并。
+- 旧方案的报告以手写矩阵为输入，不能发现实现漂移；新版以 `写skill` 实际路由检验 FR5/DP5 的局部验收点。
 
-## 工序与验收
+## 实施工序
 
-1. **矩阵解析**：在隔离工作区修改 `scripts/axiomatic-design-matrix*.mjs`。保留旧门禁的格式诊断，验证详细扫描能识别损坏表体、分类并保留证据。
-2. **报告入口**：并行在另一隔离工作区修改 `.github/workflows/axiomatic-design-full-scan.yml` 和 `scripts/axiomatic-design-ci.test.mjs`。验证报告可下载、摘要入口可见，准备或扫描失败可辨认。以既有 CLI 报告文件接口为依赖边界。
-3. **集成验证**：主工作区负责 CLI 报告、使用说明和集成验证。合入两项增量后，用多文件样例核对报告完整性与三种结果，回归 baseline 门禁；再从关联 PR 读回 GitHub 检查状态。
+1. 从 Git 版本读取活动路由定义，提取调用边、文件行号和证据不足的位置。候选评估识别的路由形式与旧守卫不同，因此独立提取，旧守卫保持原样。
+2. 把可定位的证据映射到路由验收点，比较矩阵与调用路径；逐项列出未评估的改动。
+3. 在独立 PR workflow 读取合并前后的版本，生成摘要并归档完整报告；保留原静态检查。
 
-实施委派使用 Codex `gpt-6-luna / max`，计划、集成审查使用 OpenCode `gpt-6.2-sol / high`。GitHub 写入由主会话执行，PR 创建后交回 HITL-2 人工审查。
+路由证据提取和 CI 归档分别由 Codex `gpt-6-luna / max` 在隔离工作区实施；计划、集成与审查由 OpenCode `gpt-6.2-sol / high` 完成。
 
-## 本地验证
+## 本地验收
 
-- Node.js 22：`npm run test:axiomatic`（43/43）；Issue PR Loop 与多 Agent 契约测试（7/7）；PR Hygiene 测试（9/9）及 `npm run hygiene:check` 均通过。
-- `npm run axiomatic:check`：12 条 baseline 内发现，0 条新增阻断；原门禁 workflow 和 baseline 与 `origin/main` 无差异。
-- `npm run axiomatic:report -- --summary-file <报告路径>`：仓库扫描 1,695 个 Markdown 文件，0 个符合识别条件的矩阵。样例覆盖有发现、零发现、跟踪文件缺失三种状态；2,600 条发现均写入报告，最后一条位置为 `cases.md:12996`。Job Summary 的脚本另验证了成功、归档失败及缺失摘要等分支（7/7）。
+- 基线 `a50703770a30c71c911344f8919ea375e3d6748c` 与隔离快照 `1be64c16d73b1daafb1481199389e81f48829e66` 之间仅变更 feature `主SKILL瘦身与下沉`。报告确认 `DP-I / FR-F` 从 `0` 到 `X`，列出双向依赖及 feature 第 35 行、intention `迁移-主skill改造为agent` 第 27 行的调用环。
+- 恢复快照 `bd204f30480555ee9f0ffd1af444d7b91287493a` 与原基线比对无关系变化；与引入回派的版本比对显示 `X → 0`，无新增环。
+- Node.js 22：`npm run test:axiomatic:report` 13 项通过，`npm run test:axiomatic` 23 项通过。静态门禁报告 12 条既有发现、0 条新增阻断；旧路由守卫报告 17 条边，结果通过。Issue PR Loop、多 Agent 和 PR Hygiene 的 16 项契约测试及 `npm run hygiene:check` 通过。

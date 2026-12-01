@@ -106,7 +106,6 @@ function parsePipeRow(rawLine) {
   return {
     column: firstNonWs + 1,
     cells,
-    hasOuterPipes: hasLeadingPipe && hasTrailingPipe,
   };
 }
 
@@ -120,18 +119,6 @@ function isSeparatorRow(parsedRow) {
     return false;
   }
   return parsedRow.cells.every((cell) => SEPARATOR_CELL_PATTERN.test(cell.value));
-}
-
-function isRecognizableDataRow(row) {
-  return row && (
-    /^DP(?:\b|\d)/i.test(row.cells[0].value)
-    || row.cells.slice(1).some((cell) => VALID_MATRIX_CELL_VALUES.has(cell.value))
-  );
-}
-
-function looksLikeDamagedSeparator(row) {
-  return row && !isRecognizableDataRow(row)
-    && row.cells.some((cell) => /^[-:=+]+$/.test(cell.value));
 }
 
 /**
@@ -216,64 +203,11 @@ function formatHeaderPreview(headerCells) {
 }
 
 /**
- * 仅依据矩阵可见形状分类，不证明 FR/DP 的语义正确性。
- * @param {{ dpLabels: string[], frLabels: string[], rows: string[][] }} matrix
- */
-export function classifyDesignMatrix({ dpLabels, frLabels, rows }) {
-  const invalid = !Array.isArray(dpLabels) || !Array.isArray(frLabels) || !Array.isArray(rows)
-    || rows.some((row) => !Array.isArray(row)
-      || row.some((value) => !VALID_MATRIX_CELL_VALUES.has(value)));
-  const ragged = !invalid && rows.some((row) => row.length !== frLabels.length);
-  const square = !invalid && !ragged && dpLabels.length === frLabels.length
-    && rows.length === dpLabels.length;
-  const limitations = [
-    '此分类仅描述静态矩阵形状，不证明 FR/DP 的业务语义、零关系证据或实际行为正确。',
-  ];
-  if (invalid) {
-    return { status: 'invalid-format', adjustmentOrder: [], evidence: ['矩阵包含缺失行或非 X/0/? 关系值。'], limitations };
-  }
-  if (ragged) {
-    return { status: 'invalid-format', adjustmentOrder: [], evidence: ['各矩阵行的关系单元格数量不一致。'], limitations };
-  }
-  const hasUnknown = rows.some((row) => row.includes('?'));
-  if (!square) {
-    if (hasUnknown) limitations.push('矩阵含未知关系 ?，需补充证据后才能作出确定判断。');
-    return {
-      status: 'non-square', adjustmentOrder: [],
-      evidence: [`DP=${dpLabels.length}, FR=${frLabels.length}, rows=${rows.length}。`], limitations,
-    };
-  }
-  if (hasUnknown) {
-    return { status: 'unknown', adjustmentOrder: [], evidence: ['至少一个关系为 ?，无法确定三角结构。'], limitations };
-  }
-  const diagonalComplete = rows.every((row, index) => row[index] === 'X');
-  const hasAboveDiagonalX = rows.some((row, rowIndex) =>
-    row.some((value, colIndex) => colIndex > rowIndex && value === 'X'));
-  const hasBelowDiagonalX = rows.some((row, rowIndex) =>
-    row.some((value, colIndex) => colIndex < rowIndex && value === 'X'));
-  if (hasAboveDiagonalX && hasBelowDiagonalX) {
-    const evidence = ['方阵主对角线两侧均有非对角 X 关系。'];
-    if (!diagonalComplete) evidence.push('主对角线也至少缺少一个 X。');
-    return { status: 'coupled', adjustmentOrder: [], evidence, limitations };
-  }
-  if (!diagonalComplete) {
-    return { status: 'incomplete-diagonal', adjustmentOrder: [], evidence: ['方阵主对角线至少缺少一个 X，无法确认每个 DP 对应其 FR。'], limitations };
-  }
-  if (!hasAboveDiagonalX && !hasBelowDiagonalX) {
-    return { status: 'diagonal', adjustmentOrder: [], evidence: ['方阵主对角线均为 X，其余关系均为 0，各 DP 无顺序依赖。'], limitations };
-  }
-  if (hasBelowDiagonalX) {
-    return { status: 'lower-triangular', adjustmentOrder: [...dpLabels].reverse(), evidence: ['方阵主对角线均为 X，主对角线以上关系均为 0。'], limitations };
-  }
-  return { status: 'upper-triangular', adjustmentOrder: [...dpLabels], evidence: ['方阵主对角线均为 X，主对角线以下关系均为 0。'], limitations };
-}
-
-/**
- * 扫描单个文件内容中的所有 `DP \\ FR` Markdown 设计矩阵并返回 findings。
+ * 扫描单个文件内容中的所有 `DP \ FR` Markdown 设计矩阵并返回 findings。
  * @param {string} file
  * @param {string} content
  */
-function scanFileDesignMatrices(file, content, matrices) {
+function scanFileDesignMatrices(file, content) {
   const findings = [];
   const lines = content.split(/\r\n|\n|\r/);
   let activeFence = null;
@@ -303,26 +237,16 @@ function scanFileDesignMatrices(file, content, matrices) {
       continue;
     }
 
-    // 仅识别表头首格规范化后等于 `DP \ FR` 的矩阵表；普通表跳过其数据行且不报错
-    const isDesignMatrix = normalizeHeaderCorner(headerRow.cells[0].raw) === 'DP \\ FR';
     const separatorRow = parsePipeRow(lines[i + 1]);
-    const validSeparator = isSeparatorRow(separatorRow);
-    let separatorError;
-    let nextIndex = i + 2;
-    if (!validSeparator) {
-      if (!matrices || !isDesignMatrix) continue;
-      if (looksLikeDamagedSeparator(separatorRow) && !isSeparatorRow(parsePipeRow(lines[i + 2] ?? ''))) {
-        separatorError = 'invalid-separator';
-      } else {
-        nextIndex = lines[i + 1].trim() ? i + 1 : i + 2;
-        const candidate = parsePipeRow(lines[nextIndex] ?? '');
-        const adjacentPipeRow = nextIndex === i + 1 && candidate?.hasOuterPipes && candidate.cells.length > 1;
-        if (!adjacentPipeRow && !isRecognizableDataRow(candidate)) continue;
-        separatorError = 'missing-separator';
-      }
+    if (!isSeparatorRow(separatorRow)) {
+      continue;
     }
 
+    // 仅识别表头首格规范化后等于 `DP \ FR` 的矩阵表；普通表跳过其数据行且不报错
+    const isDesignMatrix = normalizeHeaderCorner(headerRow.cells[0].raw) === 'DP \\ FR';
+
     const dataRows = [];
+    let nextIndex = i + 2;
     while (nextIndex < lines.length) {
       const candidateLine = lines[nextIndex];
       if (matchFenceOpen(candidateLine)) {
@@ -334,8 +258,8 @@ function scanFileDesignMatrices(file, content, matrices) {
       }
       // 若紧邻行本身是下一张表的表头（其后紧跟分隔行），在此结束当前表
       if (
-        (matrices && isDesignMatrix && normalizeHeaderCorner(parsedCandidate.cells[0].raw) === 'DP \\ FR')
-        || (nextIndex + 1 < lines.length && isSeparatorRow(parsePipeRow(lines[nextIndex + 1])))
+        nextIndex + 1 < lines.length &&
+        isSeparatorRow(parsePipeRow(lines[nextIndex + 1]))
       ) {
         break;
       }
@@ -346,10 +270,8 @@ function scanFileDesignMatrices(file, content, matrices) {
       nextIndex += 1;
     }
 
-    if (separatorError === 'missing-separator' && dataRows.length === 0) continue;
     const headerLineNumber = i + 1;
-    const separatorIndex = i + 1;
-    const separatorLineNumber = separatorIndex + 1;
+    const separatorLineNumber = i + 2;
     i = nextIndex - 1;
 
     if (!isDesignMatrix) {
@@ -358,32 +280,6 @@ function scanFileDesignMatrices(file, content, matrices) {
 
     const expectedColumns = headerRow.cells.length;
     const headerPreview = formatHeaderPreview(headerRow.cells);
-    if (separatorError) {
-      const detail = separatorError === 'invalid-separator' ? 'Markdown 表格分隔行格式无效' : '缺少 Markdown 表格分隔行';
-      const source = truncateText(lines[separatorIndex], 64);
-      findings.push({
-        ruleId: `design-matrix-${separatorError}`,
-        file,
-        line: separatorLineNumber,
-        column: separatorRow?.column ?? 1,
-        detail: `DP \\ FR 设计矩阵${detail}`,
-        suggestion: `在表头正下方使用 ${expectedColumns} 个由管道符分隔的 \`---\` 单元格，并保留后续 DP 数据行。`,
-        evidence: `headers=[${headerPreview}] dataRows=${dataRows.length} separatorLine="${source}"`,
-      });
-    }
-
-    if (matrices) {
-      const dpLabels = dataRows.map(({ parsed }) => parsed.cells[0].value);
-      const frLabels = headerRow.cells.slice(1).map((cell) => cell.value);
-      const rows = dataRows.map(({ parsed }) => parsed.cells.slice(1).map((cell) => cell.value));
-      const classification = classifyDesignMatrix({ dpLabels, frLabels, rows });
-      if (!validSeparator || separatorRow.cells.length !== expectedColumns || !frLabels.length || !rows.length) {
-        classification.status = 'invalid-format';
-        classification.adjustmentOrder = [];
-        classification.evidence = ['表头、分隔行或数据行格式有误，详见下方逐条发现。'];
-      }
-      matrices.push({ file, line: headerLineNumber, dpLabels, frLabels, rows, classification, ...classification });
-    }
 
     if (expectedColumns < 2) {
       findings.push({
@@ -398,7 +294,7 @@ function scanFileDesignMatrices(file, content, matrices) {
       continue;
     }
 
-    if (validSeparator && separatorRow.cells.length !== expectedColumns) {
+    if (separatorRow.cells.length !== expectedColumns) {
       findings.push({
         ruleId: 'design-matrix-separator-column-mismatch',
         file,
@@ -415,7 +311,7 @@ function scanFileDesignMatrices(file, content, matrices) {
         ruleId: 'design-matrix-missing-dp-rows',
         file,
         line: separatorLineNumber,
-        column: separatorRow?.column ?? 1,
+        column: separatorRow.column,
         detail: 'DP \\ FR 设计矩阵缺少 DP 数据行（至少需要 1 行 DP 数据）',
         suggestion: '在分隔行之后补充至少 1 行 DP 数据行，并将每个 FR 关系单元格显式填写为 `X`、`0` 或 `?`。',
         evidence: `headers=[${headerPreview}] dataRows=0`,
@@ -463,32 +359,31 @@ function scanFileDesignMatrices(file, content, matrices) {
 }
 
 /**
- * 扫描多个文件的 `DP \ FR` 设计矩阵；提供 matrices 时也恢复损坏的表体。
- */
-function scanFiles(files, matrices) {
-  if (!Array.isArray(files)) {
-    throw new TypeError('scanDesignMatricesDetailed expects an array of { file, content } items');
-  }
-  const findings = [];
-  for (const entry of files) {
-    if (!entry || typeof entry.file !== 'string' || typeof entry.content !== 'string') {
-      throw new TypeError('Each item passed to scanDesignMatricesDetailed must have string file and content fields');
-    }
-    findings.push(...scanFileDesignMatrices(entry.file, entry.content, matrices));
-  }
-  return findings;
-}
-
-export function scanDesignMatricesDetailed(files) {
-  const matrices = [];
-  const findings = scanFiles(files, matrices);
-  return { findings, matrices };
-}
-
-/**
- * 保持历史 API：只返回 findings 数组。
+ * 扫描多个文件的 `DP \ FR` Markdown 设计矩阵并返回结构与单元格格式 findings。
+ * 仅校验静态 Markdown 表格结构与单元格符号（X/0/?），不评价耦合语义。
+ *
  * @param {Array<{ file: string, content: string }>} files
+ * @returns {Array<{
+ *   ruleId: string,
+ *   file: string,
+ *   line: number,
+ *   column: number,
+ *   detail: string,
+ *   suggestion: string,
+ *   evidence: string
+ * }>}
  */
 export function scanDesignMatrices(files) {
-  return scanFiles(files);
+  if (!Array.isArray(files)) {
+    throw new TypeError('scanDesignMatrices expects an array of { file, content } items');
+  }
+
+  const allFindings = [];
+  for (const entry of files) {
+    if (!entry || typeof entry.file !== 'string' || typeof entry.content !== 'string') {
+      throw new TypeError('Each item passed to scanDesignMatrices must have string file and content fields');
+    }
+    allFindings.push(...scanFileDesignMatrices(entry.file, entry.content));
+  }
+  return allFindings;
 }
