@@ -23,4 +23,50 @@ jobs:
         with:
           node-version: 22
       - name: Run full-scan report
-        run: npm run axiomatic:report
+        id: scan
+        run: npm run axiomatic:report -- --summary-file "$RUNNER_TEMP/axiomatic-design-full-scan.md"
+      - name: Upload complete report
+        id: upload-report
+        if: ${{ always() && steps.scan.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: axiomatic-design-full-scan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/axiomatic-design-full-scan.md
+          if-no-files-found: error
+      - name: Write bounded job summary
+        if: ${{ always() }}
+        env:
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          UPLOAD_OUTCOME: ${{ steps.upload-report.outcome }}
+          REPORT_PATH: ${{ runner.temp }}/axiomatic-design-full-scan.md
+          REPORT_URL: ${{ steps.upload-report.outputs.artifact-url }}
+        run: |
+          write_incomplete_summary() {
+            printf '## 公理设计全库扫描\n\n**扫描未完成**：%s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          if [[ "$SCAN_OUTCOME" != "success" || "$UPLOAD_OUTCOME" != "success" ]]; then
+            write_incomplete_summary "扫描或报告归档步骤未成功，请查看本次运行日志。"
+            exit 0
+          fi
+
+          if [[ ! -s "$REPORT_PATH" || -z "$REPORT_URL" ]]; then
+            write_incomplete_summary "报告文件或下载链接缺失，请查看本次运行日志。"
+            exit 1
+          fi
+
+          stats=$(grep -m 1 -E '^扫描 Markdown 文件：[0-9]+；发现：[0-9]+$' "$REPORT_PATH" || true)
+          if [[ -z "$stats" ]]; then
+            write_incomplete_summary "扫描报告摘要缺失，请查看本次运行日志。"
+            exit 1
+          fi
+
+          summary=$(printf '## 公理设计全库扫描\n\n扫描已完成：%s（仅报告，不阻断）。\n\n[下载完整 Markdown 报告](%s)' "$stats" "$REPORT_URL")
+          SUMMARY_MAX_BYTES=4096
+          summary_bytes=$(LC_ALL=C printf '%s' "$summary" | wc -c)
+          if (( summary_bytes + 1 > SUMMARY_MAX_BYTES )); then
+            write_incomplete_summary "摘要超过大小上限，完整报告仍可从 Actions artifact 下载。"
+            exit 1
+          fi
+
+          printf '%s\n' "$summary" >> "$GITHUB_STEP_SUMMARY"
