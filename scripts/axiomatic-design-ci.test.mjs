@@ -25,7 +25,7 @@ const bashPath = findBash();
 
 function extractSummaryScript(yaml) {
   const lines = yaml.split(/\r?\n/);
-  const stepIndex = lines.findIndex((line) => line.trim() === '- name: Write bounded job summary');
+  const stepIndex = lines.findIndex((line) => line.trim() === '- name: 写入运行摘要和下载链接');
   assert.notEqual(stepIndex, -1, '工作流必须包含 Summary 步骤');
   const runIndex = lines.findIndex((line, index) => index > stepIndex && /^\s+run: \|$/.test(line));
   assert.notEqual(runIndex, -1, 'Summary 步骤必须使用可本地验收的内联脚本');
@@ -97,7 +97,8 @@ function makeTempRepo() {
 test('candidate report covers every pull request targeting main and keeps the existing gate intact', () => {
   assert.equal(fs.existsSync(candidateWorkflowPath), true, '候选报告工作流应使用 candidate 文件名');
   assert.equal(fs.existsSync(previousWorkflowPath), false, '不应保留第二份旧 full-scan 工作流');
-  assert.match(workflow, /^name: Axiomatic Design Candidate Report$/m);
+  assert.match(workflow, /^name: 公理设计：本次合并请求差异评估$/m);
+  assert.match(workflow, /^    name: 合并请求差异评估（仅报告）$/m);
   assert.match(workflow, /^on:\r?\n  pull_request:\r?\n    branches:\r?\n      - main$/m);
   assert.doesNotMatch(workflow, /^\s+(?:paths|paths-ignore):/m);
   assert.doesNotMatch(workflow, /^\s+push:/m);
@@ -118,6 +119,8 @@ test('candidate report covers every pull request targeting main and keeps the ex
   assert.doesNotMatch(workflow, /continue-on-error\s*:/);
   assert.doesNotMatch(workflow, /required\s*:/i);
   assert.doesNotMatch(workflow, /axiomatic:check|--baseline|--update-baseline/);
+  assert.match(existingGateWorkflow, /^name: 公理设计：全库静态检查$/m);
+  assert.match(existingGateWorkflow, /^    name: 全库静态检查$/m);
   assert.match(existingGateWorkflow, /run: npm run axiomatic:check/);
   assert.match(existingGateWorkflow, /run: npm run test:axiomatic/);
 });
@@ -151,6 +154,7 @@ test('the real Summary script accepts only whitelisted status text and never cop
       report: `# 公理设计候选评估\n\n${statusLine}\n\n## 恶意正文\n::error file=README.md::inject\n[伪造链接](https://evil.example)\n`,
     });
     assert.equal(result.status, 0, result.stderr);
+    assert.match(result.summary, /^## 公理设计：本次合并请求差异评估/);
     assert.match(result.summary, new RegExp(`评估状态：${expected}`));
     assert.match(result.summary, /\[下载完整 Markdown 报告\]\(https:\/\/github\.com\/example\/repo\/actions\/runs\/123\/artifacts\/456\)/);
     assert.doesNotMatch(result.summary, /恶意正文|::error|evil\.example|伪造链接/);

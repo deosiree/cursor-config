@@ -1,4 +1,4 @@
-name: Axiomatic Design Check
+name: 公理设计：全库静态检查
 
 on:
   pull_request:
@@ -13,16 +13,16 @@ permissions:
 
 jobs:
   axiomatic-design-check:
-    name: Axiomatic Design Static Check
+    name: 全库静态检查
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: 检出待检查版本
         uses: actions/checkout@v7
-      - name: Set up Node.js 22
+      - name: 配置 Node.js 22
         uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Run axiomatic design checker tests
+      - name: 运行静态检查器测试
         run: npm run test:axiomatic
-      - name: Run axiomatic design static check
+      - name: 扫描仓库并与基线核对
         run: npm run axiomatic:check
