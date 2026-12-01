@@ -11,7 +11,7 @@
 - 测试命令：
 
 ```bash
-node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-contract.test.mjs
+node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-contract.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-names.test.mjs
 ```
 
 覆盖集成默认配置、未安装集成状态、本地运行状态与缓存的忽略规则、评测 JSON 文件可解析性。不启动 Spec Kit CLI，不运行 Darwin 评测，也不评价评测样例质量。

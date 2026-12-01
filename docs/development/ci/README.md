@@ -7,6 +7,7 @@
 | Issue PR Loop 合约检查 | 验证 Spec Kit 集成元数据、忽略规则及评测资产格式 | 目标分支为 `main` 的 PR | [检查说明](issue-pr-loop-contract.md)；合并门禁详见 [Issue PR Loop 验收 SOP](../../../git-skills/issue-pr-loop/CI验收SOP.md) |
 | 多 Agent 路由边界检查 | 验证通用路由边界规则 | 目标分支为 `main` 的 PR | [检查说明](multi-agent-routing-boundary.md) |
 | 公理设计静态检查 | 测试并扫描 L1 公理设计规则 | 目标分支为 `main` 的 PR，以及推送到 `main` | [检查说明](axiomatic-design-static-check.md) |
+| 公理设计：本次合并请求差异评估 | 比较 PR 基线与候选版本中的 FR/DP 关系并归档 Markdown 报告 | 目标分支为 `main` 的 PR | [检查说明](axiomatic-design-candidate-report.md) |
 | PR 文件脱敏与去冗余提示 | 测试并扫描 PR 改动的文件卫生问题；扫描提示模式运行，并额外阻止协作缓存文件进入仓库 | PR 新建、更新提交或重新打开 | [检查说明](pr-hygiene.md) |
 
 ## 查看失败

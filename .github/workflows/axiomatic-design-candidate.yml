@@ -1,4 +1,4 @@
-name: Axiomatic Design Candidate Report
+name: 公理设计：本次合并请求差异评估
 
 on:
   pull_request:
@@ -10,26 +10,26 @@ permissions:
 
 jobs:
   axiomatic-design-candidate:
-    name: Axiomatic Design Candidate Report (informational)
+    name: 合并请求差异评估（仅报告）
     runs-on: ubuntu-latest
     steps:
-      - name: Check out pull request merge commit
+      - name: 检出合并请求的候选合入版本
         uses: actions/checkout@v7
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Set up Node.js 22
+      - name: 配置 Node.js 22
         uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Run candidate report
+      - name: 比较基线与候选版本并生成报告
         id: report
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CANDIDATE_SHA: ${{ github.sha }}
           REPORT_PATH: ${{ runner.temp }}/axiomatic-design-candidate.md
         run: npm run axiomatic:report -- --base "$BASE_SHA" --head "$CANDIDATE_SHA" --summary-file "$REPORT_PATH"
-      - name: Upload complete candidate report
+      - name: 归档完整差异报告
         id: upload-report
         if: ${{ always() && steps.report.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -37,7 +37,7 @@ jobs:
           name: axiomatic-design-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/axiomatic-design-candidate.md
           if-no-files-found: error
-      - name: Write bounded job summary
+      - name: 写入运行摘要和下载链接
         if: ${{ always() }}
         env:
           REPORT_OUTCOME: ${{ steps.report.outcome }}
@@ -46,7 +46,7 @@ jobs:
           REPORT_URL: ${{ steps.upload-report.outputs.artifact-url }}
         run: |
           write_incomplete_summary() {
-            printf '## 公理设计候选评估\n\n**评估未完成**：%s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+            printf '## 公理设计：本次合并请求差异评估\n\n**评估未完成**：%s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
           }
 
           if [[ "$REPORT_OUTCOME" != "success" || "$UPLOAD_OUTCOME" != "success" ]]; then
@@ -79,11 +79,11 @@ jobs:
             exit 1
           fi
 
-          summary=$(printf '## 公理设计候选评估\n\n%s（仅报告，不阻断）。\n\n[下载完整 Markdown 报告](%s)' "$status" "$REPORT_URL")
+          summary=$(printf '## 公理设计：本次合并请求差异评估\n\n%s（仅报告，不阻断）。\n\n[下载完整 Markdown 报告](%s)' "$status" "$REPORT_URL")
           SUMMARY_MAX_BYTES=4096
           summary_bytes=$(LC_ALL=C printf '%s' "$summary" | wc -c)
           if (( summary_bytes + 1 > SUMMARY_MAX_BYTES )); then
-            write_incomplete_summary "Summary 超过大小上限，请查看本次运行日志。"
+            write_incomplete_summary "摘要超过大小上限，请查看本次运行日志。"
             exit 1
           fi
 

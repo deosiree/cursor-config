@@ -14,7 +14,7 @@
 - 执行命令：
 
 ```bash
-node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-contract.test.mjs
+node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-contract.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-names.test.mjs
 ```
 
 测试使用 Node.js 内置测试运行器，不需要安装 npm 依赖。

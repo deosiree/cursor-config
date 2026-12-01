@@ -19,7 +19,7 @@ test('Issue PR Loop and routing checks are independent PR workflows', () => {
   assert.match(contract, /pull_request:\s*\n\s+branches:\s*\n\s+- main/);
   assert.match(contract, /contents: read/);
   assert.match(contract, /name: Issue PR Loop 合约测试/);
-  assert.match(contract, /node --test git-skills\/issue-pr-loop\/tests\/specify-integration\.test\.mjs git-skills\/issue-pr-loop\/tests\/ci-workflow-contract\.test\.mjs/);
+  assert.match(contract, /node --test git-skills\/issue-pr-loop\/tests\/specify-integration\.test\.mjs git-skills\/issue-pr-loop\/tests\/ci-workflow-contract\.test\.mjs git-skills\/issue-pr-loop\/tests\/ci-workflow-names\.test\.mjs/);
   assert.doesNotMatch(contract, /Issue PR Loop repository contract tests/);
   assert.doesNotMatch(contract, /generic-routing-boundary/);
 
@@ -52,6 +52,7 @@ test('CI documentation index and home README link to the CI guide', () => {
     'issue-pr-loop-contract.md',
     'multi-agent-routing-boundary.md',
     'axiomatic-design-static-check.md',
+    'axiomatic-design-candidate-report.md',
     'pr-hygiene.md',
   ]) {
     assert.ok(existsSync(resolve(root, 'docs/development/ci', file)), `CI doc missing: ${file}`);
