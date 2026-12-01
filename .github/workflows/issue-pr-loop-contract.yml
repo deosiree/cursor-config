@@ -1,4 +1,5 @@
 name: Issue PR Loop 合约检查
+run-name: 'Issue PR Loop 合约检查 · PR #${{ github.event.pull_request.number }}'
 
 on:
   pull_request:
@@ -10,7 +11,7 @@ permissions:
 
 jobs:
   validate:
-    name: Issue PR Loop repository contract tests
+    name: Issue PR Loop 合约测试
     runs-on: ubuntu-latest
     steps:
       - name: 检出 PR
@@ -20,4 +21,4 @@ jobs:
         with:
           node-version: 22
       - name: 运行 Spec Kit 集成与 Issue PR Loop 元数据测试
-        run: node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs
+        run: node --test git-skills/issue-pr-loop/tests/specify-integration.test.mjs git-skills/issue-pr-loop/tests/ci-workflow-contract.test.mjs

@@ -18,8 +18,9 @@ test('Issue PR Loop and routing checks are independent PR workflows', () => {
   assert.match(contract, /^name: Issue PR Loop 合约检查$/m);
   assert.match(contract, /pull_request:\s*\n\s+branches:\s*\n\s+- main/);
   assert.match(contract, /contents: read/);
-  assert.match(contract, /name: Issue PR Loop repository contract tests/);
-  assert.match(contract, /node --test git-skills\/issue-pr-loop\/tests\/specify-integration\.test\.mjs/);
+  assert.match(contract, /name: Issue PR Loop 合约测试/);
+  assert.match(contract, /node --test git-skills\/issue-pr-loop\/tests\/specify-integration\.test\.mjs git-skills\/issue-pr-loop\/tests\/ci-workflow-contract\.test\.mjs/);
+  assert.doesNotMatch(contract, /Issue PR Loop repository contract tests/);
   assert.doesNotMatch(contract, /generic-routing-boundary/);
 
   assert.match(routing, /^name: 多 Agent 路由边界检查$/m);
@@ -29,6 +30,18 @@ test('Issue PR Loop and routing checks are independent PR workflows', () => {
   assert.doesNotMatch(routing, /specify-integration/);
 
   assert.equal(existsSync(resolve(root, '.github/workflows/issue-pr-loop-validation.yml')), false);
+});
+
+test('CI guidance uses the required Chinese status name', () => {
+  for (const file of [
+    '.github/workflows/issue-pr-loop-contract.yml',
+    'docs/development/ci/issue-pr-loop-contract.md',
+    'git-skills/issue-pr-loop/CI验收SOP.md',
+  ]) {
+    assert.doesNotMatch(read(file), /Issue PR Loop repository contract tests/, `${file} contains the retired status name`);
+  }
+  assert.match(read('docs/development/ci/issue-pr-loop-contract.md'), /Issue PR Loop 合约测试/);
+  assert.match(read('git-skills/issue-pr-loop/CI验收SOP.md'), /Issue PR Loop 合约测试/);
 });
 
 test('CI documentation index and home README link to the CI guide', () => {
