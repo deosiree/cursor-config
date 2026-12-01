@@ -3,7 +3,7 @@
 ## 状态与锚点
 
 - 复验基线：`main@35d7794`；交付分支：`docs/issue-23-fr-dp-5x5` → `main`
-- 当前状态：Issue #23 仍为 open / `In review`；PR [#48](https://github.com/deosiree/cursor-config/pull/48) 保持 open，按独立审查反馈修正并复验后停在 `awaiting_review`。
+- 当前状态（2026-12-01 读回）：Issue #23 为 closed / `Done`；PR [#48](https://github.com/deosiree/cursor-config/pull/48) 已合并至 `main`。PR 创建前的 `awaiting_review` 状态保留为历史交接记录。
 - GitHub：[Issue #23](https://github.com/deosiree/cursor-config/issues/23)；PR [#48](https://github.com/deosiree/cursor-config/pull/48)；前置 [#22](https://github.com/deosiree/cursor-config/issues/22) 已关闭
 - Goal：[[../../goal.md]]（baseline `1`）
 - 图谱：[[../../issue-graph.md]]
@@ -49,7 +49,7 @@
 
 - **FR1 / DP1：** README 快速开始补充本地仓库运行 `git pull --ff-only` 的更新步骤，矩阵与候选映射引用该可执行入口；5×5 定义和矩阵数值不变。
 - **FR2 / DP2：** 候选映射明确将 `agents.md` 与 `system-skills/my-skills/SKILL.md` 作为保留能力基准，不新增删减候选 ID。
-- **Issue 图谱：** 依赖表分隔行补齐 10 列；#23 仍为 open / `In review`，PR #48 为 open / `awaiting_review`。
+- **Issue 图谱：** 依赖表分隔行补齐 10 列；提交 PR #48 前，#23 为 open / `In review`、PR 为 open / `awaiting_review`。之后 PR #48 已合并，#23 已关闭。
 
 | 命令 / 检查 | 审查反馈修正后的结果 |
 | --- | --- |
@@ -76,3 +76,5 @@
 - 历史 8×8 分别建模了“找到并复用”与“按任务选择”，也分别建模了“技能目录”与“发现/路由”。用户确认这些内容无需作为独立验收维度，并在 #23 复验的 HITL-1 选定现行 5×5。历史矩阵保留作对照，不以维数或矩阵外形判定候选去留。
 - 实际路由审查发现 `分析-skill现状` 与 `子skill路由决策` 双向回派；经用户确认删除两个完整 Skill 包并清理活动引用后，`design-matrix.md` 的 M0/M1 为等维 5×5 下三角，路由门禁确认无环。
 - #23 复验统一五项 FR 的保留能力与候选影响证据，并以 [PR #37 合并差异](https://github.com/deosiree/cursor-config/pull/37/files) 核实旧翻译目录及资料已删除。原资料保留要求不作为已达成的结论；#25–#27 按原验收条件另行复验。
+
+2026-12-01 终验状态读回：PR #48 已合并且关闭 #23；#24、#25、#26 也已分别验收并关闭。#27 的最终全库验收见 [[../I-06/develop.md]] 与 [[../../final-audit.md]]。
