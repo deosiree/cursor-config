@@ -611,11 +611,12 @@ test('full-scan summary renders matrix classification, visible cells, and DP adj
 });
 
 test('full-scan reports structural issues with evidence and does not change the baseline gate', () => {
+  const badCellFile = `docs/${'nested-directory/'.repeat(7)}bad-cell.md`;
   const repoDir = createTempRepo({
     'docs/coupled.md': '| DP \\ FR | FR-1 | FR-2 |\n| --- | --- | --- |\n| DP-1 | X | X |\n| DP-2 | X | X |\n',
     'docs/unknown.md': '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | ? |\n',
     'docs/non-square.md': '| DP \\ FR | FR-1 | FR-2 |\n| --- | --- | --- |\n| DP-1 | X | 0 |\n',
-    'docs/bad-cell.md': '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | Y |\n',
+    [badCellFile]: '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | Y |\n',
     'docs/examples/out-of-scope.md': '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | ? |\n',
   });
   const reportPath = path.join(repoDir, 'report.md');
@@ -623,7 +624,7 @@ test('full-scan reports structural issues with evidence and does not change the 
     execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
     execFileSync('git', ['add', 'README.md', 'docs'], { cwd: repoDir, stdio: 'ignore' });
     const gate = runAxiomaticCheck({ rootDir: repoDir });
-    assert.deepEqual(gate.newFindings.map(({ file }) => file), ['docs/bad-cell.md']);
+    assert.deepEqual(gate.newFindings.map(({ file }) => file), [badCellFile]);
     assert.equal(gate.passed, false);
     const withBaseline = runAxiomaticCheck({ rootDir: repoDir, baseline: { entries: gate.findings } });
     assert.equal(withBaseline.passed, true);
@@ -638,10 +639,10 @@ test('full-scan reports structural issues with evidence and does not change the 
     assert.match(report, /design-matrix-coupled.*docs\/coupled\.md:1.*重新设计/);
     assert.match(report, /design-matrix-unknown.*docs\/unknown\.md:1.*证据/);
     assert.match(report, /design-matrix-non-square.*docs\/non-square\.md:1.*DP=1.*补齐/);
-    assert.match(report, /design-matrix-invalid-cell.*docs\/bad-cell\.md:3/);
+    assert.ok(report.includes(`\`design-matrix-invalid-cell\` | \`${badCellFile}:3:`));
     assert.match(report, /排除.*examples/);
     assert.doesNotMatch(report, /out-of-scope\.md/);
-    assert.match(out.join(''), /::warning file=docs\/bad-cell\.md/);
+    assert.ok(out.join('').includes(`::warning file=${badCellFile},line=3`));
     assert.doesNotMatch(out.join(''), /::error/);
   } finally {
     cleanupDir(repoDir);
@@ -687,6 +688,23 @@ test('full-scan execution errors fail without reporting a clean scan', (t) => {
     assert.match(err.join(''), /docs\/matrix\.md.*无法读取矩阵文件/);
     assert.equal(out.join(''), '');
   } finally { cleanupDir(repoDir); }
+});
+
+test('full-scan cannot report completion when its requested report file cannot be written', () => {
+  const repoDir = createTempRepo({});
+  const out = [];
+  const err = [];
+  try {
+    execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
+    const code = runCli(['--root', repoDir, '--full-scan', '--summary-file', repoDir], {
+      stdout: (text) => out.push(text), stderr: (text) => err.push(text), env: {},
+    });
+    assert.equal(code, 2);
+    assert.match(err.join(''), /扫描未完成/);
+    assert.equal(out.join(''), '');
+  } finally {
+    cleanupDir(repoDir);
+  }
 });
 
 test('runCli writes summary file, emits annotations, updates baseline, and returns expected exit codes', () => {

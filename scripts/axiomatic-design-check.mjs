@@ -1164,7 +1164,7 @@ export function formatGithubSummary(result) {
       lines.push('');
       for (const matrix of result.matrices) {
         const label = MATRIX_STATUS_LABELS[matrix.status] ?? matrix.status;
-        lines.push(`#### ${escapeMarkdownCell(matrix.file, 180)}:${matrix.line} — ${label}`);
+        lines.push(`#### ${escapeMarkdownCell(matrix.file, Infinity)}:${matrix.line} — ${label}`);
         lines.push('');
         if (matrix.dpLabels.length > 0 && matrix.frLabels.length > 0) {
           lines.push(`| DP \\ FR | ${matrix.frLabels.map((fr) => escapeMarkdownCell(fr, 60)).join(' | ')} |`);
@@ -1191,7 +1191,7 @@ export function formatGithubSummary(result) {
       lines.push('| Rule | 位置 | 问题说明 | 证据 | 修复建议 |');
       lines.push('| --- | --- | --- | --- | --- |');
       for (const finding of result.findings) {
-        lines.push(`| \`${escapeMarkdownCell(finding.ruleId, 60)}\` | \`${escapeMarkdownCell(formatLocation(finding), 120)}\` | ${escapeMarkdownCell(finding.detail, 120)} | ${escapeMarkdownCell(finding.evidence, MAX_EVIDENCE_LENGTH)} | ${escapeMarkdownCell(finding.suggestion, 140)} |`);
+        lines.push(`| \`${escapeMarkdownCell(finding.ruleId, 60)}\` | \`${escapeMarkdownCell(formatLocation(finding), Infinity)}\` | ${escapeMarkdownCell(finding.detail, 120)} | ${escapeMarkdownCell(finding.evidence, MAX_EVIDENCE_LENGTH)} | ${escapeMarkdownCell(finding.suggestion, 140)} |`);
       }
     }
     return `${lines.join('\n')}\n`;
@@ -1372,7 +1372,7 @@ export function runCli(argv = process.argv.slice(2), io = {}) {
       detailedMatrixScanner: io.detailedMatrixScanner,
     });
   } catch (error) {
-    stderr(`${cliOpts.fullScan ? '扫描未完成' : 'Error'}: ${error.message}\n`);
+    stderr(cliOpts.fullScan ? `扫描未完成：${normalizeWhitespace(error.message)}\n` : `Error: ${error.message}\n`);
     return 2;
   }
 
@@ -1386,27 +1386,29 @@ export function runCli(argv = process.argv.slice(2), io = {}) {
     return 0;
   }
 
-  if (cliOpts.format === 'json') {
-    stdout(`${JSON.stringify(result, null, 2)}\n`);
-  } else {
-    stdout(formatCliReport(result));
-  }
-
-  const emitAnnotations = cliOpts.githubAnnotations || env.GITHUB_ACTIONS === 'true';
-  if (emitAnnotations && (result.fullScan ? result.findings.length > 0 : result.newFindings.length > 0)) {
-    const annotations = formatGithubAnnotations(result);
-    stdout(`${annotations.join('\n')}\n`);
-  }
-
-  const summaryTarget = cliOpts.summaryFile || env.GITHUB_STEP_SUMMARY;
-  if (summaryTarget) {
-    const summaryContent = formatGithubSummary(result);
-    fs.mkdirSync(path.dirname(path.resolve(summaryTarget)), { recursive: true });
-    if (cliOpts.summaryFile) {
-      fs.writeFileSync(summaryTarget, summaryContent, 'utf8');
-    } else {
-      fs.appendFileSync(summaryTarget, `${summaryContent}\n`, 'utf8');
+  try {
+    const report = cliOpts.format === 'json' ? `${JSON.stringify(result, null, 2)}\n` : formatCliReport(result);
+    const summaryTarget = cliOpts.summaryFile || env.GITHUB_STEP_SUMMARY;
+    if (summaryTarget) {
+      const summaryContent = formatGithubSummary(result);
+      fs.mkdirSync(path.dirname(path.resolve(summaryTarget)), { recursive: true });
+      if (cliOpts.summaryFile) {
+        fs.writeFileSync(summaryTarget, summaryContent, 'utf8');
+      } else {
+        fs.appendFileSync(summaryTarget, `${summaryContent}\n`, 'utf8');
+      }
     }
+    stdout(report);
+
+    const emitAnnotations = cliOpts.githubAnnotations || env.GITHUB_ACTIONS === 'true';
+    if (emitAnnotations && (result.fullScan ? result.findings.length > 0 : result.newFindings.length > 0)) {
+      const annotations = formatGithubAnnotations(result);
+      stdout(`${annotations.join('\n')}\n`);
+    }
+  } catch (error) {
+    if (!cliOpts.fullScan) throw error;
+    stderr(`扫描未完成：${normalizeWhitespace(error.message)}\n`);
+    return 2;
   }
 
   return result.passed ? 0 : 1;
