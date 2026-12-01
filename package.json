@@ -9,7 +9,9 @@
     "hygiene:warn": "node scripts/pr-hygiene-check.mjs --base origin/main --mode=warn",
     "test:hygiene": "node --test scripts/pr-hygiene-check.test.mjs",
     "axiomatic:check": "node scripts/axiomatic-design-check.mjs",
-    "test:axiomatic": "node --test scripts/axiomatic-design-check.test.mjs scripts/axiomatic-design-matrix.test.mjs"
+    "axiomatic:report": "node scripts/axiomatic-design-candidate.mjs",
+    "test:axiomatic": "node --test scripts/axiomatic-design-check.test.mjs scripts/axiomatic-design-matrix.test.mjs",
+    "test:axiomatic:report": "node --test scripts/axiomatic-design-candidate.test.mjs scripts/write-skill-route-evidence.test.mjs scripts/axiomatic-design-ci.test.mjs"
   },
   "devDependencies": {
     "husky": "^9.1.7"
