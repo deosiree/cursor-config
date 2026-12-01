@@ -55,7 +55,7 @@ jobs:
             exit 1
           fi
 
-          stats=$(grep -m 1 -E '^扫描 Markdown 文件：[0-9]+；发现：[0-9]+$' "$REPORT_PATH" || true)
+          stats=$(grep -m 1 -E '^扫描 Markdown 文件：[0-9]+；矩阵：[0-9]+；发现：[0-9]+$' "$REPORT_PATH" || true)
           if [[ -z "$stats" ]]; then
             write_incomplete_summary "扫描报告摘要缺失，请查看本次运行日志。"
             exit 1

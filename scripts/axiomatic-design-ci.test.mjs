@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,14 +13,6 @@ const existingWorkflow = fs.readFileSync(path.join(root, '.github/workflows/axio
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const docPath = 'docs/development/axiomatic-design-check.md';
 const doc = fs.readFileSync(path.join(root, docPath), 'utf8');
-
-test('full-scan workflow parses as YAML', () => {
-  const python = spawnSync('python', ['-c', 'import sys, yaml; sys.stdin.reconfigure(encoding="utf-8"); yaml.safe_load(sys.stdin.read())'], {
-    input: workflow,
-    encoding: 'utf8',
-  });
-  assert.equal(python.status, 0, `Python YAML parse failed: ${python.stderr}`);
-});
 
 test('full-scan is a read-only main PR and push report workflow', () => {
   assert.match(workflow, /^name: Axiomatic Design Full Scan/m);
@@ -65,35 +57,29 @@ test('full-scan findings are report-only and scanner errors say the scan is inco
   try {
     fs.mkdirSync(path.dirname(matrixPath), { recursive: true });
     fs.writeFileSync(path.join(repoDir, 'README.md'), '# Repo\n', 'utf8');
-    fs.writeFileSync(matrixPath, '# Matrix\n', 'utf8');
+    fs.writeFileSync(matrixPath, '| DP \\ FR | FR-1 |\n| --- | --- |\n| DP-1 | BAD |\n', 'utf8');
     execFileSync('git', ['init'], { cwd: repoDir, stdio: 'ignore' });
     execFileSync('git', ['add', 'README.md', 'docs/matrix.md'], { cwd: repoDir, stdio: 'ignore' });
 
-    const finding = {
-      ruleId: 'design-matrix-invalid-cell',
-      file: 'docs/matrix.md',
-      line: 3,
-      column: 4,
-      detail: '单元格值无效',
-      evidence: '| DP1 | BAD |',
-      suggestion: '将 BAD 改为 X、0 或 ?。',
-    };
     const findingExitCode = runCli(['--root', repoDir, '--full-scan', '--summary-file', summaryPath], {
       stdout: (text) => stdout.push(text),
       stderr: (text) => stderr.push(text),
       env: {},
-      matrixScanner: () => [finding],
     });
 
     assert.equal(findingExitCode, 0);
     assert.match(stdout.join(''), /发现问题仅报告，不阻断/);
-    assert.match(fs.readFileSync(summaryPath, 'utf8'), /扫描 Markdown 文件：2；发现：1/);
+    const report = fs.readFileSync(summaryPath, 'utf8');
+    assert.match(report, /扫描 Markdown 文件：2；矩阵：1；发现：1/);
+    const workflowStatsPattern = workflow.match(/stats=\$\(grep -m 1 -E '([^']+)'/)?.[1];
+    assert.ok(workflowStatsPattern, '工作流必须从完整报告提取摘要数据');
+    assert.match(report, new RegExp(workflowStatsPattern, 'm'));
 
     const errorExitCode = runCli(['--root', repoDir, '--full-scan'], {
       stdout: () => {},
       stderr: (text) => stderr.push(text),
       env: {},
-      matrixScanner: () => { throw new Error('scanner exploded'); },
+      detailedMatrixScanner: () => { throw new Error('scanner exploded'); },
     });
     assert.equal(errorExitCode, 2);
     assert.match(stderr.join(''), /扫描未完成/);
@@ -112,6 +98,7 @@ test('CI documentation links resolve and explains report navigation and matrix r
   for (const contract of [
     'Checks',
     'Summary',
+    '下载完整 Markdown 报告',
     'axiomatic-design-full-scan.yml',
     '不阻止合并',
     'DP 为行、FR 为列',

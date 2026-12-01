@@ -380,6 +380,111 @@ test('矩阵分类：非法格式独立于结构类别', () => {
   }).status, 'invalid-format');
 });
 
+test('explicit DP \\ FR header without a separator reports missing format and preserves data rows', () => {
+  const result = scanDesignMatricesDetailed([{
+    file: 'docs/missing-separator.md',
+    content: [
+      '| DP \\ FR | FR-1 | FR-2 |',
+      '',
+      '| DP-1 | X | 0 |',
+      '| DP-2 | X | X |',
+    ].join('\n'),
+  }]);
+  assert.equal(result.matrices.length, 1);
+  assert.equal(result.matrices[0].status, 'invalid-format');
+  assert.deepEqual(result.matrices[0].dpLabels, ['DP-1', 'DP-2']);
+  assert.deepEqual(result.matrices[0].rows, [['X', '0'], ['X', 'X']]);
+  assert.equal(result.findings.length, 1);
+  assertFindingShape(result.findings[0]);
+  assert.equal(result.findings[0].ruleId, 'design-matrix-missing-separator');
+  assert.equal(result.findings[0].line, 2);
+});
+
+test('ordinary text after a DP \\ FR-like row is not treated as a matrix without separator or DP rows', () => {
+  const result = scanDesignMatricesDetailed([{
+    file: 'docs/ordinary.md',
+    content: [
+      '| DP \\ FR | FR-1 |',
+      '普通文本行',
+      '',
+      '| DP \\ FR | FR-1 |',
+      '这是正文 | 仍然是正文',
+      '',
+      '| 普通表 | 值 |',
+      '| --- | --- |',
+      '| DP \\ FR | FR-1 |',
+      '| DP-1 | X |',
+    ].join('\n'),
+  }]);
+  assert.deepEqual(result.findings, []);
+  assert.deepEqual(result.matrices, []);
+});
+
+test('完整 pipe 边界内的损坏 DP 行仍可报告，标签不要求以 DP 开头', () => {
+  const { findings, matrices } = scanDesignMatricesDetailed([{
+    file: 'docs/custom-labels.md',
+    content: '| DP \\ FR | FR-1 |\n| 通知服务 | BAD |\n',
+  }]);
+  assert.deepEqual(matrices[0]?.dpLabels, ['通知服务']);
+  assert.deepEqual(findings.map(({ ruleId }) => ruleId), [
+    'design-matrix-missing-separator', 'design-matrix-invalid-cell',
+  ]);
+});
+
+test('详细扫描保留损坏分隔行之后的证据，不吞掉相邻矩阵，旧门禁仍只报告原有问题', () => {
+  const files = [{
+    file: 'docs/adjacent.md',
+    content: [
+      '| DP \\ FR | FR-1 | FR-2 |',
+      '| --- | --- | --- |',
+      '| DP-1 | BAD | 0 |',
+      '| DP \\ FR | FR-3 | FR-4 |',
+      '| ::: | --- |',
+      '| DP-3 | X | BAD |',
+      '| DP-4 | X | X |',
+      '',
+      '| DP \\ FR | FR-5 |',
+      '| --- |',
+    ].join('\n'),
+  }];
+
+  const result = scanDesignMatricesDetailed(files);
+  assert.deepEqual(result.matrices.map(({ line, status, rows }) => ({ line, status, rows })), [
+    { line: 1, status: 'invalid-format', rows: [['BAD', '0']] },
+    { line: 4, status: 'invalid-format', rows: [['X', 'BAD'], ['X', 'X']] },
+    { line: 9, status: 'invalid-format', rows: [] },
+  ]);
+  assert.deepEqual(result.findings.map(({ ruleId, line }) => [ruleId, line]), [
+    ['design-matrix-invalid-cell', 3],
+    ['design-matrix-invalid-separator', 5],
+    ['design-matrix-invalid-cell', 6],
+    ['design-matrix-separator-column-mismatch', 10],
+    ['design-matrix-missing-dp-rows', 10],
+  ]);
+  assert.match(result.findings[1].evidence, /:::/);
+
+  assert.deepEqual(scanDesignMatrices(files).map(({ ruleId, line }) => [ruleId, line]), [
+    ['design-matrix-invalid-cell', 3],
+    ['design-matrix-invalid-cell', 4],
+    ['design-matrix-invalid-cell', 4],
+    ['design-matrix-row-column-mismatch', 5],
+    ['design-matrix-invalid-cell', 6],
+    ['design-matrix-separator-column-mismatch', 10],
+    ['design-matrix-missing-dp-rows', 10],
+  ]);
+});
+
+test('矩阵分类：完整对角矩阵无顺序依赖，缺失对角 X 不单独判为耦合', () => {
+  const dpLabels = ['DP-1', 'DP-2'];
+  const frLabels = ['FR-1', 'FR-2'];
+  const diagonal = classifyDesignMatrix({ dpLabels, frLabels, rows: [['X', '0'], ['0', 'X']] });
+  const incomplete = classifyDesignMatrix({ dpLabels, frLabels, rows: [['0', 'X'], ['0', 'X']] });
+  assert.equal(diagonal.status, 'diagonal');
+  assert.deepEqual(diagonal.adjustmentOrder, []);
+  assert.equal(incomplete.status, 'incomplete-diagonal');
+  assert.deepEqual(incomplete.adjustmentOrder, []);
+});
+
 test('detailed 扫描提供矩阵原始结构与分类，legacy API 保持 findings 数组', () => {
   const files = [{
     file: 'docs/sample.md',
